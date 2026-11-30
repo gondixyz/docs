@@ -24,7 +24,7 @@
     "Take contract addresses from the Protocol Contracts page (gondi-v3/protocol-contracts) and approve only the contracts listed there.",
     "A loan offer's duration is a whole number of days: a multiple of 30 days, or 3, 5, 7, 10, 15, 20 or 45 days.",
     "In the GraphQL API, amounts are in the currency's smallest unit and APRs are in basis points (1000 is 10%).",
-    "A bid's price must be a multiple of its price step, as on OpenSea: WETH, ETH and HYPE step 0.0001 below 0.1, 0.001 from 0.1 and 0.01 from 1; dollar stablecoins step 0.01 below 100, 0.1 from 100 and 1 from 1000.",
+    "A bid's price must be a multiple of its price step: WETH, ETH and HYPE step 0.0001 below 0.1, 0.001 from 0.1 and 0.01 from 1; dollar stablecoins step 0.01 below 100, 0.1 from 100 and 1 from 1000.",
     "Keep a wallet's private key out of prompts and logs."
   ]
 }

@@ -52,7 +52,7 @@ The published order reports `price` (what the bidder pays per fill), `netAmount`
 
 ### Price Steps
 
-A bid's price must be a multiple of its price step. The step depends on the price, using the same tiers as [OpenSea's offer precision rules](https://docs.opensea.io/changelog/api-changes), so a price that is valid on GONDI is also valid on OpenSea:
+A bid's price must be a multiple of its price step. The step depends on the price:
 
 | Currency | Price | Step | Valid | Rejected |
 | --- | --- | --- | --- | --- |
@@ -64,8 +64,6 @@ A bid's price must be a multiple of its price step. The step depends on the pric
 | | 1,000 and above | 1 | 1,050 | 1,050.5 |
 
 The step applies to the per-fill `price` before any [stealth bid](/trading-api/stealth-bids/) publication fee. Listings have no price step, and bids rank on their exact amounts.
-
-A price off its step is rejected with an `INVALID_OFFER_STEPS_ERROR`. The message names the step and the currency's tiers, for example `INVALID_OFFER_STEPS_ERROR: buy offer of 0.1001 WETH must be a multiple of 0.001 WETH (WETH steps: 0.0001 below 0.1, 0.001 from 0.1, 0.01 from 1)`. Round the price to its step before you sign: rounding down to a multiple of the step always gives a valid price.
 
 ## Example
 
