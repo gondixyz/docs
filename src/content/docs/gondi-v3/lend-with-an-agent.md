@@ -34,7 +34,7 @@ Loan offers move in steps, so competing offers differ by meaningful amounts:
 | --- | --- |
 | `principalAmount` and `capacity` | The collection's step for the principal currency: `wethStep` (WETH on every chain), `usdcStep` (USDC and USDG) or `whypeStep` (WHYPE) |
 | `aprBps` | 1% (`100`) |
-| `fee` (origination fee), checked through the effective APR it gives | 1% (`100`) |
+| Effective APR: the APR plus the origination `fee`, computed with the formula below | 1% (`100`) |
 
 The effective APR is the APR plus the origination fee, spread over the loan's duration and paid on what the borrower receives. It is stepped in percentage points like the APR, so an offer with a fee must land its effective APR on the step too, not only its APR. The API computes it in integer math, rounding down:
 
