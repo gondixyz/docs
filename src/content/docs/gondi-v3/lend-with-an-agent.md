@@ -26,6 +26,64 @@ To withdraw an offer, either hide it through the API (no gas, but the signed off
 * **Amounts**: in the currency's smallest unit (WETH and WHYPE have 18 decimals, USDC and USDG have 6). APRs are in basis points: `1000` is 10%.
 * **Active offers**: a lender can keep at most 2 active offers for the same collection (or NFT), contract, duration and currency.
 
+### Offer Steps
+
+Loan offers move in steps, so competing offers differ by meaningful amounts:
+
+| Term | Must be a multiple of |
+| --- | --- |
+| `principalAmount` and `capacity` | The collection's step for the principal currency: `wethStep` (WETH on every chain), `usdcStep` (USDC and USDG) or `whypeStep` (WHYPE) |
+| `aprBps` | 1% (`100`) |
+| `effectiveAprBps` (basis points): the APR plus the origination `fee`, computed below | 1% (`100`) |
+
+The effective APR is the APR plus the origination fee, spread over the loan's duration and paid on what the borrower receives. It is stepped in percentage points like the APR, so an offer with a fee must land its effective APR on the step too, not only its APR. The API computes it in integer math, and each division rounds down, so port it as written rather than with floating point:
+
+```ts
+const SECONDS_PER_YEAR = 31_536_000n;
+const BPS = 10_000n;
+
+/** principalAmount and fee in the currency's smallest unit, duration in seconds. */
+const effectiveAprBps = (principalAmount: bigint, aprBps: bigint, fee: bigint, duration: bigint) =>
+  (aprBps * principalAmount + (fee * SECONDS_PER_YEAR * BPS) / duration) / (principalAmount - fee);
+```
+
+With no fee the effective APR equals the APR, so a valid APR is enough. With a fee, the fee has to bring the effective APR exactly onto a step: a 1 WETH, 30-day offer at 10% with a 1% step passes with a fee of 0.00082 WETH (effective APR 11.00%) and is rejected with 0.001 WETH (11.22%).
+
+To price a fee, go the other way: pick the APR and the effective APR you want, both in basis points, and find the fee that gives it. The effective APR only grows as the fee grows, so a binary search over the fee finds the smallest one that reaches the target:
+
+```ts
+/** The smallest fee, in the currency's smallest unit, whose effectiveAprBps reaches targetEaprBps. */
+const originationFee = (principalAmount: bigint, aprBps: bigint, targetEaprBps: bigint, duration: bigint) => {
+  let low = 0n;
+  let high = principalAmount - 1n;
+  while (low < high) {
+    const middle = (low + high) / 2n;
+    if (effectiveAprBps(principalAmount, aprBps, middle, duration) >= targetEaprBps) high = middle;
+    else low = middle + 1n;
+  }
+  return low;
+};
+
+const fee = originationFee(10n ** 18n, 1_000n, 1_100n, 30n * 86_400n); // 1 WETH, 30 days, 10% APR, 11% effective APR
+// fee = 814553353244638n (about 0.00081 WETH)
+```
+
+The [SDK](#using-the-sdk) has the same search as a helper, `Gondi.calculateProratedOriginationFee`.
+
+The principal step depends on the collection. Read it before you price an offer:
+
+```graphql
+query PudgyPenguinsSteps {
+  getCollectionOfferSteps(collectionId: 2173) {
+    wethStep
+    usdcStep
+    whypeStep
+  }
+}
+```
+
+It follows the collection's value and changes with it, so read it again rather than keep it. For Pudgy Penguins, `wethStep` is currently `50000000000000000` (0.05 WETH): an offer of 1.5 WETH at 10% passes, while 1.52 WETH or 10.5% is rejected. A step of `1` means amounts in that currency have no step.
+
 ## Chains and Currencies
 
 | Chain | Chain ID | Principal currencies |
