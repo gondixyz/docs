@@ -42,7 +42,27 @@ The effective APR is the APR plus the origination fee, spread over the loan's du
 effectiveAprBps = (aprBps × principalAmount + fee × 31,536,000 × 10,000 ÷ duration) ÷ (principalAmount − fee)
 ```
 
-With no fee the effective APR equals the APR, so a valid APR is enough. With a fee, choose it so the result is a whole multiple of the step: a 1 WETH, 30-day offer at 10% with a 1% step passes with a fee of 0.00082 WETH (effective APR 11.00%) and is rejected with 0.001 WETH (11.22%).
+With no fee the effective APR equals the APR, so a valid APR is enough. With a fee, the fee has to bring the effective APR exactly onto a step: a 1 WETH, 30-day offer at 10% with a 1% step passes with a fee of 0.00082 WETH (effective APR 11.00%) and is rejected with 0.001 WETH (11.22%).
+
+Rather than search for that fee by hand, pick the effective APR you want and let the [SDK](#using-the-sdk) compute the fee. `Gondi.calculateProratedOriginationFee` runs the formula above and returns the smallest fee that reaches it, with the effective APR that fee gives:
+
+```ts
+import { Gondi } from 'gondi';
+import { parseEther } from 'viem';
+
+const { fee, actualEaprBps } = Gondi.calculateProratedOriginationFee({
+  principal: parseEther('1'),
+  aprBps: 1_000n, // 10% APR.
+  duration: 30n * 86_400n,
+  effectiveApr: 11, // The effective APR you want, in percent.
+});
+// fee = 814553353244638n (about 0.00081 WETH), actualEaprBps = 1100n
+
+const origFeeBpsStep = 100n; // From getCollectionOfferSteps.
+if (actualEaprBps % origFeeBpsStep !== 0n) throw new Error('Effective APR is off the step');
+```
+
+Pass `fee` as the offer's `fee`. When the target cannot be reached, `actualEaprBps` differs from it, so check it against the collection's step before signing.
 
 Read a collection's steps before you price an offer:
 
