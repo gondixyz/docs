@@ -28,13 +28,13 @@ To withdraw an offer, either hide it through the API (no gas, but the signed off
 
 ### Offer Steps
 
-Each collection sets the steps its loan offers move in, so competing offers differ by meaningful amounts:
+Loan offers move in steps, so competing offers differ by meaningful amounts:
 
 | Term | Must be a multiple of |
 | --- | --- |
 | `principalAmount` and `capacity` | The collection's step for the principal currency: `wethStep` (WETH on every chain), `usdcStep` (USDC and USDG) or `whypeStep` (WHYPE) |
-| `aprBps` | `aprBpsStep` |
-| `fee` (origination fee), checked through the effective APR it gives, in basis points | `origFeeBpsStep` |
+| `aprBps` | 1% (`100`) |
+| `fee` (origination fee), checked through the effective APR it gives | 1% (`100`) |
 
 The effective APR is the APR plus the origination fee, spread over the loan's duration and paid on what the borrower receives. It is stepped in percentage points like the APR, so an offer with a fee must land its effective APR on the step too, not only its APR. The API computes it in integer math, rounding down:
 
@@ -58,13 +58,12 @@ const { fee, actualEaprBps } = Gondi.calculateProratedOriginationFee({
 });
 // fee = 814553353244638n (about 0.00081 WETH), actualEaprBps = 1100n
 
-const origFeeBpsStep = 100n; // From getCollectionOfferSteps.
-if (actualEaprBps % origFeeBpsStep !== 0n) throw new Error('Effective APR is off the step');
+if (actualEaprBps % 100n !== 0n) throw new Error('Effective APR is off the step');
 ```
 
-Pass `fee` as the offer's `fee`. When the target cannot be reached, `actualEaprBps` differs from it, so check it against the collection's step before signing.
+Pass `fee` as the offer's `fee`. When the target cannot be reached, `actualEaprBps` differs from it, so check that it is a whole percent before signing.
 
-Read a collection's steps before you price an offer:
+The principal step depends on the collection. Read it before you price an offer:
 
 ```graphql
 query PudgyPenguinsSteps {
@@ -72,13 +71,11 @@ query PudgyPenguinsSteps {
     wethStep
     usdcStep
     whypeStep
-    aprBpsStep
-    origFeeBpsStep
   }
 }
 ```
 
-Steps follow each collection's value and change with it, so read them again rather than keep them. For Pudgy Penguins, `wethStep` is currently `50000000000000000` (0.05 WETH) and both APR steps are `100` (1%): an offer of 1.5 WETH at 10% passes, while 1.52 WETH or 10.5% is rejected. A step of `1` means amounts in that currency have no step.
+It follows the collection's value and changes with it, so read it again rather than keep it. For Pudgy Penguins, `wethStep` is currently `50000000000000000` (0.05 WETH): an offer of 1.5 WETH at 10% passes, while 1.52 WETH or 10.5% is rejected. A step of `1` means amounts in that currency have no step.
 
 ## Chains and Currencies
 
