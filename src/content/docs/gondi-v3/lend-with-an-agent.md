@@ -34,7 +34,7 @@ Each collection sets the steps its loan offers move in, so competing offers diff
 | --- | --- |
 | `principalAmount` and `capacity` | The collection's step for the principal currency: `wethStep` (WETH on every chain), `usdcStep` (USDC and USDG) or `whypeStep` (WHYPE) |
 | `aprBps` | `aprBpsStep` |
-| Effective APR, in basis points | `origFeeBpsStep` |
+| `fee` (origination fee), checked through the effective APR it gives, in basis points | `origFeeBpsStep` |
 
 The effective APR is the APR plus the origination fee, spread over the loan's duration and paid on what the borrower receives. It is stepped in percentage points like the APR, so an offer with a fee must land its effective APR on the step too, not only its APR. The API computes it in integer math, rounding down:
 
