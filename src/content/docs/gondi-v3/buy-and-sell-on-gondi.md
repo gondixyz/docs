@@ -45,6 +45,10 @@ Bid on exactly the attributes you want. Target specific traits (e.g., any Crypto
 
 Place buy bids on ERC-721 editions.
 
+**Bid Prices**
+
+Bid prices follow the same precision as OpenSea: up to 4 decimals below 0.1 WETH, 3 decimals from 0.1 and 2 from 1 WETH. Dollar stablecoins use the same pattern on larger prices: cents below 100, 0.1 from 100 and whole units from 1,000. The [Trading API](/trading-api/placing-bids/#price-steps) has the full table.
+
 ## Fee & Royalty Configuration
 
 **Broker Fees**
