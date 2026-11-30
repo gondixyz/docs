@@ -68,7 +68,7 @@ const fee = originationFee(10n ** 18n, 1_000n, 1_100n, 30n * 86_400n); // 1 WETH
 // fee = 814553353244638n (about 0.00081 WETH)
 ```
 
-Some targets fall between two fees, so check that `effectiveAprBps` of the returned fee equals the target before signing. The [SDK](#using-the-sdk) has the same search as a helper, `Gondi.calculateProratedOriginationFee`.
+The [SDK](#using-the-sdk) has the same search as a helper, `Gondi.calculateProratedOriginationFee`.
 
 The principal step depends on the collection. Read it before you price an offer:
 
