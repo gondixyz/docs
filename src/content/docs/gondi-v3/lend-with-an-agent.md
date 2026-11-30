@@ -49,7 +49,26 @@ const effectiveAprBps = (principalAmount: bigint, aprBps: bigint, fee: bigint, d
 
 With no fee the effective APR equals the APR, so a valid APR is enough. With a fee, the fee has to bring the effective APR exactly onto a step: a 1 WETH, 30-day offer at 10% with a 1% step passes with a fee of 0.00082 WETH (effective APR 11.00%) and is rejected with 0.001 WETH (11.22%).
 
-The effective APR only grows as the fee grows, so a binary search over the fee finds the smallest fee that reaches a target effective APR. The [SDK](#using-the-sdk) has this as a helper, `Gondi.calculateProratedOriginationFee`: give it the effective APR you want and it returns the fee.
+To price a fee, go the other way: pick the APR and the effective APR you want, both in basis points, and find the fee that gives it. The effective APR only grows as the fee grows, so a binary search over the fee finds the smallest one that reaches the target:
+
+```ts
+/** The smallest fee, in the currency's smallest unit, whose effectiveAprBps reaches targetEaprBps. */
+const originationFee = (principalAmount: bigint, aprBps: bigint, targetEaprBps: bigint, duration: bigint) => {
+  let low = 0n;
+  let high = principalAmount - 1n;
+  while (low < high) {
+    const middle = (low + high) / 2n;
+    if (effectiveAprBps(principalAmount, aprBps, middle, duration) >= targetEaprBps) high = middle;
+    else low = middle + 1n;
+  }
+  return low;
+};
+
+const fee = originationFee(10n ** 18n, 1_000n, 1_100n, 30n * 86_400n); // 1 WETH, 30 days, 10% APR, 11% effective APR
+// fee = 814553353244638n (about 0.00081 WETH)
+```
+
+Some targets fall between two fees, so check that `effectiveAprBps` of the returned fee equals the target before signing. The [SDK](#using-the-sdk) has the same search as a helper, `Gondi.calculateProratedOriginationFee`.
 
 The principal step depends on the collection. Read it before you price an offer:
 
