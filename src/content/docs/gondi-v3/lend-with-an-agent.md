@@ -34,7 +34,15 @@ Each collection sets the steps its loan offers move in, so competing offers diff
 | --- | --- |
 | `principalAmount` and `capacity` | The collection's step for the principal currency: `wethStep` (WETH on every chain), `usdcStep` (USDC and USDG) or `whypeStep` (WHYPE) |
 | `aprBps` | `aprBpsStep` |
-| Effective APR, the APR plus the origination fee spread over the duration | `origFeeBpsStep` |
+| Effective APR, in basis points | `origFeeBpsStep` |
+
+The effective APR is the APR plus the origination fee, spread over the loan's duration and paid on what the borrower receives. It is stepped in percentage points like the APR, so an offer with a fee must land its effective APR on the step too, not only its APR. The API computes it in integer math, rounding down:
+
+```text
+effectiveAprBps = (aprBps × principalAmount + fee × 31,536,000 × 10,000 ÷ duration) ÷ (principalAmount − fee)
+```
+
+With no fee the effective APR equals the APR, so a valid APR is enough. With a fee, choose it so the result is a whole multiple of the step: a 1 WETH, 30-day offer at 10% with a 1% step passes with a fee of 0.00082 WETH (effective APR 11.00%) and is rejected with 0.001 WETH (11.22%).
 
 Read a collection's steps before you price an offer:
 
