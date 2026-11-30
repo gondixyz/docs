@@ -26,6 +26,32 @@ To withdraw an offer, either hide it through the API (no gas, but the signed off
 * **Amounts**: in the currency's smallest unit (WETH and WHYPE have 18 decimals, USDC and USDG have 6). APRs are in basis points: `1000` is 10%.
 * **Active offers**: a lender can keep at most 2 active offers for the same collection (or NFT), contract, duration and currency.
 
+### Offer Steps
+
+Each collection sets the steps its loan offers move in, so competing offers differ by meaningful amounts:
+
+| Term | Must be a multiple of |
+| --- | --- |
+| `principalAmount` and `capacity` | The collection's step for the principal currency: `wethStep` (WETH on every chain), `usdcStep` (USDC and USDG) or `whypeStep` (WHYPE) |
+| `aprBps` | `aprBpsStep` |
+| Effective APR, the APR plus the origination fee spread over the duration | `origFeeBpsStep` |
+
+Read a collection's steps before you price an offer:
+
+```graphql
+query PudgyPenguinsSteps {
+  getCollectionOfferSteps(collectionId: 2173) {
+    wethStep
+    usdcStep
+    whypeStep
+    aprBpsStep
+    origFeeBpsStep
+  }
+}
+```
+
+Steps follow each collection's value and change with it, so read them again rather than keep them. For Pudgy Penguins, `wethStep` is currently `50000000000000000` (0.05 WETH) and both APR steps are `100` (1%): an offer of 1.5 WETH at 10% passes, while 1.52 WETH or 10.5% is rejected. A step of `1` means amounts in that currency have no step.
+
 ## Chains and Currencies
 
 | Chain | Chain ID | Principal currencies |
