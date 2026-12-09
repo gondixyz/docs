@@ -44,7 +44,7 @@ Variables:
 }
 ```
 
-<TryIt query={"query GetNftBySlug($slug: String!, $tokenId: BigInt!) {\n  getNftBySlugAndTokenId(slug: $slug, tokenId: $tokenId) {\n    id\n    tokenId\n    name\n    collection {\n      id\n    }\n  }\n}"} variables={{"slug":"pudgypenguins","tokenId":"1"}} />
+<TryIt query={"query GetNftBySlug($slug: String!, $tokenId: BigInt!) {\n  getNftBySlugAndTokenId(slug: $slug, tokenId: $tokenId) {\n    id\n    tokenId\n    name\n    collection {\n      id\n    }\n  }\n}"} fields={[{"name":"slug","type":"String!","description":"The collection's slug","value":"pudgypenguins"},{"name":"tokenId","type":"BigInt!","description":"The token id","value":"1"}]} />
 
 ## Response
 

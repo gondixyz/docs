@@ -39,7 +39,7 @@ Variables:
 }
 ```
 
-<TryIt query={"query GetCollectionsByContract($contractAddress: Address!) {\n  getCollectionsByContractAddress(contractAddress: $contractAddress) {\n    id\n    name\n    slug\n  }\n}"} variables={{"contractAddress":"0xBd3531dA5CF5857e7CfAA92426877b022e612cf8"}} />
+<TryIt query={"query GetCollectionsByContract($contractAddress: Address!) {\n  getCollectionsByContractAddress(contractAddress: $contractAddress) {\n    id\n    name\n    slug\n  }\n}"} fields={[{"name":"contractAddress","type":"Address!","description":"The NFT contract","value":"0xBd3531dA5CF5857e7CfAA92426877b022e612cf8"}]} />
 
 ## Response
 

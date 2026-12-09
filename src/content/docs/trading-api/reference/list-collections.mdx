@@ -72,7 +72,7 @@ Variables:
 }
 ```
 
-<TryIt query={"query ListCollections($searchTerm: String, $first: Int, $after: String) {\n  listCollections(searchTerm: $searchTerm, first: $first, after: $after) {\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n    edges {\n      node {\n        id\n        name\n        slug\n        contractData {\n          contractAddress\n          blockchain\n        }\n        statistics {\n          floorPrice {\n            amount\n            currency {\n              address\n            }\n          }\n          highestBid {\n            netAmount\n            currency {\n              address\n            }\n          }\n        }\n      }\n    }\n  }\n}"} variables={{"searchTerm":"pudgy","first":3}} />
+<TryIt query={"query ListCollections($searchTerm: String, $first: Int, $after: String) {\n  listCollections(searchTerm: $searchTerm, first: $first, after: $after) {\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n    edges {\n      node {\n        id\n        name\n        slug\n        contractData {\n          contractAddress\n          blockchain\n        }\n        statistics {\n          floorPrice {\n            amount\n            currency {\n              address\n            }\n          }\n          highestBid {\n            netAmount\n            currency {\n              address\n            }\n          }\n        }\n      }\n    }\n  }\n}"} fields={[{"name":"searchTerm","type":"String","description":"Collections whose name matches","value":"pudgy"},{"name":"first","type":"Int","description":"Page size","value":3},{"name":"after","type":"String","description":"pageInfo.endCursor of the previous page"}]} />
 
 ## Response
 
