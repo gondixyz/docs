@@ -1,0 +1,102 @@
+---
+title: "Get Collection"
+description: "A collection by its slug, the last part of its gondi.xyz URL."
+---
+
+import TryIt from '../../../../components/TryIt.astro';
+
+| | |
+| --- | --- |
+| Query | `getCollectionBySlug` |
+| Endpoint | `POST https://api.gondi.xyz/graphql` |
+| Sign-in | Not needed |
+
+A collection by its slug, the last part of its gondi.xyz URL. Use it for the collection's id, which bids and order filters take, and its market: the cheapest listing, the best bid and the royalties an order must carry.
+
+## Arguments
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `slug` | `String!` | The collection's slug, such as `pudgypenguins` |
+
+## Request
+
+```graphql
+query GetCollection($slug: String!, $currencyAddresses: [Address!]) {
+  getCollectionBySlug(slug: $slug) {
+    id
+    name
+    slug
+    contractData {
+      contractAddress
+    }
+    royalties {
+      beneficiary
+      percentage
+      required
+    }
+    statistics {
+      minAskPrice(currencyAddresses: $currencyAddresses) {
+        amount
+        currency {
+          address
+        }
+      }
+      highestApplicableBid {
+        id
+        price
+        netAmount
+        currencyAddress
+      }
+    }
+  }
+}
+```
+
+Variables:
+
+```json
+{
+  "slug": "pudgypenguins",
+  "currencyAddresses": [
+    "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+  ]
+}
+```
+
+<TryIt query={"query GetCollection($slug: String!, $currencyAddresses: [Address!]) {\n  getCollectionBySlug(slug: $slug) {\n    id\n    name\n    slug\n    contractData {\n      contractAddress\n    }\n    royalties {\n      beneficiary\n      percentage\n      required\n    }\n    statistics {\n      minAskPrice(currencyAddresses: $currencyAddresses) {\n        amount\n        currency {\n          address\n        }\n      }\n      highestApplicableBid {\n        id\n        price\n        netAmount\n        currencyAddress\n      }\n    }\n  }\n}"} variables={{"slug":"pudgypenguins","currencyAddresses":["0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"]}} />
+
+## Response
+
+```json
+{
+  "data": {
+    "getCollectionBySlug": {
+      "id": "2173",
+      "name": "Pudgy Penguins",
+      "slug": "pudgypenguins",
+      "contractData": {
+        "contractAddress": "0xbd3531da5cf5857e7cfaa92426877b022e612cf8"
+      },
+      "royalties": [
+        {
+          "beneficiary": "0x1afa64e9b8e3090f2001f66d9c9a74cde646738a",
+          "percentage": 5,
+          "required": false
+        }
+      ],
+      "statistics": {
+        "minAskPrice": null,
+        "highestApplicableBid": {
+          "id": "17744937911",
+          "price": "37500000000000000000",
+          "netAmount": "37125000000000000000",
+          "currencyAddress": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        }
+      }
+    }
+  }
+}
+```
+
+For every royalty with `required: true`, add `{ taker: beneficiary, amount }` to the order's `fees`; see [Required Royalties](/trading-api/placing-bids/#required-royalties).

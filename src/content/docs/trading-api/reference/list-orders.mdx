@@ -1,0 +1,145 @@
+---
+title: "List Orders"
+description: "The order book: bids and listings, filtered and sorted."
+---
+
+import TryIt from '../../../../components/TryIt.astro';
+
+| | |
+| --- | --- |
+| Query | `listOrdersV2` |
+| Endpoint | `POST https://api.gondi.xyz/graphql` |
+| Sign-in | Not needed |
+
+The order book: bids and listings, filtered and sorted. It also returns the OpenSea and CryptoPunks orders GONDI aggregates; pass `marketplaces: [NATIVE]` for GONDI's own orders only, the ones this API places and cancels. Unless it asks for active GONDI listings only, a request must narrow the book with `idsInt64`, `maker`, `nfts`, `collectionIds` or `traitIds`.
+
+## Arguments
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `side` | `OrderSide` | `BID` or `ASK` |
+| `statuses` | `[OrderStatusType!]` | `Active`, `Executed`, `Cancelled`, `Expired`, `Inactive`, `Outperformed` |
+| `collectionIds` | `[Int!]` | Orders on these collections |
+| `traitIds` | `[Int!]` | Orders on these traits |
+| `nfts` | `[OrderForNft!]` | `[{ collectionId, nftId }]`: orders that can fill these NFTs, including the collection, trait and set bids that cover them |
+| `idsInt64` | `[Int64!]` | Specific orders |
+| `maker` | `[Address!]` | Only orders placed by these wallets |
+| `taker` | `Address` | Only orders restricted to this wallet |
+| `orderTypes` | `[CollectionOrderType!]` | `SINGLE_NFT`, `COLLECTION`, `TRAIT`, `MULTIPLE_TRAIT`, `SET_BID` |
+| `marketplaces` | `[MarketPlaceType!]` | `[NATIVE]` for GONDI's own orders |
+| `currencyAddresses` | `[Address!]` | Only orders in these currencies |
+| `sortBy` | `[OrderSortInput!]` | `[{ field, order }]`; `field` one of `PRICE`, `NET_AMOUNT`, `CREATED_DATE`, `EXPIRATION`, `FEE`, … |
+| `first` | `Int` | Page size |
+| `after` | `String` | `pageInfo.endCursor` of the previous page |
+
+## Request
+
+```graphql
+query ListOrders(
+  $side: OrderSide
+  $collectionIds: [Int!]
+  $statuses: [OrderStatusType!]
+  $marketplaces: [MarketPlaceType!]
+  $sortBy: [OrderSortInput!]
+  $first: Int
+  $after: String
+) {
+  listOrdersV2(
+    side: $side
+    collectionIds: $collectionIds
+    statuses: $statuses
+    marketplaces: $marketplaces
+    sortBy: $sortBy
+    first: $first
+    after: $after
+  ) {
+    pageInfo {
+      endCursor
+      hasNextPage
+    }
+    edges {
+      node {
+        __typename
+        id
+        price
+        netAmount
+        fees
+        currencyAddress
+        maker
+        isAsk
+        status
+        startTime
+        expiration
+        executions
+        maxExecutions
+        cancelsOffChain
+        marketPlaceAddress
+      }
+    }
+  }
+}
+```
+
+Variables:
+
+```json
+{
+  "side": "BID",
+  "collectionIds": [
+    2173
+  ],
+  "statuses": [
+    "Active"
+  ],
+  "marketplaces": [
+    "NATIVE"
+  ],
+  "sortBy": [
+    {
+      "field": "NET_AMOUNT",
+      "order": "DESC"
+    }
+  ],
+  "first": 3
+}
+```
+
+<TryIt query={"query ListOrders(\n  $side: OrderSide\n  $collectionIds: [Int!]\n  $statuses: [OrderStatusType!]\n  $marketplaces: [MarketPlaceType!]\n  $sortBy: [OrderSortInput!]\n  $first: Int\n  $after: String\n) {\n  listOrdersV2(\n    side: $side\n    collectionIds: $collectionIds\n    statuses: $statuses\n    marketplaces: $marketplaces\n    sortBy: $sortBy\n    first: $first\n    after: $after\n  ) {\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n    edges {\n      node {\n        __typename\n        id\n        price\n        netAmount\n        fees\n        currencyAddress\n        maker\n        isAsk\n        status\n        startTime\n        expiration\n        executions\n        maxExecutions\n        cancelsOffChain\n        marketPlaceAddress\n      }\n    }\n  }\n}"} variables={{"side":"BID","collectionIds":[2173],"statuses":["Active"],"marketplaces":["NATIVE"],"sortBy":[{"field":"NET_AMOUNT","order":"DESC"}],"first":3}} />
+
+## Response
+
+```json
+{
+  "data": {
+    "listOrdersV2": {
+      "pageInfo": {
+        "endCursor": "MA==",
+        "hasNextPage": false
+      },
+      "edges": [
+        {
+          "node": {
+            "__typename": "CollectionOrder",
+            "id": "6214122524",
+            "price": "12000000000000000",
+            "netAmount": "11940000000000000",
+            "fees": "60000000000000",
+            "currencyAddress": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "maker": "0x8c633e44062f35eaa94bf84c174e3209d4cedf7b",
+            "isAsk": false,
+            "status": "OrderStatus.Active",
+            "startTime": "2026-06-30T22:17:00+00:00",
+            "expiration": "2027-04-26T22:17:00+00:00",
+            "executions": 0,
+            "maxExecutions": 4,
+            "cancelsOffChain": false,
+            "marketPlaceAddress": "0x0000000000000068f116a894984e2db1123eb395"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+`__typename` tells the kind of order: `SingleNFTOrder`, `CollectionOrder`, `TraitOrder`, `MultipleTraitOrder` or `SetBidOrder`. More on reading orders under [Order Book & Fills](/trading-api/order-book-and-fills/#reading-orders).

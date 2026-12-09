@@ -21,6 +21,7 @@ The pages in this section:
 * [Stealth Bids](/trading-api/stealth-bids/): bids only the holders who can fill them see.
 * [Cancelling Orders](/trading-api/cancelling-orders/): gasless and onchain cancels.
 * [Order Book & Fills](/trading-api/order-book-and-fills/): reading bids and listings, and accepting a bid.
+* [API Reference](/trading-api/reference/): one page per endpoint, with sample requests and responses, a Try it box for the public reads and a [Postman collection](/gondi-trading-api.postman_collection.json).
 
 To keep bids and listings competitive without writing code, the [GONDI Market Maker](/trading-api/market-maker/) is a ready-made desktop app built on this API.
 

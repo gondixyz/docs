@@ -1,0 +1,66 @@
+---
+title: "Get NFT by Contract and Token"
+description: "An NFT by its contract and token id."
+---
+
+import TryIt from '../../../../components/TryIt.astro';
+
+| | |
+| --- | --- |
+| Query | `getNftByContractAddressAndTokenId` |
+| Endpoint | `POST https://api.gondi.xyz/graphql` |
+| Sign-in | Not needed |
+
+An NFT by its contract and token id. Its `id` is the NFT id that order filters and fills take (`nftId`).
+
+## Arguments
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `contractAddress` | `Address!` | The NFT contract |
+| `tokenId` | `BigInt!` | The token id |
+
+## Request
+
+```graphql
+query GetNft($contractAddress: Address!, $tokenId: BigInt!) {
+  getNftByContractAddressAndTokenId(contractAddress: $contractAddress, tokenId: $tokenId) {
+    id
+    tokenId
+    name
+    collection {
+      id
+      slug
+    }
+  }
+}
+```
+
+Variables:
+
+```json
+{
+  "contractAddress": "0xBd3531dA5CF5857e7CfAA92426877b022e612cf8",
+  "tokenId": "1"
+}
+```
+
+<TryIt query={"query GetNft($contractAddress: Address!, $tokenId: BigInt!) {\n  getNftByContractAddressAndTokenId(contractAddress: $contractAddress, tokenId: $tokenId) {\n    id\n    tokenId\n    name\n    collection {\n      id\n      slug\n    }\n  }\n}"} variables={{"contractAddress":"0xBd3531dA5CF5857e7CfAA92426877b022e612cf8","tokenId":"1"}} />
+
+## Response
+
+```json
+{
+  "data": {
+    "getNftByContractAddressAndTokenId": {
+      "id": "1643442",
+      "tokenId": "1",
+      "name": "Pudgy Penguin #1",
+      "collection": {
+        "id": "2173",
+        "slug": "pudgypenguins"
+      }
+    }
+  }
+}
+```

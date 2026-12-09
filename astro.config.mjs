@@ -30,6 +30,7 @@ const llmsTxt = starlightLlmsTxt({
     `- Lending from a script or an AI agent: ${SITE}/gondi-v3/lend-with-an-agent/`,
     `- Read-only MCP server for AI assistants (marketplace and lending data, no API key): https://api.gondi.xyz/mcp — setup at ${SITE}/gondi-v3/mcp-server/, public repository at https://github.com/gondixyz/mcp`,
     `- Trading from a script (bids, stealth bids, cancels, fills): ${SITE}/trading-api/getting-started/`,
+    `- Trading API reference, one page per endpoint with sample requests and responses: ${SITE}/trading-api/reference/`,
     `- Market-making bot for bids and listings on GONDI and OpenSea, a desktop app with no code needed: ${SITE}/trading-api/market-maker/, public repository at https://github.com/gondixyz/market-maker`,
     '- Lending data is public: the GraphQL API at https://api.gondi.xyz/graphql answers reads without authentication and supports introspection.',
   ].join('\n'),
@@ -123,6 +124,56 @@ export default defineConfig({
             'trading-api/cancelling-orders',
             'trading-api/order-book-and-fills',
             'trading-api/market-maker',
+            {
+              label: 'API Reference',
+              items: [
+                { label: 'Overview', slug: 'trading-api/reference' },
+                {
+                  label: 'Authentication',
+                  items: [
+                    'trading-api/reference/generate-sign-in-nonce',
+                    'trading-api/reference/sign-in-with-ethereum',
+                  ],
+                },
+                {
+                  label: 'Collections and NFTs',
+                  items: [
+                    'trading-api/reference/get-collection-by-slug',
+                    'trading-api/reference/get-collections-by-contract-address',
+                    'trading-api/reference/list-collections',
+                    'trading-api/reference/get-nft-by-contract-address-and-token-id',
+                    'trading-api/reference/get-nft-by-slug-and-token-id',
+                    'trading-api/reference/list-nfts',
+                  ],
+                },
+                {
+                  label: 'Order Book',
+                  items: ['trading-api/reference/list-orders'],
+                },
+                {
+                  label: 'Publishing Orders',
+                  items: [
+                    'trading-api/reference/publish-order-for-nft',
+                    'trading-api/reference/publish-order-for-collection',
+                    'trading-api/reference/publish-order-for-trait',
+                    'trading-api/reference/publish-bulk-orders-for-nfts',
+                  ],
+                },
+                {
+                  label: 'Fills',
+                  items: ['trading-api/reference/get-order-sale-calldata'],
+                },
+                {
+                  label: 'Cancelling',
+                  items: [
+                    'trading-api/reference/cancel-trade-orders',
+                    'trading-api/reference/get-cancel-orders-calldata',
+                    'trading-api/reference/hide-order',
+                    'trading-api/reference/show-order',
+                  ],
+                },
+              ],
+            },
           ],
         },
         {

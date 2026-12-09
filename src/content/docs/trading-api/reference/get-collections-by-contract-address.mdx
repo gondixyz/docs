@@ -1,0 +1,58 @@
+---
+title: "Get Collections by Contract"
+description: "The collections behind a contract address."
+---
+
+import TryIt from '../../../../components/TryIt.astro';
+
+| | |
+| --- | --- |
+| Query | `getCollectionsByContractAddress` |
+| Endpoint | `POST https://api.gondi.xyz/graphql` |
+| Sign-in | Not needed |
+
+The collections behind a contract address. Most contracts have one; shared contracts, such as Art Blocks, have one per project.
+
+## Arguments
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `contractAddress` | `Address!` | The NFT contract |
+
+## Request
+
+```graphql
+query GetCollectionsByContract($contractAddress: Address!) {
+  getCollectionsByContractAddress(contractAddress: $contractAddress) {
+    id
+    name
+    slug
+  }
+}
+```
+
+Variables:
+
+```json
+{
+  "contractAddress": "0xBd3531dA5CF5857e7CfAA92426877b022e612cf8"
+}
+```
+
+<TryIt query={"query GetCollectionsByContract($contractAddress: Address!) {\n  getCollectionsByContractAddress(contractAddress: $contractAddress) {\n    id\n    name\n    slug\n  }\n}"} variables={{"contractAddress":"0xBd3531dA5CF5857e7CfAA92426877b022e612cf8"}} />
+
+## Response
+
+```json
+{
+  "data": {
+    "getCollectionsByContractAddress": [
+      {
+        "id": "2173",
+        "name": "Pudgy Penguins",
+        "slug": "pudgypenguins"
+      }
+    ]
+  }
+}
+```

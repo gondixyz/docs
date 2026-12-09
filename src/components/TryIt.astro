@@ -1,0 +1,188 @@
+---
+/**
+ * "Try it" panel of the Trading API reference: runs a read against the public GraphQL API from
+ * the reader's browser, with the query and variables editable in place. It never sends a token,
+ * so it only serves the endpoints that need no sign-in.
+ *
+ * IMPLEMENTATION NOTE: a GraphQL request is an HTTP POST of `{ query, variables }` as JSON
+ * (https://graphql.org/learn/serving-over-http/#post-request-and-body). A JSON POST is not a
+ * "simple" request, so the browser first sends a CORS preflight and only proceeds when the API
+ * answers it for this site's origin
+ * (https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS#preflighted_requests); when it
+ * does not, `fetch` rejects with a `TypeError` and no response to read
+ * (https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch#exceptions).
+ */
+interface Props {
+  query: string;
+  variables?: Record<string, unknown>;
+}
+
+const API_URL = 'https://api.gondi.xyz/graphql';
+const { query, variables = {} } = Astro.props;
+const variablesText = JSON.stringify(variables, null, 2);
+const rows = (text: string) => Math.min(text.split('\n').length + 1, 14);
+---
+
+<div class="gondi-try-it not-content" data-api-url={API_URL}>
+  <div class="gondi-try-it-header">
+    <strong>Try it</strong>
+    <span>Runs against <code>{API_URL}</code> from your browser. No sign-in needed.</span>
+  </div>
+  <label>
+    <span>Query</span>
+    <textarea data-query spellcheck="false" wrap="off" rows={rows(query)}>{query}</textarea>
+  </label>
+  <label>
+    <span>Variables</span>
+    <textarea data-variables spellcheck="false" wrap="off" rows={rows(variablesText)}
+      >{variablesText}</textarea
+    >
+  </label>
+  <div class="gondi-try-it-actions">
+    <button type="button" data-run>Run</button>
+    <button type="button" data-reset class="gondi-try-it-secondary">Reset</button>
+    <span data-status aria-live="polite"></span>
+  </div>
+  <pre data-response hidden></pre>
+</div>
+
+<script>
+  /** Runs the panel's query and prints the API's answer, or why there is none. */
+  const run = async (panel: HTMLElement) => {
+    const query = panel.querySelector<HTMLTextAreaElement>('[data-query]')!.value;
+    const variablesText = panel.querySelector<HTMLTextAreaElement>('[data-variables]')!.value;
+    const status = panel.querySelector<HTMLElement>('[data-status]')!;
+    const response = panel.querySelector<HTMLElement>('[data-response]')!;
+    const show = (text: string) => {
+      response.textContent = text;
+      response.hidden = false;
+    };
+
+    let variables: unknown;
+    try {
+      variables = variablesText.trim() ? JSON.parse(variablesText) : {};
+    } catch (error) {
+      status.textContent = 'The variables are not valid JSON.';
+      show(String(error));
+      return;
+    }
+
+    status.textContent = 'Running…';
+    const started = performance.now();
+    try {
+      const answer = await fetch(panel.dataset.apiUrl!, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ query, variables }),
+      });
+      const elapsed = Math.round(performance.now() - started);
+      status.textContent = `${[answer.status, answer.statusText].filter(Boolean).join(' ')} · ${elapsed} ms`;
+      const text = await answer.text();
+      try {
+        show(JSON.stringify(JSON.parse(text), null, 2));
+      } catch {
+        show(text);
+      }
+    } catch {
+      status.textContent = 'No response.';
+      show(
+        'The browser got no response it could read: a network error, a rate limit, or the API refusing this site. Try again in a minute, or send the same query with curl or Postman.',
+      );
+    }
+  };
+
+  /** Puts the panel's query and variables back to the page's example. */
+  const reset = (panel: HTMLElement) => {
+    for (const field of panel.querySelectorAll('textarea')) field.value = field.defaultValue;
+    panel.querySelector<HTMLElement>('[data-status]')!.textContent = '';
+    panel.querySelector<HTMLElement>('[data-response]')!.hidden = true;
+  };
+
+  for (const panel of document.querySelectorAll<HTMLElement>('.gondi-try-it')) {
+    panel.querySelector('[data-run]')!.addEventListener('click', () => run(panel));
+    panel.querySelector('[data-reset]')!.addEventListener('click', () => reset(panel));
+  }
+</script>
+
+<style>
+  .gondi-try-it {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+  }
+
+  .gondi-try-it-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+  }
+
+  .gondi-try-it-header strong {
+    font-size: var(--sl-text-base);
+    color: var(--sl-color-white);
+  }
+
+  .gondi-try-it label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+  }
+
+  .gondi-try-it textarea,
+  .gondi-try-it pre {
+    width: 100%;
+    padding: 0.75rem;
+    font-family: var(--__sl-font-mono);
+    font-size: var(--sl-text-xs);
+    line-height: 1.5;
+    color: var(--sl-color-white);
+    background: var(--sl-color-gray-6);
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.25rem;
+  }
+
+  .gondi-try-it textarea {
+    resize: vertical;
+  }
+
+  .gondi-try-it pre {
+    max-height: 28rem;
+    margin: 0;
+    overflow: auto;
+    white-space: pre;
+  }
+
+  .gondi-try-it-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+  }
+
+  .gondi-try-it button {
+    padding: 0.4rem 1rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--sl-color-black);
+    background: var(--sl-color-white);
+    border: 1px solid var(--sl-color-white);
+    border-radius: 0.25rem;
+    cursor: pointer;
+  }
+
+  .gondi-try-it button.gondi-try-it-secondary {
+    color: var(--sl-color-white);
+    background: transparent;
+    border-color: var(--sl-color-gray-5);
+  }
+</style>
