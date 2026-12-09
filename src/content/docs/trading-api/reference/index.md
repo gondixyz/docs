@@ -37,7 +37,7 @@ Pages with a public read have a **Try it** box that runs the request from your b
 
 | Page | Field | What it does |
 | --- | --- | --- |
-| [List Orders](/trading-api/reference/list-orders/) | `listOrdersV2` | The order book: bids and listings, filtered and sorted. |
+| [List Orders](/trading-api/reference/list-orders/) | `listOrdersV2` | The order book: GONDI's bids and listings, filtered and sorted. |
 
 ## Publishing Orders
 
