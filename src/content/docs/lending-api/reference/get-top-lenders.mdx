@@ -1,0 +1,146 @@
+---
+title: "Get Top Lenders"
+description: "Lenders ranked by outstanding principal, earnings, default rate or net effective APR."
+---
+
+import TryIt from '../../../../components/TryIt.astro';
+
+| | |
+| --- | --- |
+| Query | `getTopLenders` |
+| Endpoint | `POST https://api.gondi.xyz/graphql` |
+| Sign-in | Not needed |
+
+Lenders ranked by outstanding principal, earnings, default rate or net effective APR over a period.
+
+## Arguments
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `metric` | `LenderRankingMetric!` | `OUTSTANDING_PRINCIPAL`, `EARNINGS`, `NET_EAPR` or `LOWEST_DEFAULT_RATE` |
+| `period` | `LenderRankingPeriod` | `LAST_30_DAYS`, `LAST_90_DAYS` (default), `LAST_180_DAYS` or `CALENDAR_YEAR` |
+| `year` | `Int` | The year, with `CALENDAR_YEAR` |
+| `currencyAddresses` | `[Address!]` | Only lending in these currencies. Amounts then come in the currency's unit instead of USD |
+| `viewerAddress` | `Address` | A wallet whose rank to return in `viewerRank` |
+| `order` | `Ordering` | `ASC` or `DESC`, to turn the ranking around |
+| `first` | `Int` | Page size: 20 by default and at most |
+| `after` | `String` | `endCursor` of the previous page |
+
+## Request
+
+```graphql
+query TopLenders($metric: LenderRankingMetric!, $period: LenderRankingPeriod!, $currencyAddresses: [Address!], $first: Int!, $after: String) {
+  getTopLenders(metric: $metric, period: $period, currencyAddresses: $currencyAddresses, first: $first, after: $after) {
+    asOf
+    totalCount
+    hasNextPage
+    endCursor
+    rows {
+      rank
+      walletAddress
+      name
+      outstandingUsd
+      earningsUsd
+      outstandingPrincipal
+      earnings
+      netEaprBps
+      defaultRateBps
+      originatedCount
+      settledCount
+      defaultCount
+    }
+  }
+}
+```
+
+Variables:
+
+```json
+{
+  "metric": "EARNINGS",
+  "period": "LAST_90_DAYS",
+  "first": 2
+}
+```
+
+With curl:
+
+```bash
+curl https://api.gondi.xyz/graphql \
+  -H 'content-type: application/json' \
+  --data @- <<'EOF'
+{
+  "query": "query TopLenders($metric: LenderRankingMetric!, $period: LenderRankingPeriod!, $currencyAddresses: [Address!], $first: Int!, $after: String){getTopLenders(metric: $metric, period: $period, currencyAddresses: $currencyAddresses, first: $first, after: $after){asOf totalCount hasNextPage endCursor rows{rank walletAddress name outstandingUsd earningsUsd outstandingPrincipal earnings netEaprBps defaultRateBps originatedCount settledCount defaultCount}}}",
+  "variables": {
+    "metric": "EARNINGS",
+    "period": "LAST_90_DAYS",
+    "first": 2
+  }
+}
+EOF
+```
+
+<TryIt query={"query TopLenders($metric: LenderRankingMetric!, $period: LenderRankingPeriod!, $currencyAddresses: [Address!], $first: Int!, $after: String) {\n  getTopLenders(metric: $metric, period: $period, currencyAddresses: $currencyAddresses, first: $first, after: $after) {\n    asOf\n    totalCount\n    hasNextPage\n    endCursor\n    rows {\n      rank\n      walletAddress\n      name\n      outstandingUsd\n      earningsUsd\n      outstandingPrincipal\n      earnings\n      netEaprBps\n      defaultRateBps\n      originatedCount\n      settledCount\n      defaultCount\n    }\n  }\n}"} fields={[{"name":"metric","type":"LenderRankingMetric!","description":"What to rank by","value":"EARNINGS","options":["EARNINGS","OUTSTANDING_PRINCIPAL","NET_EAPR","LOWEST_DEFAULT_RATE"]},{"name":"period","type":"LenderRankingPeriod!","description":"The period","value":"LAST_90_DAYS","options":["LAST_30_DAYS","LAST_90_DAYS","LAST_180_DAYS"]},{"name":"currencyAddresses","type":"[Address!]","description":"Only lending in these currencies"},{"name":"first","type":"Int!","description":"Page size","value":5},{"name":"after","type":"String","description":"endCursor of the previous page"}]} />
+
+## Response
+
+```json
+{
+  "data": {
+    "getTopLenders": {
+      "asOf": "2026-12-10T19:06:25.911107+00:00",
+      "totalCount": 194,
+      "hasNextPage": true,
+      "endCursor": "MQ==",
+      "rows": [
+        {
+          "rank": 1,
+          "walletAddress": "0xb497070466dc15fa6420b4781bb0352257146495",
+          "name": "pockythehamster.eth",
+          "outstandingUsd": 5561039.703617426,
+          "earningsUsd": 322877.9242746214,
+          "outstandingPrincipal": null,
+          "earnings": null,
+          "netEaprBps": "1892",
+          "defaultRateBps": "198",
+          "originatedCount": 415,
+          "settledCount": 5908,
+          "defaultCount": 117
+        },
+        {
+          "rank": 2,
+          "walletAddress": "0xf4fb9fa23edb32215e5284cf7dbfdb5607d51a5b",
+          "name": "cirrrus",
+          "outstandingUsd": 3757607.2158303983,
+          "earningsUsd": 191975.70190324573,
+          "outstandingPrincipal": null,
+          "earnings": null,
+          "netEaprBps": "2265",
+          "defaultRateBps": "290",
+          "originatedCount": 54,
+          "settledCount": 619,
+          "defaultCount": 18
+        }
+      ]
+    }
+  }
+}
+```
+
+Without `currencyAddresses`, amounts are in plain USD, unlike the micro-USD of [Get Market Pulse](/lending-api/reference/get-lending-market-pulse/), and `outstandingPrincipal` and `earnings` are `null`. With it, it is the other way round.
+
+## Response Fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `asOf` | `DateTime` | When the ranking was taken |
+| `totalCount` | `Int` | How many lenders are ranked |
+| `hasNextPage`, `endCursor` | `Boolean`, `String` | Whether there is a next page, and the `after` that gets it |
+| `rows.rank` | `Int` | Place in the ranking |
+| `rows.walletAddress`, `rows.name` | `Address`, `String` | The lender, and its GONDI or ENS name |
+| `rows.outstandingUsd`, `rows.earningsUsd` | `Float` | Principal lent now and earnings over the period, in USD |
+| `rows.outstandingPrincipal`, `rows.earnings` | `BigInt` | The same in the currency's smallest unit |
+| `rows.netEaprBps` | `BigInt` | Effective APR after the protocol's fee, in basis points |
+| `rows.defaultRateBps` | `BigInt` | `defaultCount` over `settledCount`, in basis points |
+| `rows.originatedCount` | `Int` | Loans started in the period |
+| `rows.settledCount`, `rows.defaultCount` | `Int` | Loans that ended, and how many of them defaulted |

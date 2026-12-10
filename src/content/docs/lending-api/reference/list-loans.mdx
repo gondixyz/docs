@@ -1,0 +1,205 @@
+---
+title: "List Loans"
+description: "The loans on GONDI, filtered by collection, NFT, borrower and status, and sorted."
+---
+
+import TryIt from '../../../../components/TryIt.astro';
+
+| | |
+| --- | --- |
+| Query | `listLoans` |
+| Endpoint | `POST https://api.gondi.xyz/graphql` |
+| Sign-in | Not needed |
+
+The loans on GONDI, open and closed, filtered and sorted. Use it to follow a borrower's loans, or to find the loans of a collection that are due soon.
+
+## Arguments
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `slugs` | `[String!]` | Only loans against these collections |
+| `collections` | `[Int!]` | The same, by collection id |
+| `nfts` | `[Int!]` | Only loans against these NFTs, by GONDI id |
+| `borrowers` | `[String!]` | Only loans of these borrower wallets |
+| `statuses` | `[LoanStatusType!]` | `LOAN_INITIATED` (open), `LOAN_DEFAULTED`, `LOAN_SENT_TO_AUCTION`, `LOAN_REPAID`, `LOAN_FORECLOSED`, `LOAN_AUCTIONED`, `LOAN_AUCTIONED_WITH_BUYOUT` |
+| `currencyAddresses` | `[Address!]` | Only loans in these currencies |
+| `contractAddresses` | `[Address!]` | Only loans on these [loan contracts](/gondi-v3/protocol-contracts/) |
+| `terms` | `TermsFilter` | `{ min, max }` bounds on `aprBps`, `principal`, `duration` or `ltvBps`, the loan to value against the NFT's best bid |
+| `orderByStatuses` | `Boolean` | Group the results by status before `sortBy` (default `true`) |
+| `sortBy` | `[LoanSortInput!]` | `{ field, order }`: `field` is `EXPIRATION_DATE`, `START_TIME`, `PRINCIPAL_AMOUNT`, `APR_BPS`, `DURATION`, `REPAYMENT` or another `LoanSortField`; `order` is `ASC` or `DESC` |
+| `first` | `Int` | Page size: 10 by default, 100 at most |
+| `after` | `String` | `pageInfo.endCursor` of the previous page |
+
+## Request
+
+```graphql
+query ListLoans($slugs: [String!], $statuses: [LoanStatusType!], $sortBy: [LoanSortInput!], $first: Int!, $after: String) {
+  listLoans(slugs: $slugs, statuses: $statuses, sortBy: $sortBy, first: $first, after: $after) {
+    totalCount
+    pageInfo {
+      endCursor
+      hasNextPage
+    }
+    edges {
+      node {
+        id
+        loanId
+        status
+        address
+        borrowerAddress
+        currency {
+          symbol
+          decimals
+          address
+        }
+        principalAmount
+        repayment
+        blendedAprBps
+        startTime
+        endDate
+        duration
+        lenderRefinanceDisabled
+        isEndLockedUp
+        nft {
+          id
+          tokenId
+          name
+        }
+        sources {
+          lenderAddress
+          principalAmount
+          aprBps
+          accruedInterest
+        }
+      }
+    }
+  }
+}
+```
+
+Variables:
+
+```json
+{
+  "slugs": [
+    "pudgypenguins"
+  ],
+  "statuses": [
+    "LOAN_INITIATED"
+  ],
+  "sortBy": [
+    {
+      "field": "EXPIRATION_DATE",
+      "order": "ASC"
+    }
+  ],
+  "first": 1
+}
+```
+
+With curl:
+
+```bash
+curl https://api.gondi.xyz/graphql \
+  -H 'content-type: application/json' \
+  --data @- <<'EOF'
+{
+  "query": "query ListLoans($slugs: [String!], $statuses: [LoanStatusType!], $sortBy: [LoanSortInput!], $first: Int!, $after: String){listLoans(slugs: $slugs, statuses: $statuses, sortBy: $sortBy, first: $first, after: $after){totalCount pageInfo{endCursor hasNextPage}edges{node{id loanId status address borrowerAddress currency{symbol decimals address}principalAmount repayment blendedAprBps startTime endDate duration lenderRefinanceDisabled isEndLockedUp nft{id tokenId name}sources{lenderAddress principalAmount aprBps accruedInterest}}}}}",
+  "variables": {
+    "slugs": [
+      "pudgypenguins"
+    ],
+    "statuses": [
+      "LOAN_INITIATED"
+    ],
+    "sortBy": [
+      {
+        "field": "EXPIRATION_DATE",
+        "order": "ASC"
+      }
+    ],
+    "first": 1
+  }
+}
+EOF
+```
+
+<TryIt query={"query ListLoans($slugs: [String!], $statuses: [LoanStatusType!], $sortBy: [LoanSortInput!], $first: Int!, $after: String) {\n  listLoans(slugs: $slugs, statuses: $statuses, sortBy: $sortBy, first: $first, after: $after) {\n    totalCount\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n    edges {\n      node {\n        id\n        loanId\n        status\n        address\n        borrowerAddress\n        currency {\n          symbol\n          decimals\n          address\n        }\n        principalAmount\n        repayment\n        blendedAprBps\n        startTime\n        endDate\n        duration\n        lenderRefinanceDisabled\n        isEndLockedUp\n        nft {\n          id\n          tokenId\n          name\n        }\n        sources {\n          lenderAddress\n          principalAmount\n          aprBps\n          accruedInterest\n        }\n      }\n    }\n  }\n}"} fields={[{"name":"slugs","type":"[String!]","description":"Collection slugs","value":"pudgypenguins"},{"name":"statuses","type":"[LoanStatusType!]","description":"Only loans in this status","value":"LOAN_INITIATED","options":["LOAN_INITIATED","LOAN_DEFAULTED","LOAN_REPAID","LOAN_FORECLOSED"]},{"name":"sortBy","type":"[LoanSortInput!]","description":"JSON","value":"[{\"field\":\"EXPIRATION_DATE\",\"order\":\"ASC\"}]"},{"name":"first","type":"Int!","description":"Page size","value":3},{"name":"after","type":"String","description":"pageInfo.endCursor of the previous page"}]} />
+
+## Response
+
+```json
+{
+  "data": {
+    "listLoans": {
+      "totalCount": 114,
+      "pageInfo": {
+        "endCursor": "MA==",
+        "hasNextPage": true
+      },
+      "edges": [
+        {
+          "node": {
+            "id": "0xf41b389e0c1950dc0b16c9498eae77131cc08a56.52622",
+            "loanId": 61699,
+            "status": "loan_initiated",
+            "address": "0xf41b389e0c1950dc0b16c9498eae77131cc08a56",
+            "borrowerAddress": "0x371267a1863080c5f39229183350e0d87d39743e",
+            "currency": {
+              "symbol": "WETH",
+              "decimals": 18,
+              "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+            },
+            "principalAmount": "1750000000000000000",
+            "repayment": "1753028361237950279",
+            "blendedAprBps": 1000.0,
+            "startTime": "2026-12-04T12:18:59+00:00",
+            "endDate": "2026-12-11T12:18:59+00:00",
+            "duration": "604800",
+            "lenderRefinanceDisabled": false,
+            "isEndLockedUp": true,
+            "nft": {
+              "id": "1648073",
+              "tokenId": "4632",
+              "name": "Pudgy Penguin #4632"
+            },
+            "sources": [
+              {
+                "lenderAddress": "0xcf9b8c876ac4b8750a799c772bcd204afe5a19fc",
+                "principalAmount": "1750000000000000000",
+                "aprBps": "1000",
+                "accruedInterest": "0"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+A loan past its `endDate` can no longer be repaid, even while its `status` still reads `loan_initiated`: compare `endDate` with the clock.
+
+## Response Fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `totalCount` | `Int` | How many results there are in all |
+| `pageInfo.endCursor` | `String` | Pass as `after` for the next page |
+| `pageInfo.hasNextPage` | `Boolean` | Whether more results follow |
+| `node.id` | `String` | The loan's id on GONDI. It stays the same for the loan's whole life |
+| `node.loanId` | `Int` | The loan's current id on its contract, which transactions take. It changes when the loan is refinanced or renegotiated |
+| `node.status` | `String` | `loan_initiated` (open), `loan_defaulted`, `loan_sent_to_auction`, `loan_repaid`, `loan_foreclosed`, `loan_auctioned` or `loan_auctioned_with_buyout` |
+| `node.address` | `Address` | The loan contract |
+| `node.borrowerAddress` | `Address` | The borrower |
+| `node.currency` | `Currency` | The principal's currency |
+| `node.principalAmount` | `BigInt` | What the borrower owes before interest, over all tranches |
+| `node.repayment` | `BigInt` | Principal plus interest accrued until now, for an open loan |
+| `node.blendedAprBps` | `Float` | The tranches' APR weighted by principal, in basis points |
+| `node.startTime`, `node.endDate` | `DateTime` | When the loan started and when it is due |
+| `node.duration` | `BigInt` | From `startTime` to `endDate`, in seconds |
+| `node.lenderRefinanceDisabled` | `Boolean` | Whether lenders cannot refinance it |
+| `node.isEndLockedUp` | `Boolean` | Whether it is in the last part of its term, when lenders can no longer [refinance](/gondi-v3/refinancing/#refinancing-lock-ups) it |
+| `node.nft` | `NFT` | The collateral |
+| `node.sources` | `[Source!]` | One entry per tranche: its lender, principal, APR and interest carried over from earlier refinances (`accruedInterest`) |
