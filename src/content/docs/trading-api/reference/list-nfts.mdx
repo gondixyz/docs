@@ -59,6 +59,22 @@ Variables:
 }
 ```
 
+With curl:
+
+```bash
+curl https://api.gondi.xyz/graphql \
+  -H 'content-type: application/json' \
+  --data @- <<'EOF'
+{
+  "query": "query ListNfts($owner: Address!, $first: Int, $after: String){listNfts(ownersFilter: {owners: [$owner], withInWallet: true}, first: $first, after: $after){pageInfo{endCursor hasNextPage}edges{node{id tokenId name collection{id slug}}}}}",
+  "variables": {
+    "owner": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+    "first": 3
+  }
+}
+EOF
+```
+
 <TryIt query={"query ListNfts($owner: Address!, $first: Int, $after: String) {\n  listNfts(ownersFilter: { owners: [$owner], withInWallet: true }, first: $first, after: $after) {\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n    edges {\n      node {\n        id\n        tokenId\n        name\n        collection {\n          id\n          slug\n        }\n      }\n    }\n  }\n}"} fields={[{"name":"owner","type":"Address!","description":"The wallet whose NFTs to list","value":"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"},{"name":"first","type":"Int","description":"Page size","value":3},{"name":"after","type":"String","description":"pageInfo.endCursor of the previous page"}]} />
 
 ## Response
@@ -99,3 +115,14 @@ Variables:
   }
 }
 ```
+
+## Response Fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `pageInfo.endCursor` | `String` | Pass as `after` for the next page |
+| `pageInfo.hasNextPage` | `Boolean` | Whether more results follow |
+| `node.id` | `String` | The NFT's GONDI id |
+| `node.tokenId` | `BigInt` | The token id on its contract |
+| `node.name` | `String` | Display name |
+| `node.collection` | `Collection` | Its collection's id and slug |

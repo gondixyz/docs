@@ -29,7 +29,9 @@ const llmsTxt = starlightLlmsTxt({
     `- Contract addresses for Ethereum, HyperEVM and Robinhood Chain: ${SITE}/gondi-v3/protocol-contracts/`,
     `- Lending from a script or an AI agent: ${SITE}/gondi-v3/lend-with-an-agent/`,
     `- Read-only MCP server for AI assistants (marketplace and lending data, no API key): https://api.gondi.xyz/mcp — setup at ${SITE}/gondi-v3/mcp-server/, public repository at https://github.com/gondixyz/mcp`,
-    `- Trading from a script (bids, stealth bids, cancels, fills): ${SITE}/trading-api/getting-started/`,
+    `- Trading from a script (bids, stealth bids, cancels, fills): ${SITE}/trading-api/getting-started/, with an end-to-end script at ${SITE}/trading-api/quickstart/`,
+    `- Listing NFTs and buying listings through the API: ${SITE}/trading-api/listing-and-buying/`,
+    `- Trading API error codes and rate limits: ${SITE}/trading-api/errors-and-limits/`,
     `- Trading API reference, one page per endpoint with sample requests and responses: ${SITE}/trading-api/reference/`,
     `- Market-making bot for bids and listings on GONDI and OpenSea, a desktop app with no code needed: ${SITE}/trading-api/market-maker/, public repository at https://github.com/gondixyz/market-maker`,
     '- Lending data is public: the GraphQL API at https://api.gondi.xyz/graphql answers reads without authentication and supports introspection.',
@@ -119,10 +121,13 @@ export default defineConfig({
           label: 'Trading API',
           items: [
             'trading-api/getting-started',
+            'trading-api/quickstart',
             'trading-api/placing-bids',
             'trading-api/stealth-bids',
             'trading-api/cancelling-orders',
             'trading-api/order-book-and-fills',
+            'trading-api/listing-and-buying',
+            'trading-api/errors-and-limits',
             'trading-api/market-maker',
             {
               label: 'API Reference',
@@ -172,6 +177,7 @@ export default defineConfig({
                 },
               ],
             },
+            'trading-api/changelog',
           ],
         },
         {

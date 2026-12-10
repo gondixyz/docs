@@ -99,6 +99,30 @@ Variables:
 }
 ```
 
+With curl:
+
+```bash
+curl https://api.gondi.xyz/graphql \
+  -H 'content-type: application/json' \
+  --data @- <<'EOF'
+{
+  "query": "query ListOrders($side: OrderSide $collectionIds: [Int!] $statuses: [OrderStatusType!] $sortBy: [OrderSortInput!] $first: Int $after: String){listOrdersV2(side: $side collectionIds: $collectionIds statuses: $statuses marketplaces: [NATIVE] sortBy: $sortBy first: $first after: $after){pageInfo{endCursor hasNextPage}edges{node{__typename id price netAmount fees currencyAddress maker isAsk status startTime expiration executions maxExecutions cancelsOffChain marketPlaceAddress}}}}",
+  "variables": {
+    "side": "BID",
+    "collectionIds": [2173],
+    "statuses": ["Active"],
+    "sortBy": [
+      {
+        "field": "NET_AMOUNT",
+        "order": "DESC"
+      }
+    ],
+    "first": 3
+  }
+}
+EOF
+```
+
 `2173` is Pudgy Penguins' collection id.
 
 <TryIt query={"query ListOrders(\n  $side: OrderSide\n  $collectionIds: [Int!]\n  $statuses: [OrderStatusType!]\n  $sortBy: [OrderSortInput!]\n  $first: Int\n  $after: String\n) {\n  listOrdersV2(\n    side: $side\n    collectionIds: $collectionIds\n    statuses: $statuses\n    marketplaces: [NATIVE]\n    sortBy: $sortBy\n    first: $first\n    after: $after\n  ) {\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n    edges {\n      node {\n        __typename\n        id\n        price\n        netAmount\n        fees\n        currencyAddress\n        maker\n        isAsk\n        status\n        startTime\n        expiration\n        executions\n        maxExecutions\n        cancelsOffChain\n        marketPlaceAddress\n      }\n    }\n  }\n}"} fields={[{"name":"side","type":"OrderSide","description":"BID or ASK","value":"BID","options":["BID","ASK"]},{"name":"collectionIds","type":"[Int!]","description":"GONDI collection ids; 2173 is Pudgy Penguins. Get a collection's id from its slug with Get Collection By Slug.","value":[2173]},{"name":"statuses","type":"[OrderStatusType!]","description":"Active, Executed, Cancelled, Expired, Inactive, Outperformed","value":["Active"]},{"name":"sortBy","type":"[OrderSortInput!]","description":"What the orders are sorted by","value":[{"field":"NET_AMOUNT","order":"DESC"}],"options":[{"label":"Price, highest first","value":[{"field":"PRICE","order":"DESC"}]},{"label":"Price, lowest first","value":[{"field":"PRICE","order":"ASC"}]},{"label":"Net amount, highest first","value":[{"field":"NET_AMOUNT","order":"DESC"}]},{"label":"Net amount, lowest first","value":[{"field":"NET_AMOUNT","order":"ASC"}]},{"label":"Created, newest first","value":[{"field":"CREATED_DATE","order":"DESC"}]},{"label":"Created, oldest first","value":[{"field":"CREATED_DATE","order":"ASC"}]},{"label":"Expiration, latest first","value":[{"field":"EXPIRATION","order":"DESC"}]},{"label":"Expiration, soonest first","value":[{"field":"EXPIRATION","order":"ASC"}]},{"label":"Fee, highest first","value":[{"field":"FEE","order":"DESC"}]},{"label":"Fee, lowest first","value":[{"field":"FEE","order":"ASC"}]}]},{"name":"first","type":"Int","description":"Page size","value":3},{"name":"after","type":"String","description":"pageInfo.endCursor of the previous page"}]} />
@@ -159,3 +183,23 @@ Variables:
 ```
 
 `__typename` tells the kind of order: `SingleNFTOrder`, `CollectionOrder`, `TraitOrder`, `MultipleTraitOrder` or `SetBidOrder`. More on reading orders under [Order Book & Fills](/trading-api/order-book-and-fills/#reading-orders).
+
+## Response Fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `pageInfo.endCursor` | `String` | Pass as `after` for the next page |
+| `pageInfo.hasNextPage` | `Boolean` | Whether more results follow |
+| `node.__typename` | `String` | The kind of order: `SingleNFTOrder`, `CollectionOrder`, `TraitOrder`, `MultipleTraitOrder` or `SetBidOrder` |
+| `node.id` | `String` | The order id, which cancels, hides and fills take as an `Int64` |
+| `node.price` | `BigInt` | What one fill costs the buyer, fees included, in the currency's smallest unit |
+| `node.netAmount` | `BigInt` | What the seller receives per fill: `price` minus `fees` |
+| `node.fees` | `BigInt` | Platform fees and royalties per fill |
+| `node.currencyAddress` | `Address` | The order's currency; the zero address is native ETH |
+| `node.maker` | `Address` | The wallet that signed the order |
+| `node.isAsk` | `Boolean` | `true` for a listing, `false` for a bid |
+| `node.status` | `String` | `Active`, `Executed`, `Cancelled`, `Expired`, `Inactive` (the maker no longer holds the listed NFT) or `Outperformed` |
+| `node.startTime`, `node.expiration` | `DateTime` | When the order opens and expires |
+| `node.executions`, `node.maxExecutions` | `Int` | Fills so far, and how many the order allows |
+| `node.cancelsOffChain` | `Boolean` | Whether `cancelTradeOrders` cancels it without a transaction |
+| `node.marketPlaceAddress` | `Address` | The Seaport contract the order settles on, where fill and cancel transactions go |

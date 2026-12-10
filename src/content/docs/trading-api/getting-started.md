@@ -15,15 +15,22 @@ There are no API keys: a wallet signature is the only credential, as described u
 | Schema | Introspection is enabled: any GraphQL client can load the full schema from the endpoint. |
 | SDK | [`gondi`](https://www.npmjs.com/package/gondi) on npm, with its reference at [gondixyz.github.io/gondi-js](https://gondixyz.github.io/gondi-js/) |
 
+New here? The [Quickstart](/trading-api/quickstart/) places and cancels a bid end to end in one script.
+
 The pages in this section:
 
+* [Quickstart](/trading-api/quickstart/): sign in, bid, read the bid back and cancel it, in one script.
 * [Placing Bids](/trading-api/placing-bids/): the four kinds of bid and how to sign one.
 * [Stealth Bids](/trading-api/stealth-bids/): bids only the holders who can fill them see.
 * [Cancelling Orders](/trading-api/cancelling-orders/): gasless and onchain cancels.
 * [Order Book & Fills](/trading-api/order-book-and-fills/): reading bids and listings, and accepting a bid.
+* [Listing & Buying](/trading-api/listing-and-buying/): listing an NFT, buying a listing and cancelling a listing.
+* [Errors & Limits](/trading-api/errors-and-limits/): the error codes, rate limits and other limits.
 * [API Reference](/trading-api/reference/): one page per endpoint, with sample requests and responses and a Try it box for the public reads.
 
-To keep bids and listings competitive without writing code, the [GONDI Market Maker](/trading-api/market-maker/) is a ready-made desktop app built on this API.
+To keep bids and listings competitive without writing code, the [GONDI Market Maker](/trading-api/market-maker/) is a ready-made desktop app built on this API. To read GONDI data from an AI assistant instead, use the read-only [MCP server](/gondi-v3/mcp-server/).
+
+Questions or problems: ask in the [GONDI Discord](https://discord.gg/gondi). Changes to the API are listed in the [Changelog](/trading-api/changelog/).
 
 ## Signing In
 
@@ -31,7 +38,7 @@ Mutations that create or cancel orders act for the signed-in wallet: the order's
 
 1. `generateSignInNonce(nonceInput: { walletAddress })` returns a nonce.
 2. The wallet signs a [Sign-In with Ethereum](https://eips.ethereum.org/EIPS/eip-4361) message carrying that nonce, as a plain `personal_sign` message. This is a signature, not a transaction, so it costs no gas.
-3. `signInWithEthereum(siweInput: { message, signature })` returns a session token.
+3. `signInWithEthereum(siweInput: { message, signature })` returns a session token, valid for 60 days. When it expires, calls that need it answer `UNAUTHORIZED`: sign in again.
 4. Send it as `Authorization: Bearer <token>` on every call that publishes, cancels or accepts an order.
 
 The API checks the message strictly and rejects it unless:
@@ -123,6 +130,22 @@ await approval.waitTxInBlock();
 ```
 
 The other pages reuse this `gondi` client and `WETH` constant in their SDK examples.
+
+## NFT Approval
+
+Listing an NFT, or selling one into a bid, needs one approval per NFT contract: Seaport moves the NFT through the operator the collection's `seaportConduitKey` names. For OpenSea's key, `0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000`, which every Ethereum collection uses today, approve the OpenSea conduit, `0x1E0049783F008A0085193E00003D00cd54003c71`; a wallet that ever listed the collection on OpenSea has already approved it. For the zero key, approve Seaport 1.6.
+
+```ts
+const OPENSEA_CONDUIT = '0x1E0049783F008A0085193E00003D00cd54003c71';
+const PUDGY_PENGUINS = '0xBd3531dA5CF5857e7CfAA92426877b022e612cf8';
+
+const nftApproval = await gondi.approveNFTForAll({
+  nftAddress: PUDGY_PENGUINS,
+  standard: 'ERC721',
+  to: OPENSEA_CONDUIT,
+});
+await nftApproval.waitTxInBlock();
+```
 
 :::caution
 The wallet signs orders that move real funds. Keep its private key out of logs and prompts, and only approve the contracts listed here and under [Protocol Contracts](/gondi-v3/protocol-contracts/).
