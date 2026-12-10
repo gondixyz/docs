@@ -178,7 +178,6 @@ export default defineConfig({
                 },
               ],
             },
-            'trading-api/changelog',
           ],
         },
         {

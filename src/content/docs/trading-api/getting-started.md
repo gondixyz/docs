@@ -28,7 +28,7 @@ The pages in this section:
 
 To keep bids and listings competitive without writing code, the [GONDI Market Maker](/trading-api/market-maker/) is a ready-made desktop app built on this API. To read GONDI data from an AI assistant instead, use the read-only [MCP server](/gondi-v3/mcp-server/).
 
-Questions or problems: ask in the [GONDI Discord](https://discord.gg/gondi). Changes to the API are listed in the [Changelog](/trading-api/changelog/).
+Questions or problems: ask in the [GONDI Discord](https://discord.gg/gondi).
 
 ## Signing In
 

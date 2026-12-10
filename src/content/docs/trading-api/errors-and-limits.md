@@ -19,7 +19,7 @@ The API answers GraphQL errors with HTTP 200 and an `errors` array, as GraphQL s
 }
 ```
 
-Read `errors[].message`. It is either a code from the table below, or a readable message for an input the API refused. `path` names the field that failed. The API sets no `extensions.code`.
+Read `errors[].message`. It is either a code from the table below, or a readable message for an input the API refused. `path` names the field that failed. These errors carry no `extensions.code`; only the HTTP 429 and 401 answers under [Rate Limits](#rate-limits) do.
 
 Check `errors` on every response, not only the HTTP status: a query that names an unknown field, or a variable of the wrong type, also answers HTTP 200, with the problem in `message` and its place in the query in `locations`.
 
@@ -54,11 +54,26 @@ An input the API cannot accept comes back as a readable message rather than a co
 
 ## Rate Limits
 
-The API is rate-limited per client IP at its edge, by Cloudflare. Over the limit, it answers **HTTP 429** with a `Retry-After` header: the seconds to wait before the next request. Wait that long, then retry; do not retry in a loop.
+Each client IP may send **1,500 requests per minute**, counted in fixed one-minute windows. On top of that, Cloudflare limits short bursts: many requests within a few seconds can be refused even while the minute's total is under 1,500.
 
-The limit is not published and may change, so pace requests instead of bursting them. To read many orders, page through them with `first` and `after` rather than firing parallel requests, and keep the session token rather than signing in on every call.
+Over either limit, the API answers **HTTP 429** with a `Retry-After` header: the seconds to wait before the next request. Wait that long, then retry; do not retry in a loop. The per-minute limit answers with a GraphQL-shaped body:
 
-A 429 sent to a browser on a site other than gondi.xyz carries no CORS headers, so the browser reports it as a network error.
+```json
+{
+  "errors": [
+    {
+      "message": "Rate limit exceeded",
+      "extensions": { "code": "RATE_LIMITED" }
+    }
+  ]
+}
+```
+
+To stay under both limits, spread requests out instead of sending them in parallel bursts. To read many orders, page through them with `first` and `after`, keep the session token rather than signing in on every call, and use [Live Updates](/trading-api/live-updates/) instead of polling the order book. Messages on an open WebSocket are not counted.
+
+An integration that needs more can ask for an API key on [Discord](https://discord.gg/gondi). Sent in an `x-api-key` header, the key gets a per-minute budget of its own instead of the IP's. An unknown or revoked key is refused with HTTP 401 and the code `INVALID_API_KEY`.
+
+A 429 sent to a browser on a site other than gondi.xyz may carry no CORS headers, so the browser reports it as a network error.
 
 ## Other Limits
 
