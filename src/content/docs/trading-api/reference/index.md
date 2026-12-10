@@ -11,7 +11,6 @@ One page per endpoint of the trading API. The guides in this section explain the
 | Sign-in | None for reads. Publishing, cancelling and filling need `Authorization: Bearer <token>`, from [Sign In With Ethereum](/trading-api/reference/sign-in-with-ethereum/). |
 | Amounts | Strings in the currency's smallest unit: 1 WETH is `"1000000000000000000"`. |
 | Times | Unix seconds, as strings. |
-| Postman | [Download the collection](/gondi-trading-api.postman_collection.json) with every request below. |
 
 Pages with a public read have a **Try it** box that runs the request from your browser.
 

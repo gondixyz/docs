@@ -56,6 +56,3 @@ matter when an agent edits this repository.
   `https://api.gondi.xyz/graphql` from the browser, never with a token. It works
   only while the API's CORS origins include `https://docs.gondi.xyz`. Anything
   else dynamic belongs in the frontend app, not here.
-- The reference pages under `src/content/docs/trading-api/reference/` and
-  `public/gondi-trading-api.postman_collection.json` document the same
-  endpoints with the same sample requests: change one, change the other.
