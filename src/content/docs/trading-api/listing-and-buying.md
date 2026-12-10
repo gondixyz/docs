@@ -125,7 +125,7 @@ To find the listing of one NFT, pass `nfts: [{ nftId, collectionId }]` instead o
 
 `getOrderSaleCalldata(orderIdInt64, nftId, taker)` returns the Seaport transaction that fills the listing for `taker`, the signed-in buyer. Send it to the listing's `marketPlaceAddress` from that wallet. The NFT goes to `taker`.
 
-This sketch reuses the `graphql` helper and the viem `wallet` from the [Quickstart](/trading-api/quickstart/):
+In this sketch, `graphql(query, variables)` posts to the API with the session token from [Signing In](/trading-api/getting-started/#signing-in) and returns `data`, and `wallet` is a viem wallet client for `account`, extended with `publicActions`:
 
 ```ts
 const SEAPORT = '0x0000000000000068F116a894984e2DB1123eB395';

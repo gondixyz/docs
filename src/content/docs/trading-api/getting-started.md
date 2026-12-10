@@ -15,11 +15,8 @@ There are no API keys: a wallet signature is the only credential, as described u
 | Schema | Introspection is enabled: any GraphQL client can load the full schema from the endpoint. |
 | SDK | [`gondi`](https://www.npmjs.com/package/gondi) on npm, with its reference at [gondixyz.github.io/gondi-js](https://gondixyz.github.io/gondi-js/) |
 
-New here? The [Quickstart](/trading-api/quickstart/) places and cancels a bid end to end in one script.
-
 The pages in this section:
 
-* [Quickstart](/trading-api/quickstart/): sign in, bid, read the bid back and cancel it, in one script.
 * [Placing Bids](/trading-api/placing-bids/): the four kinds of bid and how to sign one.
 * [Stealth Bids](/trading-api/stealth-bids/): bids only the holders who can fill them see.
 * [Cancelling Orders](/trading-api/cancelling-orders/): gasless and onchain cancels.
