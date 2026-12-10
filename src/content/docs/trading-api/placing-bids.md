@@ -10,7 +10,7 @@ GONDI has four kinds of bid. Each has its own mutation, and all of them take the
 | Single NFT | `publishOrderForNft` | One NFT, named by `contractAddress` and `tokenId` |
 | Collection | `publishOrderForCollection` | Any NFT of `collectionId` (ERC-721 collections only) |
 | Trait | `publishOrderForTrait` | Any NFT carrying the trait in `traitIds`. With several ids it is a multi-trait bid: the NFT must carry all of them. |
-| Set | `publishOrderForNftSet` | Any NFT in `nftIds`, a handpicked set of 2 to 1,000 NFTs of `collectionId` |
+| Set | `publishOrderForNftSet` | Any NFT in `nftIds`, a handpicked set of 2 to 1,000 NFTs of `collectionId` (ERC-721 collections only), or any that matches a [trait condition](/trading-api/reference/publish-order-for-nft-set/#trait-conditions) |
 
 Collection, trait and set bids fill up to `maxExecutions` times (default 1), one NFT per fill.
 

@@ -135,6 +135,7 @@ export default defineConfig({
                         'trading-api/reference/publish-order-for-nft',
                         'trading-api/reference/publish-order-for-collection',
                         'trading-api/reference/publish-order-for-trait',
+                        'trading-api/reference/publish-order-for-nft-set',
                         'trading-api/reference/publish-bulk-orders-for-nfts',
                       ],
                     },

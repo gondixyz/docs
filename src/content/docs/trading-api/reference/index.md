@@ -43,6 +43,7 @@ Every page has a curl example. Pages with a public read also have a **Try it** b
 | [List or Bid on an NFT](/trading-api/reference/publish-order-for-nft/) | `publishOrderForNft` | Publishes a listing (`isAsk: true`) or a bid (`isAsk: false`) on one NFT. |
 | [Bid on a Collection](/trading-api/reference/publish-order-for-collection/) | `publishOrderForCollection` | Publishes a bid that any NFT of an ERC-721 collection can fill, up to `maxExecutions` times, one NFT per fill. |
 | [Bid on Traits](/trading-api/reference/publish-order-for-trait/) | `publishOrderForTrait` | Publishes a bid that any NFT carrying every trait in `traitIds` can fill. |
+| [Bid on a Set of NFTs](/trading-api/reference/publish-order-for-nft-set/) | `publishOrderForNftSet` | Publishes a bid that any NFT of a handpicked set of one ERC-721 collection can fill, up to `maxExecutions` times, one NFT per fill. |
 | [Bulk Listings and Bids](/trading-api/reference/publish-bulk-orders-for-nfts/) | `publishBulkOrdersForNfts` | Publishes many single-NFT listings or bids with one signature, a Seaport bulk order. |
 
 ## Fills
