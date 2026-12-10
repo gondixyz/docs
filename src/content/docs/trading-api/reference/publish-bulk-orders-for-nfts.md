@@ -94,6 +94,45 @@ Variables:
 }
 ```
 
+With curl, `GONDI_TOKEN` holding the session token:
+
+```bash
+curl https://api.gondi.xyz/graphql \
+  -H 'content-type: application/json' \
+  -H "authorization: Bearer $GONDI_TOKEN" \
+  --data @- <<'EOF'
+{
+  "query": "mutation PublishBulkOrders($bulkInput: BulkNFTOrdersInput!){result: publishBulkOrdersForNfts(bulkInput: $bulkInput){__typename ... on BulkNFTOrdersResult{orders{id nft{id}price isAsk status expiration}openSeaListings{tokenId status failureReason}}... on SignatureRequest{key typedData{types primaryType domain message}}}}",
+  "variables": {
+    "bulkInput": {
+      "listOnOpenSea": false,
+      "orders": [
+        {
+          "contractAddress": "0xBd3531dA5CF5857e7CfAA92426877b022e612cf8",
+          "tokenId": "1",
+          "isAsk": true,
+          "currencyAddress": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "price": "12000000000000000000",
+          "startTime": "1767225600",
+          "expirationTime": "1767830400"
+        },
+        {
+          "contractAddress": "0xBd3531dA5CF5857e7CfAA92426877b022e612cf8",
+          "tokenId": "2",
+          "isAsk": true,
+          "currencyAddress": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "price": "12500000000000000000",
+          "startTime": "1767225600",
+          "expirationTime": "1767830400"
+        }
+      ],
+      "signature": null
+    }
+  }
+}
+EOF
+```
+
 ## Response
 
 The first call returns the bulk order to sign:
@@ -140,3 +179,13 @@ The first call returns the bulk order to sign:
   }
 }
 ```
+
+## Response Fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `__typename` | `String` | `SignatureRequest` on the first call, the order type once published |
+| `key` | `String` | The input field the signature goes in, `signature` |
+| `typedData` | `TypedData` | The [EIP-712](https://eips.ethereum.org/EIPS/eip-712) payload to sign: `domain`, `types`, `primaryType` and `message`, ready for viem's `signTypedData` or `eth_signTypedData_v4` |
+| `orders` | `[SingleNFTOrder]` | The published orders, with `nft.id`, `price`, `isAsk`, `status` and `expiration` |
+| `openSeaListings` | `[OpenSeaListingResult]` | With `listOnOpenSea`: each ask's OpenSea listing, `PENDING`, `POSTED` or `FAILED` with its `failureReason` |

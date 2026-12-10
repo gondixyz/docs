@@ -36,6 +36,22 @@ Variables:
 }
 ```
 
+With curl, `GONDI_TOKEN` holding the session token:
+
+```bash
+curl https://api.gondi.xyz/graphql \
+  -H 'content-type: application/json' \
+  -H "authorization: Bearer $GONDI_TOKEN" \
+  --data @- <<'EOF'
+{
+  "query": "mutation ShowOrder($id: Int64!){showOrder(orderIdInt64: $id){id status}}",
+  "variables": {
+    "id": 6214122524
+  }
+}
+EOF
+```
+
 ## Response
 
 ```json
@@ -48,3 +64,10 @@ Variables:
   }
 }
 ```
+
+## Response Fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | `Int64` | The order |
+| `status` | `String` | The order's status, back in GONDI's order book |

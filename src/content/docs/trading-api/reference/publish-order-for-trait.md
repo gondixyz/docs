@@ -89,6 +89,30 @@ Variables:
 }
 ```
 
+With curl, `GONDI_TOKEN` holding the session token:
+
+```bash
+curl https://api.gondi.xyz/graphql \
+  -H 'content-type: application/json' \
+  -H "authorization: Bearer $GONDI_TOKEN" \
+  --data @- <<'EOF'
+{
+  "query": "mutation PublishOrderForTrait($orderInput: TraitOrderInput!){result: publishOrderForTrait(orderInput: $orderInput){__typename ... on TraitOrder{id price netAmount fees currencyAddress maker isAsk status startTime expiration executions maxExecutions cancelsOffChain marketPlaceAddress}... on SignatureRequest{key typedData{types primaryType domain message}}}}",
+  "variables": {
+    "orderInput": {
+      "traitIds": [12276798],
+      "isAsk": false,
+      "currencyAddress": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "price": "2100000000000000000",
+      "startTime": "1767225600",
+      "expirationTime": "1767312000",
+      "signature": null
+    }
+  }
+}
+EOF
+```
+
 ## Response
 
 The first call returns the order to sign:
@@ -137,3 +161,23 @@ The first call returns the order to sign:
 ```
 
 The query selects `TraitOrder`; add `... on MultipleTraitOrder` with the same fields for a bid on several traits. Trait ids are listed under [Finding Collections, NFTs and Traits](/trading-api/getting-started/#finding-collections-nfts-and-traits).
+
+## Response Fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `__typename` | `String` | `SignatureRequest` on the first call, the order type once published |
+| `key` | `String` | The input field the signature goes in, `signature` |
+| `typedData` | `TypedData` | The [EIP-712](https://eips.ethereum.org/EIPS/eip-712) payload to sign: `domain`, `types`, `primaryType` and `message`, ready for viem's `signTypedData` or `eth_signTypedData_v4` |
+| `id` | `String` | The order id, which cancels, hides and fills take as an `Int64` |
+| `price` | `BigInt` | What one fill costs the buyer, fees included, in the currency's smallest unit |
+| `netAmount` | `BigInt` | What the seller receives per fill: `price` minus `fees` |
+| `fees` | `BigInt` | Platform fees and royalties per fill |
+| `currencyAddress` | `Address` | The order's currency; the zero address is native ETH |
+| `maker` | `Address` | The wallet that signed the order |
+| `isAsk` | `Boolean` | `true` for a listing, `false` for a bid |
+| `status` | `String` | `Active`, `Executed`, `Cancelled`, `Expired`, `Inactive` (the maker no longer holds the listed NFT) or `Outperformed` |
+| `startTime`, `expiration` | `DateTime` | When the order opens and expires |
+| `executions`, `maxExecutions` | `Int` | Fills so far, and how many the order allows |
+| `cancelsOffChain` | `Boolean` | Whether `cancelTradeOrders` cancels it without a transaction |
+| `marketPlaceAddress` | `Address` | The Seaport contract the order settles on, where fill and cancel transactions go |
