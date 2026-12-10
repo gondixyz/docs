@@ -50,5 +50,9 @@ matter when an agent edits this repository.
 - `starlight-llms-txt` (`/llms.txt`, `/llms-full.txt`, `/llms-small.txt`) is
   pinned to `0.11.0`: `0.12.0` depends on `@astrojs/mdx` 8, which needs Astro
   `^7.2.10`. Bump it together with `astro`. It already skips `draft: true` pages.
-- The site is fully static (`dist/`). There is no backend and no runtime data
-  fetching; anything dynamic belongs in the frontend app, not here.
+- The site is fully static (`dist/`). There is no backend, and the only runtime
+  data fetching is the Trading API reference's Try it box
+  (`src/components/TryIt.astro`): public reads the reader runs against
+  `https://api.gondi.xyz/graphql` from the browser, never with a token. It works
+  only while the API's CORS origins include `https://docs.gondi.xyz`. Anything
+  else dynamic belongs in the frontend app, not here.

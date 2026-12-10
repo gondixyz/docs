@@ -1,0 +1,142 @@
+---
+title: "List Collections"
+description: "The collections GONDI supports, with their floor and best bid, one page at a time."
+---
+
+import TryIt from '../../../../components/TryIt.astro';
+
+| | |
+| --- | --- |
+| Query | `listCollections` |
+| Endpoint | `POST https://api.gondi.xyz/graphql` |
+| Sign-in | Not needed |
+
+The collections GONDI supports, with their floor and best bid, one page at a time.
+
+## Arguments
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `searchTerm` | `String` | Collections whose name matches |
+| `collections` | `[Int!]` | Only these collection ids |
+| `standards` | `[TokenStandardType!]` | `ERC721`, `ERC1155`, `CRYPTOPUNKS`, `OLD_ERC721` |
+| `blockchains` | `[BlockchainEnum!]` | Only collections on these chains |
+| `sortBy` | `[CollectionSortInput!]` | Sort order |
+| `first` | `Int` | Page size |
+| `after` | `String` | `pageInfo.endCursor` of the previous page |
+
+## Request
+
+```graphql
+query ListCollections($searchTerm: String, $first: Int, $after: String) {
+  listCollections(searchTerm: $searchTerm, first: $first, after: $after) {
+    pageInfo {
+      endCursor
+      hasNextPage
+    }
+    edges {
+      node {
+        id
+        name
+        slug
+        contractData {
+          contractAddress
+          blockchain
+        }
+        statistics {
+          floorPrice {
+            amount
+            currency {
+              address
+            }
+          }
+          highestBid {
+            netAmount
+            currency {
+              address
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+Variables:
+
+```json
+{
+  "searchTerm": "pudgy",
+  "first": 3
+}
+```
+
+<TryIt query={"query ListCollections($searchTerm: String, $first: Int, $after: String) {\n  listCollections(searchTerm: $searchTerm, first: $first, after: $after) {\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n    edges {\n      node {\n        id\n        name\n        slug\n        contractData {\n          contractAddress\n          blockchain\n        }\n        statistics {\n          floorPrice {\n            amount\n            currency {\n              address\n            }\n          }\n          highestBid {\n            netAmount\n            currency {\n              address\n            }\n          }\n        }\n      }\n    }\n  }\n}"} fields={[{"name":"searchTerm","type":"String","description":"Collections whose name matches","value":"pudgy"},{"name":"first","type":"Int","description":"Page size","value":3},{"name":"after","type":"String","description":"pageInfo.endCursor of the previous page"}]} />
+
+## Response
+
+```json
+{
+  "data": {
+    "listCollections": {
+      "pageInfo": {
+        "endCursor": "Mg==",
+        "hasNextPage": false
+      },
+      "edges": [
+        {
+          "node": {
+            "id": "2173",
+            "name": "Pudgy Penguins",
+            "slug": "pudgypenguins",
+            "contractData": {
+              "contractAddress": "0xbd3531da5cf5857e7cfaa92426877b022e612cf8",
+              "blockchain": "ethereum"
+            },
+            "statistics": {
+              "floorPrice": {
+                "amount": 2.0298,
+                "currency": {
+                  "address": "0x0000000000000000000000000000000000000000"
+                }
+              },
+              "highestBid": {
+                "netAmount": "1920350000000000000",
+                "currency": {
+                  "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+                }
+              }
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "12668",
+            "name": "Lil Pudgys",
+            "slug": "lilpudgys",
+            "contractData": {
+              "contractAddress": "0x524cab2ec69124574082676e6f654a18df49a048",
+              "blockchain": "ethereum"
+            },
+            "statistics": {
+              "floorPrice": {
+                "amount": 0.2228,
+                "currency": {
+                  "address": "0x0000000000000000000000000000000000000000"
+                }
+              },
+              "highestBid": {
+                "netAmount": "216810000000000000",
+                "currency": {
+                  "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+```

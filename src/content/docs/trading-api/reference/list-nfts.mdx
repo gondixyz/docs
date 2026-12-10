@@ -1,0 +1,101 @@
+---
+title: "List NFTs"
+description: "NFTs, filtered by owner, collection, traits and more."
+---
+
+import TryIt from '../../../../components/TryIt.astro';
+
+| | |
+| --- | --- |
+| Query | `listNfts` |
+| Endpoint | `POST https://api.gondi.xyz/graphql` |
+| Sign-in | Not needed |
+
+NFTs, filtered by owner, collection, traits and more. With `ownersFilter` it lists a wallet's holdings, such as the NFTs it can list or sell into a bid.
+
+## Arguments
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ownersFilter` | `NftOwnersFilterInput` | `owners`, `excludeOwners`, and which holdings count: `withInWallet`, `withInLoan`, `withInStash`, `withInVault` |
+| `slugs` | `[String!]` | Only NFTs of these collections |
+| `nftIds` | `[Int!]` | Only these NFTs |
+| `withBids` | `Boolean` | Only NFTs with at least one active bid (`true`), or with none (`false`) |
+| `standards` | `[TokenStandardType!]` | `ERC721`, `ERC1155`, `CRYPTOPUNKS`, `OLD_ERC721` |
+| `sortBy` | `[NftsSortInput!]` | Sort order |
+| `first` | `Int` | Page size |
+| `after` | `String` | `pageInfo.endCursor` of the previous page |
+
+## Request
+
+```graphql
+query ListNfts($owner: Address!, $first: Int, $after: String) {
+  listNfts(ownersFilter: { owners: [$owner], withInWallet: true }, first: $first, after: $after) {
+    pageInfo {
+      endCursor
+      hasNextPage
+    }
+    edges {
+      node {
+        id
+        tokenId
+        name
+        collection {
+          id
+          slug
+        }
+      }
+    }
+  }
+}
+```
+
+Variables:
+
+```json
+{
+  "owner": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+  "first": 3
+}
+```
+
+<TryIt query={"query ListNfts($owner: Address!, $first: Int, $after: String) {\n  listNfts(ownersFilter: { owners: [$owner], withInWallet: true }, first: $first, after: $after) {\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n    edges {\n      node {\n        id\n        tokenId\n        name\n        collection {\n          id\n          slug\n        }\n      }\n    }\n  }\n}"} fields={[{"name":"owner","type":"Address!","description":"The wallet whose NFTs to list","value":"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"},{"name":"first","type":"Int","description":"Page size","value":3},{"name":"after","type":"String","description":"pageInfo.endCursor of the previous page"}]} />
+
+## Response
+
+```json
+{
+  "data": {
+    "listNfts": {
+      "pageInfo": {
+        "endCursor": "Mg==",
+        "hasNextPage": true
+      },
+      "edges": [
+        {
+          "node": {
+            "id": "9483253",
+            "tokenId": "30028",
+            "name": "Holding (Song + Cover Art - Variant #1)",
+            "collection": {
+              "id": "13637",
+              "slug": "makersplace-2a46"
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "9336913",
+            "tokenId": "6117",
+            "name": "finiliar #6117",
+            "collection": {
+              "id": "13574",
+              "slug": "finiliar"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+```

@@ -1,0 +1,64 @@
+---
+title: "Get NFT by Slug and Token"
+description: "An NFT by its collection's slug and its token id."
+---
+
+import TryIt from '../../../../components/TryIt.astro';
+
+| | |
+| --- | --- |
+| Query | `getNftBySlugAndTokenId` |
+| Endpoint | `POST https://api.gondi.xyz/graphql` |
+| Sign-in | Not needed |
+
+An NFT by its collection's slug and its token id.
+
+## Arguments
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `slug` | `String!` | The collection's slug |
+| `tokenId` | `BigInt!` | The token id |
+
+## Request
+
+```graphql
+query GetNftBySlug($slug: String!, $tokenId: BigInt!) {
+  getNftBySlugAndTokenId(slug: $slug, tokenId: $tokenId) {
+    id
+    tokenId
+    name
+    collection {
+      id
+    }
+  }
+}
+```
+
+Variables:
+
+```json
+{
+  "slug": "pudgypenguins",
+  "tokenId": "1"
+}
+```
+
+<TryIt query={"query GetNftBySlug($slug: String!, $tokenId: BigInt!) {\n  getNftBySlugAndTokenId(slug: $slug, tokenId: $tokenId) {\n    id\n    tokenId\n    name\n    collection {\n      id\n    }\n  }\n}"} fields={[{"name":"slug","type":"String!","description":"The collection's slug","value":"pudgypenguins"},{"name":"tokenId","type":"BigInt!","description":"The token id","value":"1"}]} />
+
+## Response
+
+```json
+{
+  "data": {
+    "getNftBySlugAndTokenId": {
+      "id": "1643442",
+      "tokenId": "1",
+      "name": "Pudgy Penguin #1",
+      "collection": {
+        "id": "2173"
+      }
+    }
+  }
+}
+```

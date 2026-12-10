@@ -1,0 +1,48 @@
+---
+title: "Generate Sign-In Nonce"
+description: "Returns a one-time nonce for a wallet, the first step of Signing In."
+---
+
+| | |
+| --- | --- |
+| Mutation | `generateSignInNonce` |
+| Endpoint | `POST https://api.gondi.xyz/graphql` |
+| Sign-in | Not needed |
+
+Returns a one-time nonce for a wallet, the first step of [Signing In](/trading-api/getting-started/#signing-in). The wallet signs a Sign-In with Ethereum message carrying it, and `signInWithEthereum` exchanges that signature for a session token. Each call replaces the wallet's previous nonce.
+
+## Arguments
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `nonceInput.walletAddress` | `Address!` | The wallet signing in, EIP-55 checksummed |
+| `nonceInput.blockchain` | `String` | `ETHEREUM` |
+
+## Request
+
+```graphql
+mutation GenerateSignInNonce($nonceInput: NonceInput!) {
+  generateSignInNonce(nonceInput: $nonceInput)
+}
+```
+
+Variables:
+
+```json
+{
+  "nonceInput": {
+    "walletAddress": "0xYourChecksummedWalletAddress",
+    "blockchain": "ETHEREUM"
+  }
+}
+```
+
+## Response
+
+```json
+{
+  "data": {
+    "generateSignInNonce": "k3Jd9QwT2xLmV8pZ"
+  }
+}
+```

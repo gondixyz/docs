@@ -27,7 +27,7 @@ description: "Read bids and listings from the GONDI API, and build the transacti
 query CollectionBids {
   listOrdersV2(
     side: BID
-    collectionIds: [2173]
+    collectionIds: [2173] # Pudgy Penguins
     marketplaces: [NATIVE]
     statuses: [Active]
     first: 20
