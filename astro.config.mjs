@@ -82,122 +82,128 @@ export default defineConfig({
       credits: false,
       plugins: [llmsTxt],
       sidebar: [
+        { label: 'Introducing GONDI', link: '/' },
         {
-          label: 'GONDI V3.2',
+          label: 'Trading',
           items: [
-            v3('gondi-v3-2'),
-            { label: 'Private Offers', link: '/gondi-v3/loan-offers/#offer-options' },
-          ],
-        },
-        {
-          label: 'GONDI V3.1',
-          items: [
-            { label: 'Introducing GONDI', link: '/' },
             v3('buy-and-sell-on-gondi'),
             v3('off-market-listings'),
             v3('trades'),
+            'trading-api/market-maker',
+            {
+              label: 'Trading API',
+              items: [
+                'trading-api/getting-started',
+                'trading-api/placing-bids',
+                'trading-api/stealth-bids',
+                'trading-api/cancelling-orders',
+                'trading-api/order-book-and-fills',
+                {
+                  label: 'API Reference',
+                  collapsed: true,
+                  items: [
+                    { label: 'Overview', slug: 'trading-api/reference' },
+                    {
+                      label: 'Authentication',
+                      items: [
+                        'trading-api/reference/generate-sign-in-nonce',
+                        'trading-api/reference/sign-in-with-ethereum',
+                      ],
+                    },
+                    {
+                      label: 'Collections and NFTs',
+                      items: [
+                        'trading-api/reference/get-collection-by-slug',
+                        'trading-api/reference/list-collections',
+                        'trading-api/reference/get-nft-by-slug-and-token-id',
+                        'trading-api/reference/list-nfts',
+                      ],
+                    },
+                    {
+                      label: 'Order Book',
+                      items: ['trading-api/reference/list-orders'],
+                    },
+                    {
+                      label: 'Publishing Orders',
+                      items: [
+                        'trading-api/reference/publish-order-for-nft',
+                        'trading-api/reference/publish-order-for-collection',
+                        'trading-api/reference/publish-order-for-trait',
+                        'trading-api/reference/publish-bulk-orders-for-nfts',
+                      ],
+                    },
+                    {
+                      label: 'Fills',
+                      items: ['trading-api/reference/get-order-sale-calldata'],
+                    },
+                    {
+                      label: 'Cancelling',
+                      items: [
+                        'trading-api/reference/cancel-trade-orders',
+                        'trading-api/reference/get-cancel-orders-calldata',
+                        'trading-api/reference/hide-order',
+                        'trading-api/reference/show-order',
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Lending',
+          items: [
             v3('loan-basics'),
             v3('loan-offers'),
+            { label: 'Private Offers', link: '/gondi-v3/loan-offers/#offer-options' },
+            v3('gondi-v3-2'),
             v3('refinancing'),
             v3('renegotiations'),
             v3('sell-and-repay'),
             v3('purchase-bundler'),
             v3('liquidations-buyouts-and-auctions'),
+            v3('lend-with-an-agent'),
+            {
+              label: 'How-to Guides',
+              items: [
+                {
+                  label: 'How to Make a Loan Offer',
+                  items: [
+                    { label: 'Overview', slug: 'learn/how-to-make-a-loan-offer' },
+                    'learn/how-to-make-a-loan-offer/standard-loan-offers',
+                    'learn/how-to-make-a-loan-offer/collection-loan-offers',
+                  ],
+                },
+                {
+                  label: 'How to Refinance a Loan',
+                  items: [
+                    { label: 'Overview', slug: 'learn/how-to-refinance-a-loan' },
+                    'learn/how-to-refinance-a-loan/full-loan-refinancing',
+                    'learn/how-to-refinance-a-loan/partial-tranche-refinancing',
+                    'learn/how-to-refinance-a-loan/trim-the-top-refinancing',
+                  ],
+                },
+                'learn/how-to-renegotiate-a-loan',
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Protocol',
+          items: [
             v3('vaults-and-stash'),
             v3('protocol-contracts'),
-            v3('lend-with-an-agent'),
-            v3('mcp-server'),
-            v3('erc-721c-whitelisting'),
             v3('protocol-fees'),
+            v3('erc-721c-whitelisting'),
             v3('whitelisted-collections'),
+            v3('mcp-server'),
             v3('security-and-audits'),
-            v3('glossary'),
             v3('protocol-disclosures'),
+            v3('glossary'),
           ],
         },
-        {
-          label: 'Trading API',
-          items: [
-            'trading-api/getting-started',
-            'trading-api/placing-bids',
-            'trading-api/stealth-bids',
-            'trading-api/cancelling-orders',
-            'trading-api/order-book-and-fills',
-            'trading-api/market-maker',
-            {
-              label: 'API Reference',
-              items: [
-                { label: 'Overview', slug: 'trading-api/reference' },
-                {
-                  label: 'Authentication',
-                  items: [
-                    'trading-api/reference/generate-sign-in-nonce',
-                    'trading-api/reference/sign-in-with-ethereum',
-                  ],
-                },
-                {
-                  label: 'Collections and NFTs',
-                  items: [
-                    'trading-api/reference/get-collection-by-slug',
-                    'trading-api/reference/list-collections',
-                    'trading-api/reference/get-nft-by-slug-and-token-id',
-                    'trading-api/reference/list-nfts',
-                  ],
-                },
-                {
-                  label: 'Order Book',
-                  items: ['trading-api/reference/list-orders'],
-                },
-                {
-                  label: 'Publishing Orders',
-                  items: [
-                    'trading-api/reference/publish-order-for-nft',
-                    'trading-api/reference/publish-order-for-collection',
-                    'trading-api/reference/publish-order-for-trait',
-                    'trading-api/reference/publish-bulk-orders-for-nfts',
-                  ],
-                },
-                {
-                  label: 'Fills',
-                  items: ['trading-api/reference/get-order-sale-calldata'],
-                },
-                {
-                  label: 'Cancelling',
-                  items: [
-                    'trading-api/reference/cancel-trade-orders',
-                    'trading-api/reference/get-cancel-orders-calldata',
-                    'trading-api/reference/hide-order',
-                    'trading-api/reference/show-order',
-                  ],
-                },
-              ],
-            },
-          ],
-        },
-        {
-          label: 'Guides',
-          items: [
-            {
-              label: 'How to Make a Loan Offer',
-              items: [
-                { label: 'Overview', slug: 'learn/how-to-make-a-loan-offer' },
-                'learn/how-to-make-a-loan-offer/standard-loan-offers',
-                'learn/how-to-make-a-loan-offer/collection-loan-offers',
-              ],
-            },
-            {
-              label: 'How to Refinance a Loan',
-              items: [
-                { label: 'Overview', slug: 'learn/how-to-refinance-a-loan' },
-                'learn/how-to-refinance-a-loan/full-loan-refinancing',
-                'learn/how-to-refinance-a-loan/partial-tranche-refinancing',
-                'learn/how-to-refinance-a-loan/trim-the-top-refinancing',
-              ],
-            },
-            'learn/how-to-renegotiate-a-loan',
-            'faq',
-          ],
-        },
+        'faq',
         {
           label: 'Connect',
           items: ['connect/official-links'],
