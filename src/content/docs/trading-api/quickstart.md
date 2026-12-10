@@ -9,7 +9,8 @@ You need:
 
 * [Node.js](https://nodejs.org) 22 or later, or [Bun](https://bun.sh).
 * A wallet's private key in `PRIVATE_KEY`, holding at least 0.01 WETH and a little ETH for the one-time WETH approval.
-* An Ethereum RPC URL in `RPC_URL`, from any provider.
+
+The scripts reach Ethereum through the public RPC `https://ethereum-rpc.publicnode.com`. Public endpoints are rate limited and sometimes slow; for better reliability, set `RPC_URL` to a private RPC from a provider such as Alchemy or Infura (`RPC_URL=https://… PRIVATE_KEY=0x… npx tsx quickstart.mts`).
 
 The bid is real: while it is live, anyone holding a Pudgy Penguin can sell into it. Step 6 cancels it at once, and it expires in an hour anyway.
 
@@ -23,7 +24,7 @@ The script uses only `fetch` and [viem](https://viem.sh) for signing. Save it as
 
 ```bash
 npm install viem
-PRIVATE_KEY=0x… RPC_URL=https://… npx tsx quickstart.mts
+PRIVATE_KEY=0x… npx tsx quickstart.mts
 ```
 
 Each step maps to a guide:
@@ -57,7 +58,7 @@ const account = privateKeyToAccount(process.env.PRIVATE_KEY as Hex);
 const wallet = createWalletClient({
   account,
   chain: mainnet,
-  transport: http(process.env.RPC_URL),
+  transport: http(process.env.RPC_URL ?? 'https://ethereum-rpc.publicnode.com'),
 }).extend(publicActions);
 
 let token: string | undefined;
@@ -193,7 +194,7 @@ The SDK signs in on its first call and runs both publish calls in `makeOrder`. S
 
 ```bash
 npm install gondi viem
-PRIVATE_KEY=0x… RPC_URL=https://… npx tsx quickstart-sdk.mts
+PRIVATE_KEY=0x… npx tsx quickstart-sdk.mts
 ```
 
 ```ts
@@ -207,7 +208,11 @@ const WETH = '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2';
 
 const account = privateKeyToAccount(process.env.PRIVATE_KEY as Hex);
 const gondi = new Gondi({
-  wallet: createWalletClient({ account, chain: mainnet, transport: http(process.env.RPC_URL) }),
+  wallet: createWalletClient({
+    account,
+    chain: mainnet,
+    transport: http(process.env.RPC_URL ?? 'https://ethereum-rpc.publicnode.com'),
+  }),
 });
 
 // The SDK signs in on its first call.
