@@ -190,6 +190,24 @@ export default defineConfig({
                         'lending-api/reference/get-top-lenders',
                       ],
                     },
+                    {
+                      label: 'Making Offers',
+                      items: [
+                        'lending-api/reference/make-collection-offer',
+                        'lending-api/reference/make-single-nft-offer',
+                        'lending-api/reference/make-trait-offer',
+                        'lending-api/reference/hide-offer',
+                      ],
+                    },
+                    {
+                      label: 'Borrowing and Loans',
+                      items: [
+                        'lending-api/reference/take-a-loan',
+                        'lending-api/reference/repay-a-loan',
+                        'lending-api/reference/renegotiate-a-loan',
+                        'lending-api/reference/refinance-a-loan',
+                      ],
+                    },
                   ],
                 },
               ],

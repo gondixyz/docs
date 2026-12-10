@@ -45,6 +45,69 @@ The API holds the offers and answers reads. Loans live onchain: they start, chan
 | [Get Market Pulse](/lending-api/reference/get-lending-market-pulse/) | `getLendingMarketPulse` | The lending market's principal, interest and effective APR. |
 | [Get Top Lenders](/lending-api/reference/get-top-lenders/) | `getTopLenders` | Lenders ranked by principal, earnings, default rate or APR. |
 
+## Making Offers
+
+| Page | Field | What it does |
+| --- | --- | --- |
+| [Make a Collection Offer](/lending-api/reference/make-collection-offer/) | `generateCollectionOfferToBeSigned`, `saveSignedCollectionOffer` | Offers a loan on any NFT of a collection. |
+| [Make an NFT Offer](/lending-api/reference/make-single-nft-offer/) | `generateSingleNftOfferToBeSigned`, `saveSignedSingleNftOffer` | Offers a loan on one NFT. |
+| [Make a Trait Offer](/lending-api/reference/make-trait-offer/) | `generateTraitOfferToBeSigned`, `saveSignedTraitOffer` | Offers a loan on any NFT with given traits. |
+| [Hide or Cancel an Offer](/lending-api/reference/hide-offer/) | `hideOffer`, `hideOffers`, `showOffer` | Withdraws an offer. |
+
+## Borrowing and Loans
+
+These are transactions, which the SDK builds and the wallet sends.
+
+| Page | SDK call | What it does |
+| --- | --- | --- |
+| [Take a Loan](/lending-api/reference/take-a-loan/) | `emitLoan` | Borrows against an NFT by taking loan offers. |
+| [Repay a Loan](/lending-api/reference/repay-a-loan/) | `repayLoan` | Repays the loan and gets the NFT back. |
+| [Renegotiate a Loan](/lending-api/reference/renegotiate-a-loan/) | `makeRefinanceOffer`, `refinanceFullLoan` | Changes a loan's terms, with its borrower's agreement. |
+| [Refinance a Loan](/lending-api/reference/refinance-a-loan/) | `refinanceFromOffers`, `refinanceFullLoan` | Moves a loan to better terms. |
+
+## SDK Setup
+
+The snippets in this section use the [`gondi`](https://www.npmjs.com/package/gondi) SDK with [viem](https://viem.sh), and share this client:
+
+```bash
+bun add gondi viem # With npm: npm install --ignore-scripts gondi viem
+```
+
+```ts
+import { Gondi } from 'gondi';
+import { createWalletClient, http } from 'viem';
+import { privateKeyToAccount } from 'viem/accounts';
+import { mainnet } from 'viem/chains';
+
+const WETH = '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2';
+
+const wallet = createWalletClient({
+  account: privateKeyToAccount(process.env.PRIVATE_KEY as `0x${string}`),
+  transport: http(process.env.RPC_URL),
+  chain: mainnet,
+});
+const gondi = new Gondi({ wallet });
+```
+
+The client signs in to the API by itself, and checks each transaction against the chain before sending it: one that would revert throws instead.
+
+## Approve the Currency
+
+A lender's principal and a borrower's repayment are pulled from the wallet by the loan contract, so the wallet approves the currency to it first. Once is enough for an unlimited approval; leave `amount` out for one.
+
+```ts
+import { parseEther } from 'viem';
+
+const approval = await gondi.approveToken({
+  tokenAddress: WETH,
+  amount: parseEther('1'),
+  to: gondi.offerContractAddress(), // Where this chain's offers are signed for.
+});
+await approval.waitTxInBlock();
+```
+
+`gondi.offerContractAddress({ lenderRefinanceDisabled: true })` is the contract of [Private Offers](/gondi-v3/loan-offers/#offer-options). An existing loan's own contract is its `address`, which can be an older one. Every address is under [Protocol Contracts](/gondi-v3/protocol-contracts/).
+
 ## Errors and Limits
 
 Errors, rate limits and how to retry work as in the trading API: see [Errors & Limits](/trading-api/errors-and-limits/).
