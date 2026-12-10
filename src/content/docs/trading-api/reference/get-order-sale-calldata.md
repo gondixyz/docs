@@ -37,6 +37,8 @@ Variables:
 }
 ```
 
+`nftId` `1643442` is Pudgy Penguin #1, from [Get NFT By Slug And Token Id](/trading-api/reference/get-nft-by-slug-and-token-id/).
+
 ## Response
 
 ```json

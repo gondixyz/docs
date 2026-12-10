@@ -88,6 +88,8 @@ Variables:
 }
 ```
 
+`2173` is Pudgy Penguins' collection id, from [Get Collection By Slug](/trading-api/reference/get-collection-by-slug/).
+
 ## Response
 
 The first call returns the order to sign:

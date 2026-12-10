@@ -79,7 +79,11 @@ query Ids {
   getNftBySlugAndTokenId(slug: "pudgypenguins", tokenId: "1") {
     id
   }
-  listCollectionTraitValues(collectionIds: [2173], key: ["Background"], first: 20) {
+  listCollectionTraitValues(
+    collectionIds: [2173] # Pudgy Penguins
+    key: ["Background"]
+    first: 20
+  ) {
     edges {
       node {
         id

@@ -73,7 +73,7 @@ A collection bid of 2 WETH per NFT for up to three Pudgy Penguins, valid for a d
 mutation CollectionBid($signature: Signature) {
   publishOrderForCollection(
     orderInput: {
-      collectionId: 2173
+      collectionId: 2173 # Pudgy Penguins
       currencyAddress: "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
       price: "2000000000000000000"
       maxExecutions: "3"
