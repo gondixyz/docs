@@ -86,7 +86,12 @@ mutation CollectionBid($signature: Signature) {
     __typename
     ... on SignatureRequest {
       key
-      typedData
+      typedData {
+        types
+        primaryType
+        domain
+        message
+      }
     }
     ... on CollectionOrder {
       id

@@ -72,6 +72,22 @@ Variables:
 }
 ```
 
+With curl:
+
+```bash
+curl https://api.gondi.xyz/graphql \
+  -H 'content-type: application/json' \
+  --data @- <<'EOF'
+{
+  "query": "query ListCollections($searchTerm: String, $first: Int, $after: String){listCollections(searchTerm: $searchTerm, first: $first, after: $after){pageInfo{endCursor hasNextPage}edges{node{id name slug contractData{contractAddress blockchain}statistics{floorPrice{amount currency{address}}highestBid{netAmount currency{address}}}}}}}",
+  "variables": {
+    "searchTerm": "pudgy",
+    "first": 3
+  }
+}
+EOF
+```
+
 <TryIt query={"query ListCollections($searchTerm: String, $first: Int, $after: String) {\n  listCollections(searchTerm: $searchTerm, first: $first, after: $after) {\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n    edges {\n      node {\n        id\n        name\n        slug\n        contractData {\n          contractAddress\n          blockchain\n        }\n        statistics {\n          floorPrice {\n            amount\n            currency {\n              address\n            }\n          }\n          highestBid {\n            netAmount\n            currency {\n              address\n            }\n          }\n        }\n      }\n    }\n  }\n}"} fields={[{"name":"searchTerm","type":"String","description":"Collections whose name matches","value":"pudgy"},{"name":"first","type":"Int","description":"Page size","value":3},{"name":"after","type":"String","description":"pageInfo.endCursor of the previous page"}]} />
 
 ## Response
@@ -140,3 +156,15 @@ Variables:
   }
 }
 ```
+
+## Response Fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `pageInfo.endCursor` | `String` | Pass as `after` for the next page |
+| `pageInfo.hasNextPage` | `Boolean` | Whether more results follow |
+| `node.id` | `String` | The collection's GONDI id |
+| `node.name`, `node.slug` | `String` | Display name and URL slug |
+| `node.contractData` | `ContractData` | The NFT contract and its chain |
+| `node.statistics.floorPrice` | `CurrencyAmount` | The cheapest listing, as a decimal `amount` in its currency |
+| `node.statistics.highestBid` | `CurrencyAmount` | The best bid, `netAmount` in the currency's smallest unit |

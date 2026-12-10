@@ -37,6 +37,24 @@ Variables:
 }
 ```
 
+With curl:
+
+```bash
+curl https://api.gondi.xyz/graphql \
+  -H 'content-type: application/json' \
+  --data @- <<'EOF'
+{
+  "query": "mutation GenerateSignInNonce($nonceInput: NonceInput!){generateSignInNonce(nonceInput: $nonceInput)}",
+  "variables": {
+    "nonceInput": {
+      "walletAddress": "0xYourChecksummedWalletAddress",
+      "blockchain": "ETHEREUM"
+    }
+  }
+}
+EOF
+```
+
 ## Response
 
 ```json
@@ -46,3 +64,9 @@ Variables:
   }
 }
 ```
+
+## Response Fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `generateSignInNonce` | `String` | The nonce to put in the Sign-In with Ethereum message. Each call replaces the wallet's previous one. |

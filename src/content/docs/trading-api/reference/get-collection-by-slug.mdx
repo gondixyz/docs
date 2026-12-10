@@ -64,6 +64,22 @@ Variables:
 }
 ```
 
+With curl:
+
+```bash
+curl https://api.gondi.xyz/graphql \
+  -H 'content-type: application/json' \
+  --data @- <<'EOF'
+{
+  "query": "query GetCollection($slug: String!, $currencyAddresses: [Address!]){getCollectionBySlug(slug: $slug){id name slug contractData{contractAddress}royalties{beneficiary percentage required}statistics{minAskPrice(currencyAddresses: $currencyAddresses){amount currency{address}}highestApplicableBid{id price netAmount currencyAddress}}}}",
+  "variables": {
+    "slug": "pudgypenguins",
+    "currencyAddresses": ["0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"]
+  }
+}
+EOF
+```
+
 <TryIt query={"query GetCollection($slug: String!, $currencyAddresses: [Address!]) {\n  getCollectionBySlug(slug: $slug) {\n    id\n    name\n    slug\n    contractData {\n      contractAddress\n    }\n    royalties {\n      beneficiary\n      percentage\n      required\n    }\n    statistics {\n      minAskPrice(currencyAddresses: $currencyAddresses) {\n        amount\n        currency {\n          address\n        }\n      }\n      highestApplicableBid {\n        id\n        price\n        netAmount\n        currencyAddress\n      }\n    }\n  }\n}"} fields={[{"name":"slug","type":"String!","description":"The collection's slug, the last part of its gondi.xyz URL","value":"pudgypenguins"},{"name":"currencyAddresses","type":"[Address!]","description":"Currencies the cheapest listing (minAskPrice) is read in","value":["0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"]}]} />
 
 ## Response
@@ -100,3 +116,14 @@ Variables:
 ```
 
 For every royalty with `required: true`, add `{ taker: beneficiary, amount }` to the order's `fees`; see [Required Royalties](/trading-api/placing-bids/#required-royalties).
+
+## Response Fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | `String` | The collection's GONDI id, which orders and filters take |
+| `name`, `slug` | `String` | Display name and URL slug |
+| `contractData.contractAddress` | `Address` | The NFT contract |
+| `royalties` | `[Royalty]` | Creator royalties: `beneficiary`, `percentage` (5 is 5%) and `required`, whether bids and listings must pay it |
+| `statistics.minAskPrice` | `CurrencyAmount` | The floor among `currencyAddresses`, or `null` with no listing |
+| `statistics.highestApplicableBid` | `Order` | The highest bid any NFT of the collection can fill, or `null` |

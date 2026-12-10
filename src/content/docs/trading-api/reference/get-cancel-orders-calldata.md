@@ -40,6 +40,23 @@ Variables:
 }
 ```
 
+With curl, `GONDI_TOKEN` holding the session token:
+
+```bash
+curl https://api.gondi.xyz/graphql \
+  -H 'content-type: application/json' \
+  -H "authorization: Bearer $GONDI_TOKEN" \
+  --data @- <<'EOF'
+{
+  "query": "query GetCancelCalldata($maker: Address!, $orderIds: [Int64!]!){getCancelOrdersCalldata(maker: $maker, orderIds: $orderIds){marketPlaceAddress calldata}}",
+  "variables": {
+    "maker": "0xYourWallet",
+    "orderIds": [6214122524]
+  }
+}
+EOF
+```
+
 ## Response
 
 ```json
@@ -54,3 +71,10 @@ Variables:
   }
 }
 ```
+
+## Response Fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `marketPlaceAddress` | `Address` | The Seaport contract to send the transaction to |
+| `calldata` | `Hex` | The cancel of the maker's orders on that contract; final once mined |

@@ -12,7 +12,7 @@ One page per endpoint of the trading API. The guides in this section explain the
 | Amounts | Strings in the currency's smallest unit: 1 WETH is `"1000000000000000000"`. |
 | Times | Unix seconds, as strings. |
 
-Pages with a public read have a **Try it** box that runs the request from your browser.
+Every page has a curl example. Pages with a public read also have a **Try it** box that runs the request from your browser. Errors and rate limits are under [Errors & Limits](/trading-api/errors-and-limits/).
 
 ## Authentication
 

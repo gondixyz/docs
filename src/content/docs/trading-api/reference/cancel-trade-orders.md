@@ -45,6 +45,22 @@ Variables:
 }
 ```
 
+With curl, `GONDI_TOKEN` holding the session token:
+
+```bash
+curl https://api.gondi.xyz/graphql \
+  -H 'content-type: application/json' \
+  -H "authorization: Bearer $GONDI_TOKEN" \
+  --data @- <<'EOF'
+{
+  "query": "mutation CancelOrders($orderIds: [Int64!]!){cancelTradeOrders(orderIds: $orderIds){cancelledOrders{id status}onChainOrderIds cancelOrdersCalldata{marketPlaceAddress calldata}}}",
+  "variables": {
+    "orderIds": [6214122524]
+  }
+}
+EOF
+```
+
 ## Response
 
 ```json
@@ -65,3 +81,11 @@ Variables:
 ```
 
 Send each `calldata` to its `marketPlaceAddress` from the maker's wallet; those orders are cancelled once the transaction is mined.
+
+## Response Fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `cancelledOrders` | `[Order]` | Orders cancelled without a transaction, with their new `status` |
+| `onChainOrderIds` | `[Int64]` | Orders that still need a Seaport cancel, such as listings |
+| `cancelOrdersCalldata` | `[CancelOrdersCalldata]` | The cancel of `onChainOrderIds`, one per marketplace: send `calldata` to `marketPlaceAddress` from the maker's wallet |
