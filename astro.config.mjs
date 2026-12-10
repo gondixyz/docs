@@ -139,9 +139,7 @@ export default defineConfig({
                   label: 'Collections and NFTs',
                   items: [
                     'trading-api/reference/get-collection-by-slug',
-                    'trading-api/reference/get-collections-by-contract-address',
                     'trading-api/reference/list-collections',
-                    'trading-api/reference/get-nft-by-contract-address-and-token-id',
                     'trading-api/reference/get-nft-by-slug-and-token-id',
                     'trading-api/reference/list-nfts',
                   ],

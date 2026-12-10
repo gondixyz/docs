@@ -284,41 +284,6 @@
           }
         },
         {
-          "name": "Collection by contract address",
-          "request": {
-            "auth": {
-              "type": "noauth"
-            },
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "graphql",
-              "graphql": {
-                "query": "query collectionByContractAddress($contractAddress: Address!) {\n  collection: getCollectionsByContractAddress(contractAddress: $contractAddress) {\n    id\n    slug\n    name\n    contractData {\n      contractAddress\n    }\n    wrapperCollections {\n      contractData {\n        contractAddress\n      }\n    }\n  }\n}",
-                "variables": "{\n  \"contractAddress\": \"{{contractAddress}}\"\n}"
-              }
-            },
-            "url": {
-              "raw": "{{url}}?operation=collectionByContractAddress",
-              "host": [
-                "{{url}}"
-              ],
-              "query": [
-                {
-                  "key": "operation",
-                  "value": "collectionByContractAddress"
-                }
-              ]
-            },
-            "description": "The collections behind a contract address (several for shared contracts such as Art Blocks)."
-          }
-        },
-        {
           "name": "Collection market (floor, best bid, royalties)",
           "request": {
             "auth": {
@@ -386,41 +351,6 @@
               ]
             },
             "description": "Every collection GONDI supports, with floor and best bid. Pass `collections` (ids) to narrow it."
-          }
-        },
-        {
-          "name": "NFT id by contract address and token id",
-          "request": {
-            "auth": {
-              "type": "noauth"
-            },
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "graphql",
-              "graphql": {
-                "query": "query nftIdByContractAddressAndTokenId($contractAddress: Address!, $tokenId: BigInt!) {\n  nft: getNftByContractAddressAndTokenId(contractAddress: $contractAddress, tokenId: $tokenId) {\n    id\n  }\n}",
-                "variables": "{\n  \"contractAddress\": \"{{contractAddress}}\",\n  \"tokenId\": \"{{tokenId}}\"\n}"
-              }
-            },
-            "url": {
-              "raw": "{{url}}?operation=nftIdByContractAddressAndTokenId",
-              "host": [
-                "{{url}}"
-              ],
-              "query": [
-                {
-                  "key": "operation",
-                  "value": "nftIdByContractAddressAndTokenId"
-                }
-              ]
-            },
-            "description": "GONDI NFT id (`nftId`), needed to fill an order."
           }
         },
         {

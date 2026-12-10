@@ -27,10 +27,8 @@ Pages with a public read have a **Try it** box that runs the request from your b
 | Page | Field | What it does |
 | --- | --- | --- |
 | [Get Collection](/trading-api/reference/get-collection-by-slug/) | `getCollectionBySlug` | A collection by its slug, the last part of its gondi.xyz URL. |
-| [Get Collections by Contract](/trading-api/reference/get-collections-by-contract-address/) | `getCollectionsByContractAddress` | The collections behind a contract address. |
 | [List Collections](/trading-api/reference/list-collections/) | `listCollections` | The collections GONDI supports, with their floor and best bid, one page at a time. |
-| [Get NFT by Contract and Token](/trading-api/reference/get-nft-by-contract-address-and-token-id/) | `getNftByContractAddressAndTokenId` | An NFT by its contract and token id. |
-| [Get NFT by Slug and Token](/trading-api/reference/get-nft-by-slug-and-token-id/) | `getNftBySlugAndTokenId` | An NFT by its collection's slug and its token id, the same NFT `getNftByContractAddressAndTokenId` returns. |
+| [Get NFT by Slug and Token](/trading-api/reference/get-nft-by-slug-and-token-id/) | `getNftBySlugAndTokenId` | An NFT by its collection's slug and its token id. |
 | [List NFTs](/trading-api/reference/list-nfts/) | `listNfts` | NFTs, filtered by owner, collection, traits and more. |
 
 ## Order Book
