@@ -134,7 +134,7 @@ The other pages reuse this `gondi` client and `WETH` constant in their SDK examp
 
 ## NFT Approval
 
-Listing an NFT, or selling one into a bid, needs one approval per NFT contract: Seaport moves the NFT through the operator the collection's `seaportConduitKey` names. For OpenSea's key, `0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000`, which every Ethereum collection uses today, approve the OpenSea conduit, `0x1E0049783F008A0085193E00003D00cd54003c71`; a wallet that ever listed the collection on OpenSea has already approved it. For the zero key, approve Seaport 1.6.
+GONDI orders move NFTs through the OpenSea conduit, with conduit key `0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000`. Before listing an NFT or selling one into a bid, approve the NFT contract (`setApprovalForAll`) to the conduit, `0x1E0049783F008A0085193E00003D00cd54003c71`, once per NFT contract. A wallet that has listed the collection on OpenSea has already approved it.
 
 ```ts
 const OPENSEA_CONDUIT = '0x1E0049783F008A0085193E00003D00cd54003c71';

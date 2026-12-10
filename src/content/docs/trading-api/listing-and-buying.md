@@ -9,7 +9,7 @@ A listing is a signed [Seaport](https://github.com/ProjectOpenSea/seaport) order
 
 ### Approve the NFT
 
-Seaport moves the NFT when a buyer fills the listing, so the seller approves the NFT contract once. The operator to approve depends on the collection's `seaportConduitKey`; see [NFT Approval](/trading-api/getting-started/#nft-approval). For every Ethereum collection today it is the OpenSea conduit, `0x1E0049783F008A0085193E00003D00cd54003c71`. Without it, a buyer's transaction reverts.
+The NFT moves through the OpenSea conduit when a buyer fills the listing, so the seller approves the NFT contract (`setApprovalForAll`) to `0x1E0049783F008A0085193E00003D00cd54003c71` once; see [NFT Approval](/trading-api/getting-started/#nft-approval). Without it, a buyer's transaction reverts.
 
 ### Publish the Listing
 

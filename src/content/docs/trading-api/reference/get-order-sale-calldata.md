@@ -67,7 +67,7 @@ EOF
 }
 ```
 
-Before selling into a bid, approve the NFT contract (`setApprovalForAll`) for the operator the collection's `seaportConduitKey` names: the OpenSea conduit, `0x1E0049783F008A0085193E00003D00cd54003c71`, for OpenSea's key `0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000`, which every Ethereum collection uses today; Seaport, `0x0000000000000068F116a894984e2DB1123eB395`, for the zero key; see [Accepting a Bid](/trading-api/order-book-and-fills/#accepting-a-bid). To buy a listing, see [Buying a Listing](/trading-api/listing-and-buying/#buying-a-listing).
+Before selling into a bid, approve the NFT contract (`setApprovalForAll`) to the OpenSea conduit, `0x1E0049783F008A0085193E00003D00cd54003c71`; see [Accepting a Bid](/trading-api/order-book-and-fills/#accepting-a-bid). To buy a listing, see [Buying a Listing](/trading-api/listing-and-buying/#buying-a-listing).
 
 ## Response Fields
 

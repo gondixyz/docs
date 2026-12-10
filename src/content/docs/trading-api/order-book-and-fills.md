@@ -62,6 +62,6 @@ query CollectionBids {
 
 `getOrderSaleCalldata(orderIdInt64, nftId, taker)` returns the calldata that sells an NFT into a bid, built for the signed-in wallet (or `taker`). `nftId` is the NFT you sell, required for collection, trait and set bids. Send the calldata to the order's `marketPlaceAddress`. For a signed-zone bid it carries GONDI's fill signature for that wallet, valid for a few minutes, so send it right away.
 
-Before accepting, the seller must approve the NFT contract (`setApprovalForAll`) for the operator the collection's `seaportConduitKey` names: the OpenSea conduit, `0x1E0049783F008A0085193E00003D00cd54003c71`, for OpenSea's key `0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000`, which every Ethereum collection uses today; Seaport, `0x0000000000000068F116a894984e2DB1123eB395`, for the zero key (see [NFT Approval](/trading-api/getting-started/#nft-approval)).
+Before accepting, the seller approves the NFT contract (`setApprovalForAll`) to the OpenSea conduit, `0x1E0049783F008A0085193E00003D00cd54003c71` (see [NFT Approval](/trading-api/getting-started/#nft-approval)).
 
 To buy a listing, see [Listing & Buying](/trading-api/listing-and-buying/#buying-a-listing).
