@@ -7,6 +7,8 @@ description: "Read bids and listings from the GONDI API, and build the transacti
 
 `listOrdersV2` is the order book. Always pass `marketplaces: [NATIVE]`: it keeps the result to GONDI's own orders, the ones this API places, fills and cancels. Every other argument is optional and they combine.
 
+To hear about new orders as they are placed instead of polling, see [Live Updates](/trading-api/live-updates/).
+
 | Argument | |
 | --- | --- |
 | `side` | `BID` or `ASK` |

@@ -25,6 +25,7 @@ The pages in this section:
 * [Cancelling Orders](/trading-api/cancelling-orders/): gasless and onchain cancels.
 * [Order Book & Fills](/trading-api/order-book-and-fills/): reading bids and listings, and accepting a bid.
 * [Listing & Buying](/trading-api/listing-and-buying/): listing an NFT, buying a listing and cancelling a listing.
+* [Live Updates](/trading-api/live-updates/): streaming new bids, listings and sales over a WebSocket instead of polling.
 * [Errors & Limits](/trading-api/errors-and-limits/): the error codes, rate limits and other limits.
 * [API Reference](/trading-api/reference/): one page per endpoint, with sample requests and responses and a Try it box for the public reads.
 

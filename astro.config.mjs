@@ -31,6 +31,7 @@ const llmsTxt = starlightLlmsTxt({
     `- Read-only MCP server for AI assistants (marketplace and lending data, no API key): https://api.gondi.xyz/mcp — setup at ${SITE}/gondi-v3/mcp-server/, public repository at https://github.com/gondixyz/mcp`,
     `- Trading from a script (bids, stealth bids, cancels, fills): ${SITE}/trading-api/getting-started/, with an end-to-end script at ${SITE}/trading-api/quickstart/`,
     `- Listing NFTs and buying listings through the API: ${SITE}/trading-api/listing-and-buying/`,
+    `- Streaming new GONDI bids, listings and sales over a WebSocket (GraphQL subscriptions at wss://api.gondi.xyz/graphql): ${SITE}/trading-api/live-updates/`,
     `- Trading API error codes and rate limits: ${SITE}/trading-api/errors-and-limits/`,
     `- Trading API reference, one page per endpoint with sample requests and responses: ${SITE}/trading-api/reference/`,
     `- Market-making bot for bids and listings on GONDI and OpenSea, a desktop app with no code needed: ${SITE}/trading-api/market-maker/, public repository at https://github.com/gondixyz/market-maker`,
@@ -127,6 +128,7 @@ export default defineConfig({
             'trading-api/cancelling-orders',
             'trading-api/order-book-and-fills',
             'trading-api/listing-and-buying',
+            'trading-api/live-updates',
             'trading-api/errors-and-limits',
             'trading-api/market-maker',
             {
