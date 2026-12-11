@@ -1,0 +1,35 @@
+---
+/*
+  Starlight restores which groups the reader left open and how far the sidebar was
+  scrolled, which can leave the current page inside a closed group or out of view.
+  The script opens every group around the current page and scrolls it into view.
+  It is inline so that it runs before the sidebar is painted.
+*/
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+---
+
+<Default />
+
+<script is:inline aria-hidden="true">
+  (() => {
+    const scroller = document.getElementById('starlight__sidebar');
+    if (!scroller) return;
+    const links = [...scroller.querySelectorAll('a[aria-current="page"]')];
+    if (links.length === 0) return;
+    for (const link of links) {
+      let group = link.closest('details');
+      while (group) {
+        group.open = true;
+        group = group.parentElement.closest('details');
+      }
+    }
+    const view = scroller.getBoundingClientRect();
+    const isInView = (link) => {
+      const { top, bottom } = link.getBoundingClientRect();
+      return top >= view.top && bottom <= view.bottom;
+    };
+    if (links.some(isInView)) return;
+    const { top, height } = links[0].getBoundingClientRect();
+    scroller.scrollTop += top - view.top - (view.height - height) / 2;
+  })();
+</script>
