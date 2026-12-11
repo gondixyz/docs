@@ -88,4 +88,4 @@ Send each `calldata` to its `marketPlaceAddress` from the maker's wallet; those 
 | --- | --- | --- |
 | `cancelledOrders` | `[Order]` | Orders cancelled without a transaction, with their new `status` |
 | `onChainOrderIds` | `[Int64]` | Orders that still need a Seaport cancel, such as listings |
-| `cancelOrdersCalldata` | `[CancelOrdersCalldata]` | The cancel of `onChainOrderIds`, one per marketplace: send `calldata` to `marketPlaceAddress` from the maker's wallet |
+| `cancelOrdersCalldata` | `[CancelOrdersCalldata]` | The cancel of `onChainOrderIds`: usually one per marketplace, or several when the orders do not fit in one transaction. Send every `calldata` to its `marketPlaceAddress` from the maker's wallet |

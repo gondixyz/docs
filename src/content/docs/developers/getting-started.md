@@ -91,7 +91,7 @@ Orders and loan offers name collections, NFTs and traits by GONDI ids, not by co
 | --- | --- | --- |
 | A collection slug | `getCollectionBySlug(slug)` | `Collection.id` |
 | A collection slug and token id | `getNftBySlugAndTokenId(slug, tokenId)` | `NFT.id` |
-| A trait name and value | `listCollectionTraitValues(collectionIds, key, searchTerm)` | `TraitValue.id`, with its `key` and `value` |
+| A trait name and value | [`listCollectionTraitValues`](/developers/api-reference/list-traits/)`(collectionIds, key, searchTerm)` | `TraitValue.id`, with its `key` and `value` |
 
 ```graphql
 query Ids {

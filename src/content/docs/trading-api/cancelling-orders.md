@@ -29,7 +29,7 @@ mutation Cancel($orderIds: [Int64!]!) {
 
 * **`cancelledOrders`**: the orders cancelled without a transaction.
 * **`onChainOrderIds`**: the ids that cannot cancel offchain, such as listings and bids placed before the signed zone.
-* **`cancelOrdersCalldata`**: the Seaport cancel for those ids, one transaction per marketplace. Send `calldata` to `marketPlaceAddress` from the maker's wallet.
+* **`cancelOrdersCalldata`**: the Seaport cancel for those ids: usually one transaction per marketplace, or several when the orders do not fit in one. Send every `calldata` to its `marketPlaceAddress` from the maker's wallet.
 
 Only the signed-in wallet's own orders can be cancelled. The API and the SDK both take 1 to 100 ids per call.
 
@@ -39,7 +39,7 @@ A fill signature GONDI issued just before the cancel stays valid until it expire
 
 ## Onchain Cancels
 
-`getCancelOrdersCalldata(maker, orderIds)` returns the Seaport cancel calldata for any of the maker's orders, whether or not they could cancel offchain. The cancel is final as soon as the transaction is mined.
+`getCancelOrdersCalldata(maker, orderIds)` returns the Seaport cancel calldata for any of the maker's orders, whether or not they could cancel offchain. It is a list too: send every transaction in it. An order's cancel is final as soon as its transaction is mined.
 
 `getCancelAllNftOrdersCalldata(walletAddress, nftId, kind, isAsk, statuses)` builds the cancel of every order a wallet has on one NFT.
 

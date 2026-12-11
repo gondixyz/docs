@@ -22,7 +22,7 @@ This is a two-call mutation, as described in [The Signing Flow](/trading-api/pla
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `traitIds` | `[Int!]!` | The traits the NFT must carry, all of them |
+| `traitIds` | `[Int!]!` | The traits the NFT must carry, all of them. Ids are from [List Traits](/developers/api-reference/list-traits/) |
 | `maxExecutions` | `BigInt` | How many NFTs the bid buys (default 1) |
 | `isAsk` | `Boolean` | `false` |
 | `currencyAddress` | `Address!` | The order's currency, such as WETH `0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2` |
@@ -160,7 +160,7 @@ The first call returns the order to sign:
 }
 ```
 
-The query selects `TraitOrder`; add `... on MultipleTraitOrder` with the same fields for a bid on several traits. Trait ids are listed under [Finding Collections, NFTs and Traits](/developers/getting-started/#finding-collections-nfts-and-traits).
+The query selects `TraitOrder`; add `... on MultipleTraitOrder` with the same fields for a bid on several traits. Trait ids are under [List Traits](/developers/api-reference/list-traits/).
 
 ## Response Fields
 
