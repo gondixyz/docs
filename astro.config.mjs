@@ -214,7 +214,7 @@ export default defineConfig({
               label: 'Tools',
               items: [
                 {
-                  label: 'SDK',
+                  label: 'TS SDK',
                   link: 'https://gondixyz.github.io/gondi-js/',
                   attrs: { target: '_blank', rel: 'noopener' },
                 },
