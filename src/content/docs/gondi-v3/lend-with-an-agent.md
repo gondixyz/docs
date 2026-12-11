@@ -197,8 +197,9 @@ const gondi = new Gondi({ wallet });
 
 // 1. Let the loan contract pull the principal when a borrower takes the offer (onchain, once).
 const principalAmount = parseEther('1');
-if (!(await gondi.isApprovedToken({ tokenAddress: WETH, amount: principalAmount }))) {
-  const approval = await gondi.approveToken({ tokenAddress: WETH }); // Unlimited unless you pass `amount`.
+const loanContract = gondi.offerContractAddress();
+if (!(await gondi.isApprovedToken({ tokenAddress: WETH, amount: principalAmount, to: loanContract }))) {
+  const approval = await gondi.approveToken({ tokenAddress: WETH, to: loanContract }); // Unlimited unless you pass `amount`.
   await approval.waitTxInBlock();
 }
 
