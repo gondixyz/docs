@@ -6,11 +6,11 @@ title: "Introducing GONDI"
 
 GONDI is an NFT marketplace with built-in lending, running on a decentralized, non-custodial, peer-to-peer protocol for trading and financing NFTs. Users can buy, sell, bid, and borrow against ERC-721 and ERC-1155 collateral.
 
-GONDI is deployed on Ethereum mainnet and HypeEVM.
+GONDI is deployed on Ethereum mainnet, HyperEVM and Robinhood Chain.
 
 ## Trading
 
-GONDI aggregates listings from native GONDI, OpenSea, and the CryptoPunks marketplace. Standard listings are subject to a 0.5% protocol fee. Private listings, public listings, and Sell & Repay (sale of escrowed collateral with automatic loan repayment) are supported.
+GONDI aggregates listings from native GONDI, OpenSea, the CryptoPunks marketplace, and TokenWorks. Standard listings are subject to a 0.5% protocol fee. Private listings, public listings, and Sell & Repay (sale of escrowed collateral with automatic loan repayment) are supported.
 
 The protocol supports standard bids, multi-item bids, trait and multi-trait bids, and stealth bids (visible only to the NFT owner; bidder wallet and balance are not disclosed).
 

@@ -84,7 +84,7 @@ A 429 sent to a browser on a site other than gondi.xyz may carry no CORS headers
 | Page size | `first` is capped silently: 20 orders per page in `listOrdersV2`, 30 collections in `listCollections`, 100 NFTs in `listNfts` |
 | Cancels | 1 to 100 orders per `cancelTradeOrders` call; the SDK sends at most 50 |
 | Bulk orders | 1 to 50 orders per `publishBulkOrdersForNfts` call |
-| Set bids | 2 to 1,000 NFTs |
+| Set bids | 2 to 1,000 `nftIds` |
 | Fill signatures | A signed-zone bid's fill signature, inside `getOrderSaleCalldata`'s calldata, is valid for a few minutes: send the transaction right away |
 
 ## Support
