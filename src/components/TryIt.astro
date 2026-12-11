@@ -233,8 +233,9 @@ const placeholder = (type: string) => {
     gap: 1rem;
     margin-top: 1.5rem;
     padding: 1rem;
-    border: 1px solid var(--sl-color-gray-5);
-    border-radius: 0.5rem;
+    background: var(--gondi-paper);
+    border: 1px solid var(--gondi-line);
+    border-radius: 14px;
   }
 
   .gondi-try-it-header {
@@ -262,7 +263,7 @@ const placeholder = (type: string) => {
     flex-direction: column;
     gap: 0.35rem;
     padding-bottom: 1rem;
-    border-bottom: 1px solid var(--sl-color-gray-6);
+    border-bottom: 1px solid var(--gondi-line);
   }
 
   .gondi-try-it-field label {
@@ -291,7 +292,7 @@ const placeholder = (type: string) => {
   .gondi-try-it-required {
     font-size: var(--sl-text-xs);
     font-weight: 600;
-    color: var(--gondi-orange);
+    color: var(--gondi-caution);
   }
 
   .gondi-try-it input,
@@ -301,14 +302,14 @@ const placeholder = (type: string) => {
     font-family: var(--__sl-font-mono);
     font-size: var(--sl-text-sm);
     color: var(--sl-color-white);
-    background: var(--sl-color-gray-6);
-    border: 1px solid var(--sl-color-gray-5);
-    border-radius: 0.25rem;
+    background: var(--sl-color-black);
+    border: 1px solid var(--gondi-line);
+    border-radius: 8px;
   }
 
   .gondi-try-it input:focus,
   .gondi-try-it select:focus {
-    outline: 2px solid var(--sl-color-white);
+    outline: 2px solid var(--gondi-ink);
     outline-offset: -1px;
   }
 
@@ -335,10 +336,10 @@ const placeholder = (type: string) => {
     padding: 0.4rem 1rem;
     font: inherit;
     font-weight: 600;
-    color: var(--sl-color-black);
-    background: var(--sl-color-white);
-    border: 1px solid var(--sl-color-white);
-    border-radius: 0.25rem;
+    color: #ffffff;
+    background: var(--gondi-fill);
+    border: 1px solid var(--gondi-fill);
+    border-radius: 10px;
     cursor: pointer;
   }
 
@@ -358,9 +359,9 @@ const placeholder = (type: string) => {
     line-height: 1.5;
     white-space: pre;
     color: var(--sl-color-white);
-    background: var(--sl-color-gray-6);
-    border: 1px solid var(--sl-color-gray-5);
-    border-radius: 0.25rem;
+    background: var(--sl-color-black);
+    border: 1px solid var(--gondi-line);
+    border-radius: 8px;
   }
 
   .gondi-try-it pre :global(.json-key) {

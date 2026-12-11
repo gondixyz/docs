@@ -1,0 +1,37 @@
+---
+/* Starlight's page title, under the sidebar sections that lead to the page. */
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import { sidebarTrail } from '../sidebarTrail';
+
+const trail = sidebarTrail(Astro.locals.starlightRoute.sidebar);
+---
+
+<div class="gondi-page-title">
+  {
+    trail.length > 0 && (
+      <p class="gondi-trail" data-pagefind-ignore>
+        {trail.map((label) => (
+          <span>{label}</span>
+        ))}
+      </p>
+    )
+  }
+  <Default />
+</div>
+
+<style>
+  .gondi-trail {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 0 0.75rem;
+    font-size: var(--sl-text-sm);
+    font-weight: 500;
+    color: var(--gondi-ink);
+  }
+
+  .gondi-trail span:not(:last-child)::after {
+    content: '/';
+    margin: 0 0.5em;
+    color: var(--sl-color-gray-4);
+  }
+</style>
