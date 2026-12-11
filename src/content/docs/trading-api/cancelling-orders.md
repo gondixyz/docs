@@ -31,7 +31,7 @@ mutation Cancel($orderIds: [Int64!]!) {
 * **`onChainOrderIds`**: the ids that cannot cancel offchain, such as listings and bids placed before the signed zone.
 * **`cancelOrdersCalldata`**: the Seaport cancel for those ids, one transaction per marketplace. Send `calldata` to `marketPlaceAddress` from the maker's wallet.
 
-Only the signed-in wallet's own orders can be cancelled. The API takes 1 to 100 ids per call, and the SDK at most 50.
+Only the signed-in wallet's own orders can be cancelled. The API and the SDK both take 1 to 100 ids per call.
 
 :::note[When a gasless cancel is final]
 A fill signature GONDI issued just before the cancel stays valid until it expires, a few minutes at most. A seller who already held one could still fill the bid in that window; after it, the bid cannot fill. When a cancel must be final immediately, cancel onchain instead.
