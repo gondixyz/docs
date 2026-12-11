@@ -7,7 +7,7 @@ GONDI's trading API lets a script or a trading desk bid on NFTs the way the GOND
 
 It is the same GraphQL API the app uses. Reads are public; anything that creates, cancels or accepts an order needs a signed-in wallet.
 
-There are no API keys: a wallet signature is the only credential, as described under [Signing In](#signing-in).
+No API key is needed: a wallet signature is the only credential, as described under [Signing In](#signing-in). An integration that needs a higher rate limit can [ask for a key](/trading-api/errors-and-limits/#rate-limits).
 
 | | |
 | --- | --- |
