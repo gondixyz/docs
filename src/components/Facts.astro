@@ -1,0 +1,60 @@
+---
+/* A row of short facts, each under its label. */
+interface Props {
+  facts: { label: string; value: string }[];
+}
+
+const { facts } = Astro.props;
+---
+
+<dl class="gondi-fact-row not-content">
+  {
+    facts.map(({ label, value }) => (
+      <div>
+        <dt>{label}</dt>
+        <dd>{value}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .gondi-fact-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 1rem 0 0;
+    border: 1px solid var(--gondi-line);
+    border-radius: 14px;
+  }
+
+  .gondi-fact-row > div {
+    padding: 0.9rem 1rem;
+  }
+
+  .gondi-fact-row dt {
+    font-size: 0.8125rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .gondi-fact-row dd {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--sl-color-white);
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 50rem) {
+    .gondi-fact-row dd {
+      font-size: 0.9375rem;
+    }
+
+    .gondi-fact-row {
+      grid-template-columns: repeat(4, auto);
+    }
+
+    .gondi-fact-row > div + div {
+      border-inline-start: 1px solid var(--gondi-line);
+    }
+  }
+</style>

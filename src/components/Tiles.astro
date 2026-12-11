@@ -1,0 +1,137 @@
+---
+/* Cards that link to the parts of the docs, each with an icon and, optionally, links of its own. */
+interface Link {
+  label: string;
+  href: string;
+}
+
+interface Tile {
+  icon: keyof typeof ICONS;
+  title: string;
+  text: string;
+  href: string;
+  links?: Link[];
+}
+
+interface Props {
+  tiles: Tile[];
+}
+
+/** Each icon as the path of a 24 by 24 line drawing. */
+const ICONS = {
+  trade: 'M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4-4m-4 4 4 4',
+  loan: 'M3 10 12 4l9 6M5 10v8m5-8v8m4-8v8m5-8v8M3 20h18',
+  code: 'm8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16',
+  book: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Zm0 13a3 3 0 0 1 3-3h11',
+  box: 'm12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12v9m0-9L4 7.5',
+  ai: 'M12 3c.6 5.5 3 8 9 9-6 1-8.4 3.5-9 9-.6-5.5-3-8-9-9 6-1 8.4-3.5 9-9Z',
+  bot: 'M5 9h14v10H5V9Zm7 0V4m-3 9.5v1.5m6-1.5v1.5M2 13v3m20-3v3',
+  shield: 'M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z',
+} as const;
+
+const { tiles } = Astro.props;
+---
+
+<div class="gondi-tiles not-content">
+  {
+    tiles.map(({ icon, title, text, href, links }) => (
+      <div class="gondi-tile">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d={ICONS[icon]} />
+        </svg>
+        <a class="gondi-tile-title" href={href}>
+          {title}
+        </a>
+        <p>{text}</p>
+        {links && (
+          <ul>
+            {links.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .gondi-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .gondi-tile {
+    position: relative;
+    padding: 1.35rem;
+    border-radius: 14px;
+    background: var(--gondi-paper);
+  }
+
+  .gondi-tile:hover {
+    background: var(--gondi-soft);
+  }
+
+  .gondi-tile svg {
+    display: block;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 1rem;
+    padding: 0.6rem;
+    border-radius: 10px;
+    background: var(--gondi-soft);
+    fill: none;
+    stroke: var(--gondi-ink);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .gondi-tile-title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--sl-color-white);
+    text-decoration: none;
+  }
+
+  /* The whole card opens its page, except where it has links of its own. */
+  .gondi-tile-title::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+  }
+
+  .gondi-tile p {
+    margin: 0.3rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--sl-color-gray-3);
+  }
+
+  .gondi-tile ul {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 0.45rem;
+    margin: 1rem 0 0;
+    padding: 1rem 0 0;
+    border-top: 1px solid var(--gondi-line);
+    list-style: none;
+  }
+
+  .gondi-tile ul a {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--gondi-ink);
+    text-decoration: none;
+  }
+
+  .gondi-tile ul a:hover {
+    text-decoration: underline;
+  }
+</style>

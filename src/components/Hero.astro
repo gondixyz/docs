@@ -1,0 +1,170 @@
+---
+/* The banner at the top of a landing page, in place of its title, with a code sample as its content. */
+interface Props {
+  title: string;
+  text: string;
+  links: { label: string; href: string }[];
+}
+
+const { title, text, links } = Astro.props;
+const hasCode = Astro.slots.has('default');
+---
+
+<div class:list={['gondi-hero', 'not-content', { 'gondi-hero-split': hasCode }]}>
+  <svg class="gondi-hero-star" viewBox="0 0 244 244" aria-hidden="true">
+    <path
+      fill="currentColor"
+      d="M148.907 131.922C176.18 159.784 244.116 157.628 244.116 157.628C244.116 157.628 176.18 161.915 148.907 189.778C122.718 216.533 122.068 241.903 122.058 243.877C122.04 241.903 121.293 216.533 95.1039 189.778C67.8308 161.915 0 157.628 0 157.628C0 157.628 67.8678 159.687 95.1039 131.922C121.33 105.187 122.04 7.282 122.057 0.383754C122.063 7.27704 122.6 105.047 148.907 131.922Z"
+    ></path>
+  </svg>
+  <div class="gondi-hero-text">
+    <p class="gondi-hero-title">{title}</p>
+    <p class="gondi-hero-lead">{text}</p>
+    <div class="gondi-hero-links">
+      {links.map(({ label, href }) => <a href={href}>{label}</a>)}
+    </div>
+  </div>
+  {
+    hasCode && (
+      <div class="gondi-hero-code">
+        <slot />
+      </div>
+    )
+  }
+</div>
+
+<style>
+  /* The banner says what the page is, so its title is left to screen readers and search. */
+  :global(html:has(.gondi-hero)) {
+    --sl-content-width: 68rem;
+  }
+
+  :global(html:has(.gondi-hero) .content-panel:has(.gondi-page-title)) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  :global(html:has(.gondi-hero) .content-panel + .content-panel) {
+    padding-top: 1.75rem;
+  }
+
+  :global(.sl-markdown-content:has(> .gondi-hero) > :not(.not-content)) {
+    max-width: 47rem;
+  }
+
+  .gondi-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+    overflow: hidden;
+    padding: 3.25rem 3rem;
+    border-radius: 20px;
+    color: #ffffff;
+    background: var(--gondi-fill);
+  }
+
+  .gondi-hero > div {
+    position: relative;
+    min-width: 0;
+  }
+
+  .gondi-hero-star {
+    position: absolute;
+    top: -5.5rem;
+    right: -6rem;
+    width: 30rem;
+    color: #37674f;
+  }
+
+  .gondi-hero p {
+    margin: 0;
+  }
+
+  .gondi-hero-title {
+    max-width: 11em;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .gondi-hero .gondi-hero-lead {
+    max-width: 28em;
+    margin-top: 1rem;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: #d7eae0;
+  }
+
+  .gondi-hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.75rem;
+  }
+
+  .gondi-hero-links a {
+    padding: 0.65rem 1.15rem;
+    border-radius: 10px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: inset 0 0 0 1px #5ca882;
+  }
+
+  .gondi-hero-links a:hover {
+    background: #37674f;
+  }
+
+  .gondi-hero-links a:first-child {
+    color: #14251c;
+    background: #d0e6b8;
+    box-shadow: none;
+  }
+
+  .gondi-hero-links a:first-child:hover {
+    background: #e2f0d3;
+  }
+
+  .gondi-hero a:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 72rem) {
+    .gondi-hero-split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    }
+
+    .gondi-hero-split .gondi-hero-star {
+      top: -9rem;
+      right: -8rem;
+      width: 36rem;
+    }
+  }
+
+  @media (max-width: 72rem) {
+    .gondi-hero-split .gondi-hero-star {
+      display: none;
+    }
+  }
+
+  @media (max-width: 50rem) {
+    .gondi-hero {
+      padding: 2rem 1.35rem;
+      border-radius: 16px;
+    }
+
+    .gondi-hero-star {
+      display: none;
+    }
+  }
+</style>
