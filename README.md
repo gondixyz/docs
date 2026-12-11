@@ -62,10 +62,7 @@ bun run verify     # tests + astro check + prettier + build (what CI runs)
 ## Contract addresses
 
 `src/content/docs/gondi-v3/protocol-contracts.md` lists the deployed contracts
-per chain. Keep it in sync with the deployment records under
-`deploy/deployments/` in
-[florida-contracts](https://github.com/gondixyz/florida-contracts) when a
-contract is deployed or rotated.
+per chain. Update it when a contract is deployed or rotated.
 
 ## Collection directory
 

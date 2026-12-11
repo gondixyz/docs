@@ -27,10 +27,8 @@ matter when an agent edits this repository.
   `src/assets/content/`. Do not embed remote images: the GitBook CDN that hosted
   the original images is gone, which is why they live in the repository.
 - `draft: true` hides a page from production builds (dev still renders it).
-- `src/content/docs/gondi-v3/protocol-contracts.md` must match the deployment
-  records under `deploy/deployments/` in
-  [florida-contracts](https://github.com/gondixyz/florida-contracts). Update it
-  when contracts change.
+- `src/content/docs/gondi-v3/protocol-contracts.md` must match the contracts
+  deployed on each chain. Update it when contracts change.
 - Prettier does not format `src/content/docs/` (see `.prettierignore`) so that
   hand-written tables and asides keep their layout; keep the Markdown tidy by
   hand.
