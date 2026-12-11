@@ -23,7 +23,7 @@ bun run verify     # tests + astro check + prettier + build (what CI runs)
 
 - Pages live in `src/content/docs/`. The file path is the URL:
   `src/content/docs/gondi-v3/loan-basics.md` → `/gondi-v3/loan-basics/`.
-  `src/content/docs/index.md` is the home page (`/`).
+  `src/content/docs/index.mdx` is the home page (`/`).
 - Every page starts with frontmatter. `title` is required, `description` feeds
   search engines and link previews:
 

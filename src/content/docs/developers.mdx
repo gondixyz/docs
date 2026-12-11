@@ -1,33 +1,43 @@
 ---
 title: "Developers"
 description: "Build on GONDI: the GraphQL API, the TypeScript SDK, the MCP server for AI assistants, and the open-source market maker."
+tableOfContents: false
 ---
 
-import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Facts from '../../components/Facts.astro';
+import Hero from '../../components/Hero.astro';
+import Tiles from '../../components/Tiles.astro';
 import TryIt from '../../components/TryIt.astro';
 
-Build on GONDI's NFT marketplace and lending protocol, on Ethereum, HyperEVM and Robinhood Chain. Reads are public: no API key and no wallet. New here? Begin with [Getting Started](/developers/getting-started/).
+<Hero title="Build on GONDI" text="Read the order book and loans, place bids, and make loan offers. Reads are public: no API key and no wallet." links={[{label:'Get started',href:'/developers/getting-started/'},{label:'API Reference',href:'/developers/api-reference/'}]}>
 
-<CardGrid>
-  <LinkCard title="Trading API" href="/trading-api/" description="Bid, list, buy and sell NFTs over GraphQL." />
-  <LinkCard title="API Reference" href="/developers/api-reference/" description="Every operation, with sample requests you can run." />
-  <LinkCard title="Lending API" href="/lending-api/" description="Read loans and offers, and lend from a script or an agent." />
-  <LinkCard title="MCP Server" href="/gondi-v3/mcp-server/" description="Give your AI assistant live market and lending data." />
-  <LinkCard title="TypeScript SDK" href="https://gondixyz.github.io/gondi-js/" description="Every method of the gondi package." />
-  <LinkCard title="Market Maker" href="/trading-api/market-maker/" description="An open-source bot for bids and listings. No code needed." />
-</CardGrid>
-
-## Make Your First Request
-
-The API is one GraphQL endpoint, `https://api.gondi.xyz/graphql`. Read a collection from your terminal:
-
-```bash
+```bash wrap
 curl https://api.gondi.xyz/graphql \
   -H 'content-type: application/json' \
   -d '{"query":"{ getCollectionBySlug(slug: \"pudgypenguins\") { id name nftsCount } }"}'
 ```
 
-Or from here:
+</Hero>
+
+<Facts facts={[
+ {label:'Endpoint',value:'api.gondi.xyz/graphql'},
+ {label:'Sign-in',value:'Only to trade or lend'},
+ {label:'Chains',value:'Ethereum, HyperEVM, Robinhood Chain'},
+ {label:'Rate limit',value:'1,500 requests a minute'},
+]} />
+
+<Tiles tiles={[
+ {icon:'trade',title:'Trading API',href:'/trading-api/',text:'Bid, list, buy and sell NFTs over GraphQL.'},
+ {icon:'loan',title:'Lending API',href:'/lending-api/',text:'Read loans and offers, and lend from a script or an agent.'},
+ {icon:'book',title:'API Reference',href:'/developers/api-reference/',text:'Every operation, with sample requests you can run.'},
+ {icon:'box',title:'TypeScript SDK',href:'https://gondixyz.github.io/gondi-js/',text:'Every method of the gondi package.'},
+ {icon:'ai',title:'MCP Server',href:'/gondi-v3/mcp-server/',text:'Give your AI assistant live market and lending data.'},
+ {icon:'bot',title:'Market Maker',href:'/trading-api/market-maker/',text:'An open-source bot for bids and listings. No code needed.'},
+]} />
+
+## Make Your First Request
+
+The API is one GraphQL endpoint, `https://api.gondi.xyz/graphql`. Read a collection from your terminal with the command above, or from here:
 
 <TryIt query={"query GetCollection($slug: String!) {\n  getCollectionBySlug(slug: $slug) {\n    id\n    name\n    nftsCount\n  }\n}"} fields={[{"name":"slug","type":"String!","description":"The collection's slug, the last part of its gondi.xyz URL","value":"pudgypenguins"}]} />
 

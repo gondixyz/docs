@@ -113,6 +113,7 @@ export default defineConfig({
         PageTitle: './src/components/PageTitle.astro',
         Sidebar: './src/components/Sidebar.astro',
         ThemeSelect: './src/components/ThemeToggle.astro',
+        MarkdownContent: './src/components/MarkdownContent.astro',
       },
       head: [
         { tag: 'meta', attrs: { property: 'og:image', content: `${SITE}/og.png` } },
@@ -121,6 +122,7 @@ export default defineConfig({
       ],
       pagination: true,
       credits: false,
+      routeMiddleware: './src/routeData.ts',
       plugins: [llmsTxt],
       sidebar: [
         { label: 'Introducing GONDI', link: '/' },

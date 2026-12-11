@@ -1,6 +1,18 @@
 ---
 title: "Introducing GONDI"
+tableOfContents: false
 ---
+
+import Hero from '../../components/Hero.astro';
+import Tiles from '../../components/Tiles.astro';
+
+<Hero title="Trade NFTs, or borrow against them." text="GONDI is an NFT marketplace with lending built in: non-custodial and peer-to-peer, on Ethereum, HyperEVM and Robinhood Chain." links={[{label:'Buy & sell',href:'/gondi-v3/buy-and-sell-on-gondi/'},{label:'How loans work',href:'/gondi-v3/loan-basics/'}]} />
+
+<Tiles tiles={[
+ {icon:'trade',title:'Trade',text:'Listings from GONDI, OpenSea, CryptoPunks and TokenWorks in one place.',href:'/gondi-v3/buy-and-sell-on-gondi/',links:[{label:'Off-Market Listings',href:'/gondi-v3/off-market-listings/'},{label:'Trades',href:'/gondi-v3/trades/'},{label:'Protocol Fees',href:'/gondi-v3/protocol-fees/'}]},
+ {icon:'loan',title:'Borrow & lend',text:'Pro-rata interest, instant refinancing, and loans split into tranches.',href:'/gondi-v3/loan-basics/',links:[{label:'Loan Offers',href:'/gondi-v3/loan-offers/'},{label:'Refinancing',href:'/gondi-v3/refinancing/'},{label:'Sell & Repay',href:'/gondi-v3/sell-and-repay/'}]},
+ {icon:'code',title:'Build',text:'A public GraphQL API, a TypeScript SDK and an MCP server.',href:'/developers/',links:[{label:'Getting Started',href:'/developers/getting-started/'},{label:'API Reference',href:'/developers/api-reference/'},{label:'MCP Server',href:'/gondi-v3/mcp-server/'}]},
+]} />
 
 ## What is GONDI?
 
