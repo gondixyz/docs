@@ -7,9 +7,23 @@ A listing is a signed [Seaport](https://github.com/ProjectOpenSea/seaport) order
 
 ## Listing an NFT
 
-### Approve the NFT
+### NFT Approval
 
-The NFT moves through the OpenSea conduit when a buyer fills the listing, so the seller approves the NFT contract (`setApprovalForAll`) to `0x1E0049783F008A0085193E00003D00cd54003c71` once; see [NFT Approval](/trading-api/getting-started/#nft-approval). Without it, a buyer's transaction reverts.
+GONDI orders move NFTs through the OpenSea conduit, with conduit key `0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000`. Before listing an NFT or selling one into a bid, approve the NFT contract (`setApprovalForAll`) to the conduit, `0x1E0049783F008A0085193E00003D00cd54003c71`, once per NFT contract. A wallet that has listed the collection on OpenSea has already approved it.
+
+```ts
+const OPENSEA_CONDUIT = '0x1E0049783F008A0085193E00003D00cd54003c71';
+const PUDGY_PENGUINS = '0xBd3531dA5CF5857e7CfAA92426877b022e612cf8';
+
+const nftApproval = await gondi.approveNFTForAll({
+  nftAddress: PUDGY_PENGUINS,
+  standard: 'ERC721',
+  to: OPENSEA_CONDUIT,
+});
+await nftApproval.waitTxInBlock();
+```
+
+Without the approval, a buyer's transaction reverts.
 
 ### Publish the Listing
 
@@ -125,7 +139,7 @@ To find the listing of one NFT, pass `nfts: [{ nftId, collectionId }]` instead o
 
 `getOrderSaleCalldata(orderIdInt64, nftId, taker)` returns the Seaport transaction that fills the listing for `taker`, the signed-in buyer. Send it to the listing's `marketPlaceAddress` from that wallet. The NFT goes to `taker`.
 
-In this sketch, `graphql(query, variables)` posts to the API with the session token from [Signing In](/trading-api/getting-started/#signing-in) and returns `data`, and `wallet` is a viem wallet client for `account`, extended with `publicActions`:
+In this sketch, `graphql(query, variables)` posts to the API with the session token from [Signing In](/developers/getting-started/#signing-in) and returns `data`, and `wallet` is a viem wallet client for `account`, extended with `publicActions`:
 
 ```ts
 const SEAPORT = '0x0000000000000068F116a894984e2DB1123eB395';

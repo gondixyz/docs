@@ -7,7 +7,7 @@ description: "Publishes many single-NFT listings or bids with one signature, a S
 | --- | --- |
 | Mutation | `publishBulkOrdersForNfts` |
 | Endpoint | `POST https://api.gondi.xyz/graphql` |
-| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/trading-api/reference/sign-in-with-ethereum/) |
+| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/developers/api-reference/sign-in-with-ethereum/) |
 
 Publishes many single-NFT listings or bids with one signature, a Seaport bulk order. With `listOnOpenSea: true` each listing is also posted to OpenSea under the same signature (public listings on Ethereum only).
 

@@ -7,7 +7,7 @@ description: "Cancels the signed-in wallet's orders."
 | --- | --- |
 | Mutation | `cancelTradeOrders` |
 | Endpoint | `POST https://api.gondi.xyz/graphql` |
-| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/trading-api/reference/sign-in-with-ethereum/) |
+| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/developers/api-reference/sign-in-with-ethereum/) |
 
 Cancels the signed-in wallet's orders. Bids in GONDI's signed zone (`cancelsOffChain: true`) are cancelled at once, without a transaction. The rest, listings among them, come back with the Seaport cancel to send. See [Cancelling Orders](/trading-api/cancelling-orders/).
 

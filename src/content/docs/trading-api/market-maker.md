@@ -57,4 +57,4 @@ The desktop app sends anonymous usage statistics, such as how many strategies a 
 
 To run the bot unattended on a server, use its command line. The [command line guide](https://github.com/gondixyz/market-maker/blob/main/docs/command-line.md) covers the tasks file, every strategy and limit, and how to try a strategy against a local fork before it touches real funds.
 
-To build your own bot instead, the rest of this section describes the [trading API](/trading-api/getting-started/) the market maker uses.
+To build your own bot instead, start with [Getting Started](/developers/getting-started/) for the API the market maker uses.

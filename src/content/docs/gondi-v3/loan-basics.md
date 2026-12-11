@@ -1,5 +1,8 @@
 ---
 title: "Loan Basics"
+prev:
+  link: /gondi-v3/trades/
+  label: "Trades"
 ---
 
 ### Loan Properties

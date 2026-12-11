@@ -9,7 +9,7 @@ description: "Exchanges a signed Sign-In with Ethereum message for a session tok
 | Endpoint | `POST https://api.gondi.xyz/graphql` |
 | Sign-in | Not needed |
 
-Exchanges a signed [Sign-In with Ethereum](https://eips.ethereum.org/EIPS/eip-4361) message for a session token. Send the token as `Authorization: Bearer <token>` on every call that publishes, cancels or fills an order. The token is valid for 60 days; sign in again when a call answers `UNAUTHORIZED`. The message must follow the exact format under [Signing In](/trading-api/getting-started/#signing-in).
+Exchanges a signed [Sign-In with Ethereum](https://eips.ethereum.org/EIPS/eip-4361) message for a session token. Send the token as `Authorization: Bearer <token>` on every call that publishes, cancels or fills an order. The token is valid for 60 days; sign in again when a call answers `UNAUTHORIZED`. The message must follow the exact format under [Signing In](/developers/getting-started/#signing-in).
 
 ## Arguments
 

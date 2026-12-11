@@ -19,7 +19,7 @@ The order book: GONDI's bids and listings, filtered and sorted. The query sends 
 | --- | --- | --- |
 | `side` | `OrderSide` | `BID` or `ASK` |
 | `statuses` | `[OrderStatusType!]` | `Active`, `Executed`, `Cancelled`, `Expired`, `Inactive`, `Outperformed` |
-| `collectionIds` | `[Int!]` | Orders on these collections, by GONDI collection id: look one up with [Get Collection By Slug](/trading-api/reference/get-collection-by-slug/) |
+| `collectionIds` | `[Int!]` | Orders on these collections, by GONDI collection id: look one up with [Get Collection By Slug](/developers/api-reference/get-collection-by-slug/) |
 | `traitIds` | `[Int!]` | Orders on these traits |
 | `nfts` | `[OrderForNft!]` | `[{ collectionId, nftId }]`: orders that can fill these NFTs, including the collection, trait and set bids that cover them |
 | `idsInt64` | `[Int64!]` | Specific orders |

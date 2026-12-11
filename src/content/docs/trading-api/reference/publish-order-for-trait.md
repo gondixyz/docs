@@ -7,7 +7,7 @@ description: "Publishes a bid that any NFT carrying every trait in traitIds can 
 | --- | --- |
 | Mutation | `publishOrderForTrait` |
 | Endpoint | `POST https://api.gondi.xyz/graphql` |
-| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/trading-api/reference/sign-in-with-ethereum/) |
+| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/developers/api-reference/sign-in-with-ethereum/) |
 
 Publishes a bid that any NFT carrying every trait in `traitIds` can fill. One trait id makes a `TraitOrder`; several make a `MultipleTraitOrder`.
 
@@ -160,7 +160,7 @@ The first call returns the order to sign:
 }
 ```
 
-The query selects `TraitOrder`; add `... on MultipleTraitOrder` with the same fields for a bid on several traits. Trait ids are listed under [Finding Collections, NFTs and Traits](/trading-api/getting-started/#finding-collections-nfts-and-traits).
+The query selects `TraitOrder`; add `... on MultipleTraitOrder` with the same fields for a bid on several traits. Trait ids are listed under [Finding Collections, NFTs and Traits](/developers/getting-started/#finding-collections-nfts-and-traits).
 
 ## Response Fields
 

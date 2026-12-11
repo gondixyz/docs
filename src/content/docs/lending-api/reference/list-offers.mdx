@@ -20,8 +20,8 @@ To find the offers an NFT can take, pass its id in `nfts`: the answer also holds
 | Name | Type | Description |
 | --- | --- | --- |
 | `slugs` | `[String!]` | Only offers on these collections and their NFTs |
-| `collections` | `[Int!]` | The same, by collection id, from [Get Collection](/trading-api/reference/get-collection-by-slug/) |
-| `nfts` | `[Int!]` | Only offers these NFTs can take: their own, and the collection and trait offers covering them. Ids from [Get NFT by Slug and Token](/trading-api/reference/get-nft-by-slug-and-token-id/) |
+| `collections` | `[Int!]` | The same, by collection id, from [Get Collection](/developers/api-reference/get-collection-by-slug/) |
+| `nfts` | `[Int!]` | Only offers these NFTs can take: their own, and the collection and trait offers covering them. Ids from [Get NFT by Slug and Token](/developers/api-reference/get-nft-by-slug-and-token-id/) |
 | `statuses` | `[OfferStatus!]` | `ACTIVE`, `INACTIVE`, `EXECUTED`, `CANCELLED`, `EXPIRED`, `OUTPERFORMED`. All of them when missing: pass `[ACTIVE]` for the offers a borrower can take |
 | `onlyCollectionOffers`, `onlySingleNftOffers` | `Boolean` | Only one kind of offer |
 | `currencyAddress` | `Address` | Only offers in this currency |
