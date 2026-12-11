@@ -1,0 +1,149 @@
+---
+/* Starlight's header, with tabs for the main parts of the docs and a link to the app. */
+import Search from '@astrojs/starlight/components/Search.astro';
+import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
+import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { sidebarTrail } from '../sidebarTrail';
+
+const trail = sidebarTrail(Astro.locals.starlightRoute.sidebar);
+const isReference = trail.includes('API Reference');
+const isDevelopers = trail[0] === 'Developers' && !isReference;
+
+const tabs = [
+  { label: 'Docs', href: '/', isCurrent: !isDevelopers && !isReference },
+  { label: 'Developers', href: '/developers/', isCurrent: isDevelopers },
+  { label: 'API Reference', href: '/developers/api-reference/', isCurrent: isReference },
+];
+---
+
+<div class="gondi-header">
+  <div class="gondi-header-title"><SiteTitle /></div>
+  <nav class="gondi-header-tabs print:hidden" aria-label="Sections">
+    {
+      tabs.map(({ label, href, isCurrent }) => (
+        <a href={href} aria-current={isCurrent ? 'true' : undefined}>
+          {label}
+        </a>
+      ))
+    }
+  </nav>
+  <div class="gondi-header-search print:hidden"><Search /></div>
+  <div class="gondi-header-links print:hidden">
+    <div class="gondi-header-social"><SocialIcons /></div>
+    <ThemeToggle />
+    <a class="gondi-header-app" href="https://www.gondi.xyz">Open GONDI</a>
+  </div>
+</div>
+
+<style>
+  .gondi-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: 100%;
+  }
+
+  .gondi-header-title {
+    flex: none;
+    width: calc(var(--sl-sidebar-width) - 3rem);
+  }
+
+  .gondi-header-tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin-inline-start: -0.75rem;
+  }
+
+  .gondi-header-tabs a {
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .gondi-header-tabs a:hover {
+    color: var(--sl-color-white);
+  }
+
+  .gondi-header-tabs a[aria-current] {
+    color: var(--gondi-ink);
+    background: var(--gondi-soft);
+  }
+
+  .gondi-header-search {
+    width: 15rem;
+    margin-inline-start: auto;
+  }
+
+  .gondi-header-search :global(button[data-open-modal]) {
+    width: 100%;
+    max-width: none;
+    height: 2.25rem;
+    border-radius: 999px;
+    border-color: var(--gondi-line);
+    background: var(--gondi-paper);
+  }
+
+  .gondi-header-search :global(kbd) {
+    background: none;
+  }
+
+  .gondi-header-links,
+  .gondi-header-social {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .gondi-header-social :global(a) {
+    color: var(--sl-color-gray-3);
+  }
+
+  .gondi-header-social :global(a:hover) {
+    color: var(--sl-color-white);
+  }
+
+  .gondi-header-app {
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--gondi-fill);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .gondi-header-app:hover {
+    background: var(--gondi-fill-hover);
+  }
+
+  @media (max-width: 72rem) {
+    .gondi-header-tabs,
+    .gondi-header-social {
+      display: none;
+    }
+  }
+
+  @media (max-width: 50rem) {
+    .gondi-header-title {
+      width: auto;
+    }
+
+    .gondi-header-links {
+      display: none;
+    }
+
+    .gondi-header-search {
+      width: auto;
+    }
+
+    .gondi-header-search :global(button[data-open-modal]) {
+      background: none;
+    }
+  }
+</style>

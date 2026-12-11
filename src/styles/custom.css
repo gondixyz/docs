@@ -30,109 +30,148 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 /*
- * GONDI app palette (frontend/src/pages/globals.css): monochrome primary
- * (#141414 / #ffffff), green secondary for positive states, orange tertiary
- * only as a sparse attention color — never as a text accent.
+ * GONDI app palette: deep green for banners, buttons and links,
+ * cream surfaces, pale green for what is selected. Orange marks cautions only.
  */
 :root {
   --sl-font: 'Suisse Intl', Arial, Helvetica, sans-serif;
-  --gondi-green: #254535;
-  --gondi-orange: #ed742f;
+  --sl-font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --sl-color-accent-low: #e8e8e8;
-  --sl-color-accent: #141414;
-  --sl-color-accent-high: #141414;
+  --gondi-fill: #254535;
+  --gondi-fill-hover: #37674f;
+  --gondi-ink: #254535;
+  --gondi-soft: #e4f0e9;
+  --gondi-paper: #f9f6f1;
+  --gondi-line: #ebe4d8;
+  --gondi-caution: #a9470f;
+  --gondi-caution-soft: #fdf2ec;
+  --gondi-code: color-mix(in srgb, #80653a 11%, transparent);
+
+  --sl-color-accent-low: #d7eae0;
+  --sl-color-accent: #254535;
+  --sl-color-accent-high: #254535;
   --sl-color-white: #141414;
   --sl-color-gray-1: #2a2a2a;
   --sl-color-gray-2: #444444;
-  --sl-color-gray-3: #707070;
+  --sl-color-gray-3: #6b6b6b;
   --sl-color-gray-4: #a3a3a3;
   --sl-color-gray-5: #d6d6d6;
-  --sl-color-gray-6: #f2f2f2;
-  --sl-color-gray-7: #f7f7f7;
+  --sl-color-gray-6: #f6f2eb;
+  --sl-color-gray-7: #f9f6f1;
   --sl-color-black: #ffffff;
-  --sl-color-text-accent: #141414;
-  --sl-color-bg-sidebar: #f7f7f7;
-  --sl-color-hairline-shade: #e5e5e5;
+  --sl-color-text-accent: #254535;
 }
 
 :root[data-theme='dark'] {
-  --gondi-green: #7eba9c;
+  --gondi-ink: #9fcbb5;
+  --gondi-soft: #1f3329;
+  --gondi-paper: #191c1a;
+  --gondi-line: #2a2f2c;
+  --gondi-caution: #f1945f;
+  --gondi-caution-soft: #2a1e17;
+  --gondi-code: #262b28;
 
-  --sl-color-accent-low: #2e2e2e;
-  --sl-color-accent: #ffffff;
-  --sl-color-accent-high: #ffffff;
+  --sl-color-accent-low: #1f3329;
+  --sl-color-accent: #9fcbb5;
+  --sl-color-accent-high: #c0ddcf;
   --sl-color-white: #ffffff;
   --sl-color-gray-1: #eeeeee;
   --sl-color-gray-2: #c2c2c2;
-  --sl-color-gray-3: #8a8a8a;
+  --sl-color-gray-3: #939393;
   --sl-color-gray-4: #585858;
   --sl-color-gray-5: #383838;
-  --sl-color-gray-6: #232323;
-  --sl-color-gray-7: #1a1a1a;
-  --sl-color-black: #141414;
-  --sl-color-text-accent: #ffffff;
-  --sl-color-bg-sidebar: #1a1a1a;
-  --sl-color-hairline-shade: #2e2e2e;
+  --sl-color-gray-6: #1f2421;
+  --sl-color-gray-7: #191c1a;
+  --sl-color-black: #121413;
+  --sl-color-text-accent: #9fcbb5;
+}
+
+/* Starlight sets these per theme, so the selector names both to win in either. */
+:root,
+:root[data-theme='dark'] {
+  --sl-color-bg-nav: var(--sl-color-black);
+  --sl-color-bg-sidebar: var(--gondi-paper);
+  --sl-color-hairline: var(--gondi-line);
+  --sl-color-hairline-light: var(--gondi-line);
+  --sl-color-hairline-shade: var(--gondi-line);
 }
 
 :root {
-  --sl-content-width: 46rem;
+  --sl-content-width: 47rem;
+  --sl-sidebar-width: 17.5rem;
 }
 
-/*
- * GONDI app type scale (frontend/src/pages/globals.css): headlines at weight 500 with tight
- * line heights, paragraph-large for running text, body-medium/small for chrome. Unlayered, so
- * these also win over Starlight's larger desktop heading sizes.
- */
+/* Unlayered, so these also win over Starlight's larger desktop heading sizes. */
 :root {
-  --sl-text-h1: 2rem; /* headline-large 32/36 */
-  --sl-text-h2: 1.5rem; /* headline-small 24/26 */
-  --sl-text-h3: 1.25rem; /* headline-xsmall 20/22 */
-  --sl-text-h4: 1rem; /* body-large-strong 16/18 */
-  --sl-text-h5: 1rem; /* body-large-strong 16/18 */
-  --sl-text-lg: 1rem; /* body-large 16/18 */
-  --sl-text-sm: 0.875rem; /* body-medium 14/16 */
-  --sl-text-xs: 0.75rem; /* body-small 12/14 */
-  --sl-line-height: 1.5; /* paragraph-large 16/24 */
+  --sl-text-h1: 2.5rem;
+  --sl-text-h2: 1.625rem;
+  --sl-text-h3: 1.25rem;
+  --sl-text-h4: 1rem;
+  --sl-text-h5: 1rem;
+  --sl-text-lg: 1rem;
+  --sl-text-sm: 0.875rem;
+  --sl-text-xs: 0.75rem;
+  --sl-line-height: 1.6;
 }
 
-body {
-  letter-spacing: 0.01em;
+@media (max-width: 50rem) {
+  :root {
+    --sl-text-h1: 2rem;
+  }
 }
 
 .site-title img {
-  height: 1.5rem;
+  height: 1.25rem;
+}
+
+/* Page: the title and the text are one block, with no rule between them. */
+.content-panel + .content-panel {
+  padding-top: 0.5rem;
+  border-top: 0;
+}
+
+.content-panel:first-child {
+  padding-top: 2.5rem;
 }
 
 h1#_top,
 .sl-markdown-content :is(h1, h2, h3, h4, h5, h6) {
   font-weight: 500;
+  line-height: 1.2;
 }
 
 h1#_top,
-.sl-markdown-content h1 {
-  line-height: 2.25rem;
+.sl-markdown-content :is(h1, h2, h3) {
+  letter-spacing: -0.02em;
 }
 
-.sl-markdown-content h2 {
-  line-height: 1.625rem;
+h1#_top {
+  margin-top: 0;
+  line-height: 1.1;
 }
 
-.sl-markdown-content h3 {
-  line-height: 1.375rem;
+.sl-markdown-content .sl-heading-wrapper.level-h2:not(:first-child) {
+  margin-top: 3rem;
 }
 
-.sl-markdown-content :is(h4, h5, h6) {
-  line-height: 1.125rem;
-}
-
-/* Links read like the app's: same color as the text, plain underline. */
-.sl-markdown-content a:not(:where(.not-content *)) {
+.sl-markdown-content strong {
   color: var(--sl-color-white);
+}
+
+.sl-markdown-content a:not(:where(.not-content *)) {
+  color: var(--gondi-ink);
   text-underline-offset: 0.2em;
-  text-decoration-color: var(--sl-color-gray-4);
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
 }
 
 .sl-markdown-content a:not(:where(.not-content *)):hover {
@@ -140,8 +179,8 @@ h1#_top,
 }
 
 .sl-markdown-content img:not(:where(.not-content *)) {
-  border-radius: 0.5rem;
-  border: 1px solid var(--sl-color-hairline-shade);
+  border-radius: 12px;
+  border: 1px solid var(--gondi-line);
 }
 
 .sl-markdown-content img + em,
@@ -152,62 +191,190 @@ h1#_top,
   color: var(--sl-color-gray-3);
 }
 
+/* Code */
+code,
+pre {
+  font-variant-ligatures: none;
+}
+
+.sl-markdown-content code:not(:where(pre *, .not-content *)) {
+  padding: 0.12em 0.4em;
+  border-radius: 6px;
+  font-size: 0.84em;
+  color: var(--sl-color-white);
+  background: var(--gondi-code);
+}
+
+/* Tables */
 .sl-markdown-content table:not(:where(.not-content *)) {
   display: block;
+  width: fit-content;
+  max-width: 100%;
   overflow-x: auto;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  border: 1px solid var(--gondi-line);
+  border-radius: 12px;
 }
 
-.sl-markdown-content code:not(:where(.not-content *)) {
-  font-size: 0.875em;
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--gondi-line);
 }
 
-/* Sidebar states mirror the app's menus: neutral surfaces, no color accent. */
+.sl-markdown-content tr:last-child td:not(:where(.not-content *)) {
+  border-bottom: 0;
+}
+
+.sl-markdown-content th:not(:where(.not-content *)) {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--sl-color-gray-3);
+  background: var(--gondi-paper);
+}
+
+/* The tables of facts have no header text, so their empty header row is not drawn. */
+.sl-markdown-content thead:not(:has(th:not(:empty))) {
+  display: none;
+}
+
+/* Sidebar */
+.sidebar-pane {
+  border-inline-end-color: var(--gondi-line);
+}
+
+.sidebar-content {
+  padding-inline: 1rem;
+}
+
+.sidebar-content .top-level > li + li {
+  margin-top: 1.25rem;
+}
+
+.sidebar-content ul ul li {
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+.sidebar-content ul ul ul li {
+  padding-inline-start: 0.85rem;
+}
+
+.sidebar-content :is(a, summary) {
+  padding: 0.38rem 0.625rem;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+}
+
+.sidebar-content .large {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--sl-color-gray-2);
+}
+
+.sidebar-content .top-level > li > details > summary .large {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--sl-color-gray-3);
+}
+
+.sidebar-content summary .caret {
+  width: 1rem;
+  height: 1rem;
+  color: var(--sl-color-gray-3);
+}
+
 .sidebar-content a:hover,
-.sidebar-content a:focus {
+.sidebar-content a:focus,
+.sidebar-content summary:hover {
   color: var(--sl-color-white);
-  background-color: color-mix(in srgb, var(--sl-color-gray-5) 35%, transparent);
+  background-color: color-mix(in srgb, var(--gondi-ink) 8%, transparent);
 }
 
 .sidebar-content a[aria-current='page'],
 .sidebar-content a[aria-current='page']:hover,
 .sidebar-content a[aria-current='page']:focus {
   font-weight: 600;
-  color: var(--sl-color-black);
-  background-color: var(--sl-color-white);
+  color: var(--gondi-ink);
+  background-color: var(--gondi-soft);
 }
 
+.sidebar-content a[aria-current='page'].large span {
+  color: inherit;
+}
+
+/* On this page */
+.right-sidebar {
+  border-inline-start: 0;
+}
+
+.right-sidebar h2 {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--sl-color-gray-3);
+}
+
+.right-sidebar a {
+  font-size: var(--sl-text-sm);
+  border-radius: 0;
+  border-inline-start: 2px solid var(--gondi-line);
+}
+
+.right-sidebar a[aria-current='true'] {
+  font-weight: 500;
+  color: var(--gondi-ink);
+  border-inline-start-color: var(--gondi-ink);
+}
+
+/* Notes */
 .starlight-aside {
-  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  border: 0;
+  border-radius: 12px;
 }
 
-/* Notes are neutral, like the app's informational surfaces. */
+.starlight-aside__title {
+  font-size: 0.9375rem;
+}
+
 .starlight-aside--note {
   --sl-color-asides-text-accent: var(--sl-color-gray-1);
-  --sl-color-asides-border: var(--sl-color-gray-4);
-  background-color: color-mix(in srgb, var(--sl-color-gray-5) 25%, transparent);
+  background-color: var(--gondi-paper);
 }
 
 /* Green marks positive states in the app (success, stealth toggle). */
 .starlight-aside--tip {
-  --sl-color-asides-text-accent: var(--gondi-green);
-  --sl-color-asides-border: var(--gondi-green);
-  background-color: color-mix(in srgb, var(--gondi-green) 8%, transparent);
+  --sl-color-asides-text-accent: var(--gondi-ink);
+  background-color: var(--gondi-soft);
 }
 
 /* Orange is the app's attention color, so it stays for cautions only. */
 .starlight-aside--caution {
-  --sl-color-asides-text-accent: var(--gondi-orange);
-  --sl-color-asides-border: var(--gondi-orange);
-  background-color: color-mix(in srgb, var(--gondi-orange) 8%, transparent);
+  --sl-color-asides-text-accent: var(--gondi-caution);
+  background-color: var(--gondi-caution-soft);
 }
 
-/* Pagination buttons as the app's pill outline buttons. */
+.card,
+.sl-link-card {
+  border-radius: 12px;
+  border-color: var(--gondi-line);
+  background: var(--gondi-paper);
+  box-shadow: none;
+}
+
+.sl-link-card:hover {
+  background: var(--gondi-soft);
+  border-color: var(--gondi-line);
+}
+
 .pagination-links > a {
-  border-radius: 999px;
-  border-color: var(--sl-color-gray-5);
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  border-color: var(--gondi-line);
   box-shadow: none;
 }
 
 .pagination-links > a:hover {
-  border-color: var(--sl-color-gray-3);
+  border-color: var(--gondi-ink);
 }

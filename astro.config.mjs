@@ -1,6 +1,7 @@
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import starlightLlmsTxt from 'starlight-llms-txt';
+import { gondiCodeTheme } from './src/codeTheme.mjs';
 
 const SITE = 'https://docs.gondi.xyz';
 
@@ -89,8 +90,27 @@ export default defineConfig({
         { icon: 'discord', label: 'Discord', href: 'https://discord.gg/gondi' },
         { icon: 'github', label: 'GitHub', href: 'https://github.com/gondixyz' },
       ],
+      expressiveCode: {
+        themes: [gondiCodeTheme],
+        useStarlightUiThemeColors: false,
+        defaultProps: { frame: 'none' },
+        styleOverrides: {
+          borderColor: '#254535',
+          borderRadius: '12px',
+          frames: { frameBoxShadowCssValue: 'none' },
+          codeFontFamily: 'var(--__sl-font-mono)',
+          codeFontSize: '0.8125rem',
+          codeLineHeight: '1.65',
+          codePaddingBlock: '1rem',
+          codePaddingInline: '1.25rem',
+          scrollbarThumbColor: '#37674f',
+          scrollbarThumbHoverColor: '#457f62',
+        },
+      },
       customCss: ['./src/styles/custom.css'],
       components: {
+        Header: './src/components/Header.astro',
+        PageTitle: './src/components/PageTitle.astro',
         Sidebar: './src/components/Sidebar.astro',
         ThemeSelect: './src/components/ThemeToggle.astro',
       },
