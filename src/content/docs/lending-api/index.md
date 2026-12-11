@@ -59,7 +59,7 @@ These are transactions, which the SDK builds and the wallet sends.
 The snippets in this section use the [`gondi`](https://www.npmjs.com/package/gondi) SDK with [viem](https://viem.sh), and share this client:
 
 ```bash
-bun add gondi viem # With npm: npm install --ignore-scripts gondi viem
+npm install gondi viem
 ```
 
 ```ts
