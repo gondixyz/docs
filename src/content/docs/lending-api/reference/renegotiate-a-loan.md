@@ -10,7 +10,7 @@ description: "Proposes new terms for a running loan, and accepts them as its bor
 
 A [renegotiation](/gondi-v3/renegotiations/) replaces a running loan's terms. Any lender signs a proposal, without gas, and the loan's borrower accepts it in a transaction. Unlike a [refinance](/lending-api/reference/refinance-a-loan/), the terms can be better or worse for the borrower.
 
-The snippets use the client from [SDK Setup](/lending-api/#sdk-setup) and `loadLoan` from [Repay a Loan](/lending-api/reference/repay-a-loan/#load-the-loan).
+The snippets use the client from [SDK Setup](/developers/getting-started/#sdk-setup) and `loadLoan` from [Repay a Loan](/lending-api/reference/repay-a-loan/#load-the-loan).
 
 ## Propose New Terms
 

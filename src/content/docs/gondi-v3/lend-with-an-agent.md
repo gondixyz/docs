@@ -1,6 +1,9 @@
 ---
 title: "Lend with an Agent"
 description: "How scripts and AI agents with their own wallet lend on GONDI: sign in to the API, approve the loan contract, sign loan offers and read yield data."
+next:
+  link: /gondi-v3/mcp-server/
+  label: "MCP Server"
 ---
 
 Lending on GONDI does not need a browser. A script or an AI agent that controls its own wallet can make loan offers and earn interest exactly like a lender in the GONDI app: it signs offers with its key, and borrowers take them against their NFTs.
@@ -175,25 +178,13 @@ query CollectionOffers {
 
 The [`gondi`](https://www.npmjs.com/package/gondi) npm package is a TypeScript SDK that runs the whole flow above with a private key: it signs in on the first API call and reuses the session, prepares and signs offers, and picks the contracts for the wallet's chain. Its full reference is at [gondixyz.github.io/gondi-js](https://gondixyz.github.io/gondi-js/).
 
-```bash
-npm install gondi viem
-```
+With the client from [SDK Setup](/developers/getting-started/#sdk-setup):
 
 ```ts
-import { Gondi, OfferStatus } from 'gondi';
-import { createWalletClient, http, parseEther } from 'viem';
-import { privateKeyToAccount } from 'viem/accounts';
-import { mainnet } from 'viem/chains';
+import { OfferStatus } from 'gondi';
+import { parseEther } from 'viem';
 
-const WETH = '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2';
 const SECONDS_PER_DAY = 86_400n;
-
-const wallet = createWalletClient({
-  account: privateKeyToAccount(process.env.PRIVATE_KEY as `0x${string}`),
-  transport: http(process.env.RPC_URL),
-  chain: mainnet,
-});
-const gondi = new Gondi({ wallet });
 
 // 1. Let the loan contract pull the principal when a borrower takes the offer (onchain, once).
 const principalAmount = parseEther('1');

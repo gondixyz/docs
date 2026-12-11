@@ -7,7 +7,7 @@ description: "Publishes a loan offer that the holder of any NFT carrying the giv
 | --- | --- |
 | Mutations | `generateTraitOfferToBeSigned`, `saveSignedTraitOffer` |
 | Endpoint | `POST https://api.gondi.xyz/graphql` |
-| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/trading-api/reference/sign-in-with-ethereum/) |
+| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/developers/api-reference/sign-in-with-ethereum/) |
 
 Publishes a loan offer that the holder of any NFT carrying every trait in `traitIds` can take.
 
@@ -29,7 +29,7 @@ Until it expires or is cancelled onchain, a borrower can take the offer and the 
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `traitIds` | `[Int!]!` | One or more traits of one collection. The NFT must carry all of them. Ids are `TraitValue.id`, from [Finding Collections, NFTs and Traits](/trading-api/getting-started/#finding-collections-nfts-and-traits) |
+| `traitIds` | `[Int!]!` | One or more traits of one collection. The NFT must carry all of them. Ids are `TraitValue.id`, from [Finding Collections, NFTs and Traits](/developers/getting-started/#finding-collections-nfts-and-traits) |
 | `contractAddress` | `Address!` | The [loan contract](/gondi-v3/protocol-contracts/): Multi Source Loan V3.1 of the chain, or V3.2 with `lenderRefinanceDisabled` |
 | `lenderAddress`, `signerAddress` | `Address!` | The signed-in wallet, in both |
 | `borrowerAddress` | `Address!` | The zero address |
@@ -294,7 +294,7 @@ The trait is Pudgy Penguins' `Background: Blue`.
 
 ## With the SDK
 
-[`makeTraitOffer`](https://gondixyz.github.io/gondi-js/) makes both calls and the signature. With the client from [SDK Setup](/lending-api/#sdk-setup):
+[`makeTraitOffer`](https://gondixyz.github.io/gondi-js/) makes both calls and the signature. With the client from [SDK Setup](/developers/getting-started/#sdk-setup):
 
 ```ts
 import { parseEther } from 'viem';

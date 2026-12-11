@@ -7,7 +7,7 @@ description: "Publishes a bid that any NFT of an ERC-721 collection can fill, up
 | --- | --- |
 | Mutation | `publishOrderForCollection` |
 | Endpoint | `POST https://api.gondi.xyz/graphql` |
-| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/trading-api/reference/sign-in-with-ethereum/) |
+| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/developers/api-reference/sign-in-with-ethereum/) |
 
 Publishes a bid that any NFT of an ERC-721 collection can fill, up to `maxExecutions` times, one NFT per fill.
 
@@ -22,7 +22,7 @@ This is a two-call mutation, as described in [The Signing Flow](/trading-api/pla
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `collectionId` | `Int!` | From [Get Collection](/trading-api/reference/get-collection-by-slug/) |
+| `collectionId` | `Int!` | From [Get Collection](/developers/api-reference/get-collection-by-slug/) |
 | `maxExecutions` | `BigInt` | How many NFTs the bid buys (default 1) |
 | `isAsk` | `Boolean` | `false` |
 | `currencyAddress` | `Address!` | The order's currency, such as WETH `0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2` |
@@ -113,7 +113,7 @@ curl https://api.gondi.xyz/graphql \
 EOF
 ```
 
-`2173` is Pudgy Penguins' collection id, from [Get Collection By Slug](/trading-api/reference/get-collection-by-slug/).
+`2173` is Pudgy Penguins' collection id, from [Get Collection By Slug](/developers/api-reference/get-collection-by-slug/).
 
 ## Response
 

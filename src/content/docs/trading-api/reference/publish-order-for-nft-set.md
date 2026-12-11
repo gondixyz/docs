@@ -7,7 +7,7 @@ description: "Publishes a bid that any NFT of a handpicked set of one ERC-721 co
 | --- | --- |
 | Mutation | `publishOrderForNftSet` |
 | Endpoint | `POST https://api.gondi.xyz/graphql` |
-| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/trading-api/reference/sign-in-with-ethereum/) |
+| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/developers/api-reference/sign-in-with-ethereum/) |
 
 Publishes a bid that any NFT of a handpicked set of one ERC-721 collection can fill, up to `maxExecutions` times, one NFT per fill. Pass the set as `nftIds`, or as a trait `condition` the API turns into one.
 
@@ -22,8 +22,8 @@ This is a two-call mutation, as described in [The Signing Flow](/trading-api/pla
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `collectionId` | `Int!` | From [Get Collection](/trading-api/reference/get-collection-by-slug/) |
-| `nftIds` | `[Int!]` | The NFTs that can fill the bid: 2 to 1,000, all of the collection. Ids come from [Get NFT by Slug and Token](/trading-api/reference/get-nft-by-slug-and-token-id/) |
+| `collectionId` | `Int!` | From [Get Collection](/developers/api-reference/get-collection-by-slug/) |
+| `nftIds` | `[Int!]` | The NFTs that can fill the bid: 2 to 1,000, all of the collection. Ids come from [Get NFT by Slug and Token](/developers/api-reference/get-nft-by-slug-and-token-id/) |
 | `condition` | `NftSetConditionInput` | Alternative to `nftIds`: the NFTs that match [a trait condition](#trait-conditions). Send one of the two |
 | `maxExecutions` | `BigInt` | How many NFTs the bid buys (default 1) |
 | `isAsk` | `Boolean` | `false` |
@@ -227,4 +227,4 @@ Pudgy Penguins with a Blue or Mint background, except token 2:
 }
 ```
 
-`previewNftSetCondition(collectionId, condition)` returns what a condition matches before you bid on it: `matchCount` and up to 10 `previewNfts`. Trait ids are listed under [Finding Collections, NFTs and Traits](/trading-api/getting-started/#finding-collections-nfts-and-traits). A condition of one trait alone is refused: for that, or for NFTs carrying every one of several traits, use [Bid on Traits](/trading-api/reference/publish-order-for-trait/).
+`previewNftSetCondition(collectionId, condition)` returns what a condition matches before you bid on it: `matchCount` and up to 10 `previewNfts`. Trait ids are listed under [Finding Collections, NFTs and Traits](/developers/getting-started/#finding-collections-nfts-and-traits). A condition of one trait alone is refused: for that, or for NFTs carrying every one of several traits, use [Bid on Traits](/trading-api/reference/publish-order-for-trait/).

@@ -7,7 +7,7 @@ description: "Publishes a loan offer on one NFT, for anyone who holds it or for 
 | --- | --- |
 | Mutations | `generateSingleNftOfferToBeSigned`, `saveSignedSingleNftOffer` |
 | Endpoint | `POST https://api.gondi.xyz/graphql` |
-| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/trading-api/reference/sign-in-with-ethereum/) |
+| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/developers/api-reference/sign-in-with-ethereum/) |
 
 Publishes a loan offer on one NFT, that whoever holds it can take.
 
@@ -27,7 +27,7 @@ Until it expires or is cancelled onchain, a borrower can take the offer and the 
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `nftId` | `Int!` | From [Get NFT by Slug and Token](/trading-api/reference/get-nft-by-slug-and-token-id/): the GONDI id, not the token id |
+| `nftId` | `Int!` | From [Get NFT by Slug and Token](/developers/api-reference/get-nft-by-slug-and-token-id/): the GONDI id, not the token id |
 | `contractAddress` | `Address!` | The [loan contract](/gondi-v3/protocol-contracts/): Multi Source Loan V3.1 of the chain, or V3.2 with `lenderRefinanceDisabled` |
 | `lenderAddress`, `signerAddress` | `Address!` | The signed-in wallet, in both |
 | `borrowerAddress` | `Address!` | The zero address for an offer anyone can take, or the only wallet that can take it. Only V3.2 checks it onchain, so reserve an offer with `lenderRefinanceDisabled` on |
@@ -274,7 +274,7 @@ The response:
 
 ## With the SDK
 
-[`makeSingleNftOffer`](https://gondixyz.github.io/gondi-js/) makes both calls and the signature. With the client from [SDK Setup](/lending-api/#sdk-setup):
+[`makeSingleNftOffer`](https://gondixyz.github.io/gondi-js/) makes both calls and the signature. With the client from [SDK Setup](/developers/getting-started/#sdk-setup):
 
 ```ts
 import { parseEther } from 'viem';
