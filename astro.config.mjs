@@ -183,17 +183,6 @@ export default defineConfig({
                   collapsed: true,
                   items: [
                     {
-                      label: 'Reading the Market',
-                      items: [
-                        'lending-api/reference/list-offers',
-                        'lending-api/reference/get-collection-offer-steps',
-                        'lending-api/reference/list-loans',
-                        'lending-api/reference/get-loan-by-id',
-                        'lending-api/reference/get-lending-market-pulse',
-                        'lending-api/reference/get-top-lenders',
-                      ],
-                    },
-                    {
                       label: 'Making Offers',
                       items: [
                         'lending-api/reference/make-collection-offer',
@@ -209,6 +198,17 @@ export default defineConfig({
                         'lending-api/reference/repay-a-loan',
                         'lending-api/reference/renegotiate-a-loan',
                         'lending-api/reference/refinance-a-loan',
+                      ],
+                    },
+                    {
+                      label: 'Reading the Market',
+                      items: [
+                        'lending-api/reference/list-offers',
+                        'lending-api/reference/get-collection-offer-steps',
+                        'lending-api/reference/list-loans',
+                        'lending-api/reference/get-loan-by-id',
+                        'lending-api/reference/get-lending-market-pulse',
+                        'lending-api/reference/get-top-lenders',
                       ],
                     },
                   ],

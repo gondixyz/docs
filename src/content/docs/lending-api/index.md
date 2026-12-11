@@ -34,17 +34,6 @@ The API holds the offers and answers reads. Loans live onchain: they start, chan
 | Loan `loanId` | `61699` | The loan's current id on the contract, which transactions take. A refinance or renegotiation gives the loan a new one |
 | `collectionId`, `nftId` | `2173`, `1648073` | GONDI's ids, from [Finding Collections, NFTs and Traits](/trading-api/getting-started/#finding-collections-nfts-and-traits) |
 
-## Reading the Market
-
-| Page | Field | What it does |
-| --- | --- | --- |
-| [List Loan Offers](/lending-api/reference/list-offers/) | `listOffers` | The loan offers, filtered by NFT, collection, status, terms and more. |
-| [Get Offer Steps](/lending-api/reference/get-collection-offer-steps/) | `getCollectionOfferSteps` | The steps a collection's offers must move in. |
-| [List Loans](/lending-api/reference/list-loans/) | `listLoans` | The loans, filtered by collection, NFT, borrower and status. |
-| [Get Loan](/lending-api/reference/get-loan-by-id/) | `getLoanById` | One loan, with its tranches and what repaying it costs now. |
-| [Get Market Pulse](/lending-api/reference/get-lending-market-pulse/) | `getLendingMarketPulse` | The lending market's principal, interest and effective APR. |
-| [Get Top Lenders](/lending-api/reference/get-top-lenders/) | `getTopLenders` | Lenders ranked by principal, earnings, default rate or APR. |
-
 ## Making Offers
 
 | Page | Field | What it does |
@@ -107,6 +96,17 @@ await approval.waitTxInBlock();
 ```
 
 `gondi.offerContractAddress({ lenderRefinanceDisabled: true })` is the contract of [Private Offers](/gondi-v3/loan-offers/#offer-options). An existing loan's own contract is its `address`, which can be an older one. Every address is under [Protocol Contracts](/gondi-v3/protocol-contracts/).
+
+## Reading the Market
+
+| Page | Field | What it does |
+| --- | --- | --- |
+| [List Loan Offers](/lending-api/reference/list-offers/) | `listOffers` | The loan offers, filtered by NFT, collection, status, terms and more. |
+| [Get Offer Steps](/lending-api/reference/get-collection-offer-steps/) | `getCollectionOfferSteps` | The steps a collection's offers must move in. |
+| [List Loans](/lending-api/reference/list-loans/) | `listLoans` | The loans, filtered by collection, NFT, borrower and status. |
+| [Get Loan](/lending-api/reference/get-loan-by-id/) | `getLoanById` | One loan, with its tranches and what repaying it costs now. |
+| [Get Market Pulse](/lending-api/reference/get-lending-market-pulse/) | `getLendingMarketPulse` | The lending market's principal, interest and effective APR. |
+| [Get Top Lenders](/lending-api/reference/get-top-lenders/) | `getTopLenders` | Lenders ranked by principal, earnings, default rate or APR. |
 
 ## Errors and Limits
 
