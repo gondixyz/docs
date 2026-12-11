@@ -1,0 +1,92 @@
+---
+title: "Get Offer Steps"
+description: "The steps a collection's loan offers must move in."
+---
+
+import TryIt from '../../../../components/TryIt.astro';
+
+| | |
+| --- | --- |
+| Query | `getCollectionOfferSteps` |
+| Endpoint | `POST https://api.gondi.xyz/graphql` |
+| Sign-in | Not needed |
+
+The steps a loan offer on the collection, its NFTs or its traits must land on. An offer off a step is refused with `INVALID_OFFER_STEPS_ERROR` when it is saved. [Offer Steps](/gondi-v3/lend-with-an-agent/#offer-steps) explains how to price an offer, and its fee, on them.
+
+The steps follow the collection's value, so read them again before pricing rather than keep them.
+
+## Arguments
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `collectionId` | `Int!` | From [Get Collection](/trading-api/reference/get-collection-by-slug/). An id that is no collection's answers an error |
+
+## Request
+
+```graphql
+query GetOfferSteps($collectionId: Int!) {
+  getCollectionOfferSteps(collectionId: $collectionId) {
+    collectionId
+    wethStep
+    usdcStep
+    whypeStep
+    aprBpsStep
+    origFeeBpsStep
+  }
+}
+```
+
+Variables:
+
+```json
+{
+  "collectionId": 2173
+}
+```
+
+With curl:
+
+```bash
+curl https://api.gondi.xyz/graphql \
+  -H 'content-type: application/json' \
+  --data @- <<'EOF'
+{
+  "query": "query GetOfferSteps($collectionId: Int!){getCollectionOfferSteps(collectionId: $collectionId){collectionId wethStep usdcStep whypeStep aprBpsStep origFeeBpsStep}}",
+  "variables": {
+    "collectionId": 2173
+  }
+}
+EOF
+```
+
+<TryIt query={"query GetOfferSteps($collectionId: Int!) {\n  getCollectionOfferSteps(collectionId: $collectionId) {\n    collectionId\n    wethStep\n    usdcStep\n    whypeStep\n    aprBpsStep\n    origFeeBpsStep\n  }\n}"} fields={[{"name":"collectionId","type":"Int!","description":"The collection's id","value":2173}]} />
+
+## Response
+
+```json
+{
+  "data": {
+    "getCollectionOfferSteps": {
+      "collectionId": 2173,
+      "wethStep": "50000000000000000",
+      "usdcStep": "100000000",
+      "whypeStep": "1",
+      "aprBpsStep": "100",
+      "origFeeBpsStep": "100"
+    }
+  }
+}
+```
+
+An offer in WETH on this collection has a principal and a capacity that are multiples of 0.05 WETH, and one in USDC multiples of 100 USDC.
+
+## Response Fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `collectionId` | `Int` | The collection |
+| `wethStep` | `BigInt` | Step of `principalAmount` and `capacity` for offers in WETH, in wei |
+| `usdcStep` | `BigInt` | The same for USDC and USDG, with 6 decimals |
+| `whypeStep` | `BigInt` | The same for WHYPE, in wei. `1` means no step |
+| `aprBpsStep` | `BigInt` | Step of `aprBps`, and of the effective APR an offer with a fee comes to: `100` is 1% |
+| `origFeeBpsStep` | `BigInt` | Not checked: the fee is held to a step through the effective APR |

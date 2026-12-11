@@ -1,0 +1,189 @@
+---
+title: "Get Loan"
+description: "One loan by its id, with its tranches and what repaying it costs now."
+---
+
+import TryIt from '../../../../components/TryIt.astro';
+
+| | |
+| --- | --- |
+| Query | `getLoanById` |
+| Endpoint | `POST https://api.gondi.xyz/graphql` |
+| Sign-in | Not needed |
+
+One loan, with every tranche and what repaying it costs now.
+
+The `loanId` argument is the number at the end of the loan's `id`, not its `loanId` field. The two start equal, and differ once a loan is refinanced or renegotiated: for the loan `0xf41b…8a56.52622`, pass `52622`, whatever its `loanId` says. A number that is no loan's answers `null`.
+
+## Arguments
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `address` | `String!` | The loan contract, the first part of the loan's `id` |
+| `loanId` | `Int!` | The number after the dot in the loan's `id` |
+
+## Request
+
+```graphql
+query GetLoan($address: String!, $loanId: Int!) {
+  getLoanById(address: $address, loanId: $loanId) {
+    ... on MultiSourceLoan {
+      id
+      loanId
+      status
+      address
+      borrowerAddress
+      currency {
+        symbol
+        decimals
+        address
+      }
+      principalAmount
+      repayment
+      blendedAprBps
+      startTime
+      contractStartTime
+      endDate
+      duration
+      protocolFee
+      lenderRefinanceDisabled
+      isEndLockedUp
+      nft {
+        id
+        tokenId
+        name
+      }
+      sources {
+        loanIndex
+        loanId
+        lenderAddress
+        principalAmount
+        seniorPrincipalAmount
+        accruedInterest
+        startTime
+        aprBps
+        originationFee
+      }
+    }
+  }
+}
+```
+
+Variables:
+
+```json
+{
+  "address": "0xf41b389e0c1950dc0b16c9498eae77131cc08a56",
+  "loanId": 38577
+}
+```
+
+With curl:
+
+```bash
+curl https://api.gondi.xyz/graphql \
+  -H 'content-type: application/json' \
+  --data @- <<'EOF'
+{
+  "query": "query GetLoan($address: String!, $loanId: Int!){getLoanById(address: $address, loanId: $loanId){... on MultiSourceLoan{id loanId status address borrowerAddress currency{symbol decimals address}principalAmount repayment blendedAprBps startTime contractStartTime endDate duration protocolFee lenderRefinanceDisabled isEndLockedUp nft{id tokenId name}sources{loanIndex loanId lenderAddress principalAmount seniorPrincipalAmount accruedInterest startTime aprBps originationFee}}}}",
+  "variables": {
+    "address": "0xf41b389e0c1950dc0b16c9498eae77131cc08a56",
+    "loanId": 38577
+  }
+}
+EOF
+```
+
+<TryIt query={"query GetLoan($address: String!, $loanId: Int!) {\n  getLoanById(address: $address, loanId: $loanId) {\n    ... on MultiSourceLoan {\n      id\n      loanId\n      status\n      address\n      borrowerAddress\n      currency {\n        symbol\n        decimals\n        address\n      }\n      principalAmount\n      repayment\n      blendedAprBps\n      startTime\n      contractStartTime\n      endDate\n      duration\n      protocolFee\n      lenderRefinanceDisabled\n      isEndLockedUp\n      nft {\n        id\n        tokenId\n        name\n      }\n      sources {\n        loanIndex\n        loanId\n        lenderAddress\n        principalAmount\n        seniorPrincipalAmount\n        accruedInterest\n        startTime\n        aprBps\n        originationFee\n      }\n    }\n  }\n}"} fields={[{"name":"address","type":"String!","description":"The loan contract","value":"0xf41b389e0c1950dc0b16c9498eae77131cc08a56"},{"name":"loanId","type":"Int!","description":"The number at the end of the loan's id","value":38577}]} />
+
+## Response
+
+```json
+{
+  "data": {
+    "getLoanById": {
+      "id": "0xf41b389e0c1950dc0b16c9498eae77131cc08a56.38577",
+      "loanId": 57113,
+      "status": "loan_initiated",
+      "address": "0xf41b389e0c1950dc0b16c9498eae77131cc08a56",
+      "borrowerAddress": "0xd79b937791724e47f193f67162b92cdfbf7abdfd",
+      "currency": {
+        "symbol": "WETH",
+        "decimals": 18,
+        "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "principalAmount": "26500000000000000000",
+      "repayment": "26732317864074942646",
+      "blendedAprBps": 1102.0,
+      "startTime": "2026-11-11T19:27:35+00:00",
+      "contractStartTime": "2026-11-11T19:27:35+00:00",
+      "endDate": "2026-12-11T19:27:35+00:00",
+      "duration": "2592000",
+      "protocolFee": "1500",
+      "lenderRefinanceDisabled": false,
+      "isEndLockedUp": true,
+      "nft": {
+        "id": "6162444",
+        "tokenId": "8883",
+        "name": "CryptoPunk #8883"
+      },
+      "sources": [
+        {
+          "loanIndex": 0,
+          "loanId": "57113",
+          "lenderAddress": "0xb497070466dc15fa6420b4781bb0352257146495",
+          "principalAmount": "12894021739130434782",
+          "seniorPrincipalAmount": "0",
+          "accruedInterest": "0",
+          "startTime": "2026-11-11T19:27:35+00:00",
+          "aprBps": "1000",
+          "originationFee": "31457358539488726"
+        },
+        {
+          "loanIndex": 1,
+          "loanId": "57113",
+          "lenderAddress": "0x6fe9534a5f1bb8c805bad5ac6f9c398d9e1a640b",
+          "principalAmount": "13605978260869565218",
+          "seniorPrincipalAmount": "12894021739130434782",
+          "accruedInterest": "0",
+          "startTime": "2026-11-11T19:27:35+00:00",
+          "aprBps": "1200",
+          "originationFee": "44151362663719519"
+        }
+      ]
+    }
+  }
+}
+```
+
+This loan has two tranches, from two lenders: the first is repaid before the second.
+
+## Response Fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | `String` | The loan's id on GONDI. It stays the same for the loan's whole life |
+| `loanId` | `Int` | The loan's current id on its contract, which transactions take. It changes when the loan is refinanced or renegotiated |
+| `status` | `String` | `loan_initiated` (open), `loan_defaulted`, `loan_sent_to_auction`, `loan_repaid`, `loan_foreclosed`, `loan_auctioned` or `loan_auctioned_with_buyout` |
+| `address` | `Address` | The loan contract |
+| `borrowerAddress` | `Address` | The borrower |
+| `currency` | `Currency` | The principal's currency |
+| `principalAmount` | `BigInt` | What the borrower owes before interest, over all tranches |
+| `repayment` | `BigInt` | Principal plus interest accrued until now, for an open loan |
+| `blendedAprBps` | `Float` | The tranches' APR weighted by principal, in basis points |
+| `startTime`, `endDate` | `DateTime` | When the loan started and when it is due |
+| `duration` | `BigInt` | From `startTime` to `endDate`, in seconds |
+| `lenderRefinanceDisabled` | `Boolean` | Whether lenders cannot refinance it |
+| `isEndLockedUp` | `Boolean` | Whether it is in the last part of its term, when lenders can no longer [refinance](/gondi-v3/refinancing/#refinancing-lock-ups) it |
+| `nft` | `NFT` | The collateral |
+| `contractStartTime` | `DateTime` | The start time the contract holds: later than `startTime` once a renegotiation restarted the loan |
+| `protocolFee` | `BigInt` | The protocol's share of the lenders' interest, in basis points ([Lender Fees](/gondi-v3/protocol-fees/#lender-fees)) |
+| `sources.loanIndex` | `Int` | The tranche's place: `0` is the most senior, repaid first |
+| `sources.loanId` | `String` | The contract loan id the tranche was created under |
+| `sources.lenderAddress` | `String` | Its lender |
+| `sources.principalAmount` | `BigInt` | Its principal |
+| `sources.seniorPrincipalAmount` | `BigInt` | The principal of the tranches ahead of it |
+| `sources.accruedInterest` | `BigInt` | Interest carried over from refinances before its `startTime` |
+| `sources.startTime` | `DateTime` | When its lender came in |
+| `sources.aprBps` | `BigInt` | Its APR in basis points |
+| `sources.originationFee` | `BigInt` | The origination fee its lender took |
