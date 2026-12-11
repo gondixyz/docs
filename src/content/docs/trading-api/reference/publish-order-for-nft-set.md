@@ -227,4 +227,4 @@ Pudgy Penguins with a Blue or Mint background, except token 2:
 }
 ```
 
-`previewNftSetCondition(collectionId, condition)` returns what a condition matches before you bid on it: `matchCount` and up to 10 `previewNfts`. Trait ids are listed under [Finding Collections, NFTs and Traits](/developers/getting-started/#finding-collections-nfts-and-traits). A condition of one trait alone is refused: for that, or for NFTs carrying every one of several traits, use [Bid on Traits](/trading-api/reference/publish-order-for-trait/).
+`previewNftSetCondition(collectionId, condition)` returns what a condition matches before you bid on it: `matchCount` and up to 10 `previewNfts`. Trait ids are under [List Traits](/developers/api-reference/list-traits/). A condition of one trait alone is refused: for that, or for NFTs carrying every one of several traits, use [Bid on Traits](/trading-api/reference/publish-order-for-trait/).
