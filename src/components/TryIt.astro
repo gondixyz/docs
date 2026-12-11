@@ -2,7 +2,9 @@
 /**
  * "Try it" panel of the Trading API reference: a form with one field per variable of the page's
  * query, each with its type and description, that runs the query against the public GraphQL API
- * from the reader's browser and shows the answer. It never sends a token, so it only serves the
+ * from the reader's browser. On an operation's page, the code beside it follows the form: its
+ * variables and curl command as the reader types, its response after a run. Elsewhere the panel
+ * shows the answer itself. It never sends a token, so it only serves the
  * endpoints that need no sign-in.
  *
  * A field's GraphQL type decides how its text becomes a variable: a list type takes
@@ -19,19 +21,7 @@
  * (https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch#exceptions).
  */
 import { Code } from '@astrojs/starlight/components';
-
-export interface Field {
-  name: string;
-  type: string;
-  description: string;
-  value?: unknown;
-  options?: (string | Option)[];
-}
-
-interface Option {
-  label: string;
-  value: unknown;
-}
+import { initialText, isJson, isList, isRequired, type Field } from '../variables';
 
 interface Props {
   query: string;
@@ -41,21 +31,8 @@ interface Props {
 const API_URL = 'https://api.gondi.xyz/graphql';
 const { query, fields } = Astro.props;
 
-const baseType = (type: string) => type.replace(/[[\]!]/g, '');
-const isList = (type: string) => type.startsWith('[');
-const isJson = (type: string) => baseType(type).endsWith('Input');
-const isRequired = (type: string) => type.endsWith('!');
-
-/** The text a field starts with: lists comma-separated, input objects as JSON. */
-const initialText = ({ type, value }: Field) => {
-  if (value === undefined || value === null) return '';
-  if (isJson(type)) return JSON.stringify(value);
-  if (Array.isArray(value)) return value.join(', ');
-  return String(value);
-};
-
 /** The text a select sends for an option: the option itself, or a labelled option's value as JSON. */
-const optionValue = (option: string | Option) =>
+const optionValue = (option: NonNullable<Field['options']>[number]) =>
   typeof option === 'string' ? option : JSON.stringify(option.value);
 
 const placeholder = (type: string) => {
@@ -66,12 +43,17 @@ const placeholder = (type: string) => {
 ---
 
 <div class="gondi-try-it not-content" data-api-url={API_URL}>
-  <div class="gondi-try-it-header">
-    <strong>Try it</strong>
-    <span>Runs against <code>{API_URL}</code> from your browser. No sign-in needed.</span>
-  </div>
-
   <form data-form>
+    <div class="gondi-try-it-header">
+      <strong>Try it</strong>
+      <div class="gondi-try-it-actions">
+        <button type="submit">Run</button>
+        <button type="reset" class="gondi-try-it-secondary">Reset</button>
+      </div>
+      <span>Runs against <code>{API_URL}</code> from your browser. No sign-in needed.</span>
+      <span class="gondi-try-it-status" data-status aria-live="polite"></span>
+    </div>
+
     {
       fields.map((field) => (
         <div class="gondi-try-it-field" data-field={field.name} data-type={field.type}>
@@ -107,123 +89,122 @@ const placeholder = (type: string) => {
         </div>
       ))
     }
-
-    <details class="gondi-try-it-query">
-      <summary>Query</summary>
-      <Code code={query} lang="graphql" />
-    </details>
-
-    <div class="gondi-try-it-actions">
-      <button type="submit">Run</button>
-      <button type="reset" class="gondi-try-it-secondary">Reset</button>
-      <span data-status aria-live="polite"></span>
-    </div>
   </form>
 
-  <pre data-response hidden></pre>
+  <div data-response hidden>
+    <Code code="{}" lang="json" />
+  </div>
   <script is:inline type="application/json" data-query set:html={JSON.stringify(query)} />
 </div>
 
 <script>
-  const NUMBER_TYPES = new Set(['Int', 'Float']);
-  const baseType = (type: string) => type.replace(/[[\]!]/g, '');
+  import { CodeSample } from '../codeSample';
+  import { parseField } from '../variables';
 
-  /** One field's text as the variable its GraphQL type expects; `undefined` leaves it out. */
-  const parseField = (text: string, type: string): unknown => {
-    const trimmed = text.trim();
-    if (!trimmed) {
-      if (type.endsWith('!')) throw new Error('is required');
-      return undefined;
-    }
-    const base = baseType(type);
-    if (base.endsWith('Input')) return JSON.parse(trimmed);
-    const scalar = (item: string) => (NUMBER_TYPES.has(base) ? Number(item) : item);
-    if (type.startsWith('[')) {
-      return trimmed
-        .split(',')
-        .map((item) => item.trim())
-        .filter(Boolean)
-        .map(scalar);
-    }
-    if (base === 'Boolean') return trimmed === 'true';
-    return scalar(trimmed);
-  };
+  const NO_RESPONSE =
+    'The browser got no response it could read: a network error, a rate limit, or the API refusing this site. Try again in a minute, or send the same query with curl.';
 
-  /** Escapes text for `innerHTML`. */
-  const escape = (text: string) =>
-    text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-  /** Pretty-printed JSON with keys, strings, numbers and literals wrapped for colouring. */
-  const highlightJson = (value: unknown) =>
-    escape(JSON.stringify(value, null, 2)).replace(
-      /("(?:\\.|[^"\\])*")(\s*:)?|\b(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)\b|\b(true|false|null)\b/g,
-      (_match, string, colon, number, literal) => {
-        if (string) {
-          return `<span class="${colon ? 'json-key' : 'json-string'}">${string}</span>${colon ?? ''}`;
-        }
-        if (number) return `<span class="json-number">${number}</span>`;
-        return `<span class="json-literal">${literal}</span>`;
-      },
-    );
-
-  /** Runs the panel's query with the form's variables and prints the answer, or why there is none. */
-  const run = async (panel: HTMLElement) => {
-    const query = JSON.parse(panel.querySelector('[data-query]')!.textContent!);
-    const status = panel.querySelector<HTMLElement>('[data-status]')!;
-    const response = panel.querySelector<HTMLElement>('[data-response]')!;
-    const show = (html: string) => {
-      response.innerHTML = html;
-      response.hidden = false;
-    };
-
+  /** The variables the form holds; throws with the field's name when one is not valid. */
+  const readVariables = (form: HTMLFormElement): Record<string, unknown> => {
     const variables: Record<string, unknown> = {};
-    for (const field of panel.querySelectorAll<HTMLElement>('[data-field]')) {
+    for (const field of form.querySelectorAll<HTMLElement>('[data-field]')) {
       const input = field.querySelector<HTMLInputElement | HTMLSelectElement>('[data-input]')!;
+      const name = field.dataset.field!;
       try {
         const value = parseField(input.value, field.dataset.type!);
-        if (value !== undefined) variables[field.dataset.field!] = value;
+        if (value !== undefined) variables[name] = value;
       } catch (error) {
-        status.textContent = `${field.dataset.field}: ${error instanceof Error ? error.message : error}.`;
-        input.focus();
-        return;
+        throw new Error(`${name} ${error instanceof Error ? error.message : 'is not valid'}.`);
       }
     }
-
-    status.textContent = 'Running…';
-    const started = performance.now();
-    try {
-      const answer = await fetch(panel.dataset.apiUrl!, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ query, variables }),
-      });
-      const elapsed = Math.round(performance.now() - started);
-      status.textContent = `${[answer.status, answer.statusText].filter(Boolean).join(' ')} · ${elapsed} ms`;
-      const text = await answer.text();
-      try {
-        show(highlightJson(JSON.parse(text)));
-      } catch {
-        show(escape(text));
-      }
-    } catch {
-      status.textContent = 'No response.';
-      show(
-        'The browser got no response it could read: a network error, a rate limit, or the API refusing this site. Try again in a minute, or send the same query with curl.',
-      );
-    }
+    return variables;
   };
 
-  for (const panel of document.querySelectorAll<HTMLElement>('.gondi-try-it')) {
+  const connect = (panel: HTMLElement) => {
     const form = panel.querySelector<HTMLFormElement>('[data-form]')!;
-    form.addEventListener('submit', (event) => {
+    const status = panel.querySelector<HTMLElement>('[data-status]')!;
+    const query = JSON.parse(panel.querySelector('[data-query]')!.textContent!);
+    const operation = panel.closest('.gondi-operation');
+
+    const sample = (name: string) => {
+      const block = operation?.querySelector(`[data-sample="${name}"] .expressive-code`);
+      return block ? new CodeSample(block) : undefined;
+    };
+    const variablesSample = sample('variables');
+    const curlSample = sample('curl');
+
+    const ownResponse = panel.querySelector<HTMLElement>('[data-response]')!;
+    const responseElement =
+      operation?.querySelector<HTMLElement>('[data-sample="response"]') ?? ownResponse;
+    const response = new CodeSample(responseElement);
+
+    let run = 0;
+
+    form.addEventListener('input', () => {
+      let variables;
+      try {
+        variables = readVariables(form);
+      } catch {
+        return;
+      }
+      variablesSample?.showJson(variables);
+      curlSample?.showCurl(variables);
+      const [queryTab, variablesTab] =
+        operation?.querySelectorAll<HTMLElement>('.gondi-tabs-list > button') ?? [];
+      if (variablesSample && queryTab?.ariaPressed === 'true') variablesTab?.click();
+    });
+
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      run(panel);
+      let variables;
+      try {
+        variables = readVariables(form);
+      } catch (error) {
+        status.textContent = (error as Error).message;
+        return;
+      }
+
+      run += 1;
+      const thisRun = run;
+      status.textContent = 'Running…';
+      const started = performance.now();
+      let outcome;
+      let answer: unknown;
+      try {
+        const result = await fetch(panel.dataset.apiUrl!, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ query, variables }),
+        });
+        const elapsed = Math.round(performance.now() - started);
+        outcome = `${[result.status, result.statusText].filter(Boolean).join(' ')} · ${elapsed} ms`;
+        answer = await result.json();
+      } catch {
+        outcome = NO_RESPONSE;
+      }
+      if (thisRun !== run) return;
+      status.textContent = outcome;
+      if (answer === undefined) {
+        response.restore();
+        ownResponse.hidden = true;
+        return;
+      }
+      response.showJson(answer);
+      responseElement.hidden = false;
+      responseElement.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     });
+
     form.addEventListener('reset', () => {
-      panel.querySelector<HTMLElement>('[data-status]')!.textContent = '';
-      panel.querySelector<HTMLElement>('[data-response]')!.hidden = true;
+      run += 1;
+      status.textContent = '';
+      variablesSample?.restore();
+      curlSample?.restore();
+      response.restore();
+      ownResponse.hidden = true;
     });
-  }
+  };
+
+  document.querySelectorAll<HTMLElement>('.gondi-try-it').forEach(connect);
 </script>
 
 <style>
@@ -241,8 +222,8 @@ const placeholder = (type: string) => {
   .gondi-try-it-header {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.5rem;
+    align-items: center;
+    gap: 0.75rem;
     font-size: var(--sl-text-sm);
     color: var(--sl-color-gray-2);
   }
@@ -250,6 +231,25 @@ const placeholder = (type: string) => {
   .gondi-try-it-header strong {
     font-size: var(--sl-text-base);
     color: var(--sl-color-white);
+  }
+
+  .gondi-try-it-header > span {
+    flex-basis: 100%;
+  }
+
+  .gondi-try-it-status:empty {
+    display: none;
+  }
+
+  .gondi-try-it-status {
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+
+  .gondi-try-it [data-response] :global(.expressive-code) {
+    max-height: 28rem;
+    overflow: auto;
+    border-radius: 12px;
   }
 
   .gondi-try-it form {
@@ -264,6 +264,11 @@ const placeholder = (type: string) => {
     gap: 0.35rem;
     padding-bottom: 1rem;
     border-bottom: 1px solid var(--gondi-line);
+  }
+
+  .gondi-try-it-field:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
   }
 
   .gondi-try-it-field label {
@@ -313,26 +318,13 @@ const placeholder = (type: string) => {
     outline-offset: -1px;
   }
 
-  .gondi-try-it-query summary {
-    font-size: var(--sl-text-sm);
-    color: var(--sl-color-gray-2);
-    cursor: pointer;
-  }
-
-  .gondi-try-it-query :global(.expressive-code) {
-    margin-top: 0.5rem;
-  }
-
   .gondi-try-it-actions {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: var(--sl-text-sm);
-    color: var(--sl-color-gray-2);
+    gap: 0.5rem;
+    margin-inline-start: auto;
   }
 
-  .gondi-try-it button {
+  .gondi-try-it-actions button {
     padding: 0.4rem 1rem;
     font: inherit;
     font-weight: 600;
@@ -343,56 +335,9 @@ const placeholder = (type: string) => {
     cursor: pointer;
   }
 
-  .gondi-try-it button.gondi-try-it-secondary {
+  .gondi-try-it-actions button.gondi-try-it-secondary {
     color: var(--sl-color-white);
     background: transparent;
     border-color: var(--sl-color-gray-5);
-  }
-
-  .gondi-try-it pre {
-    max-height: 28rem;
-    margin: 0;
-    padding: 0.75rem;
-    overflow: auto;
-    font-family: var(--__sl-font-mono);
-    font-size: var(--sl-text-xs);
-    line-height: 1.5;
-    white-space: pre;
-    color: var(--sl-color-white);
-    background: var(--sl-color-black);
-    border: 1px solid var(--gondi-line);
-    border-radius: 8px;
-  }
-
-  .gondi-try-it pre :global(.json-key) {
-    color: #7c3aed;
-  }
-
-  .gondi-try-it pre :global(.json-string) {
-    color: #2e7d32;
-  }
-
-  .gondi-try-it pre :global(.json-number) {
-    color: #c2410c;
-  }
-
-  .gondi-try-it pre :global(.json-literal) {
-    color: #0369a1;
-  }
-
-  :global([data-theme='dark']) .gondi-try-it pre :global(.json-key) {
-    color: #c792ea;
-  }
-
-  :global([data-theme='dark']) .gondi-try-it pre :global(.json-string) {
-    color: #c3e88d;
-  }
-
-  :global([data-theme='dark']) .gondi-try-it pre :global(.json-number) {
-    color: #f78c6c;
-  }
-
-  :global([data-theme='dark']) .gondi-try-it pre :global(.json-literal) {
-    color: #82aaff;
   }
 </style>
