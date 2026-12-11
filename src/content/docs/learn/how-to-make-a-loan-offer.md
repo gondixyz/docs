@@ -1,6 +1,9 @@
 ---
 title: "How to Make a Loan Offer"
 description: "A loan offer is a proposal extended by a lender outlining loan terms, including principal, APR, due date, and optional origination fee. Learn how to submit a loan offer on GONDI V3."
+prev:
+  link: /gondi-v3/liquidations-buyouts-and-auctions/
+  label: "Liquidations, Buyouts & Auctions"
 ---
 
 Every loan originated at GONDI requires a borrower to accept a lender's offer. For more details on what loan offers are, visit [Loan Offers](/gondi-v3/loan-offers/).

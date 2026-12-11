@@ -1,5 +1,8 @@
 ---
 title: "Liquidations, Buyouts & Auctions"
+next:
+  link: /learn/how-to-make-a-loan-offer/
+  label: "How to Make a Loan Offer"
 ---
 
 When a loan defaults (passes due date without repayment), the liquidation process depends on the number of tranches.
