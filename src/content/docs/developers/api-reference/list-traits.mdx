@@ -1,0 +1,147 @@
+---
+title: "List Traits"
+description: "A collection's traits and their ids, which trait bids and trait loan offers take."
+---
+
+import TryIt from '../../../../components/TryIt.astro';
+
+| | |
+| --- | --- |
+| Query | `listCollectionTraitValues` |
+| Endpoint | `POST https://api.gondi.xyz/graphql` |
+| Sign-in | Not needed |
+
+A collection's traits, most common first. Use it for the ids [trait bids](/trading-api/reference/publish-order-for-trait/) and [trait loan offers](/lending-api/reference/make-trait-offer/) take in `traitIds`.
+
+## Arguments
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `collectionIds` | `[Int!]` | The collections whose traits to list, by GONDI id, from [Get Collection](/developers/api-reference/get-collection-by-slug/) |
+| `nftId` | `Int` | Only the traits this NFT carries |
+| `key` | `[String!]` | Only traits of these types, such as `Background`, spelled exactly as the collection spells them |
+| `searchTerm` | `String` | Only traits whose type or value contains this text, in any case |
+| `traitIds` | `[Int!]` | Only these traits |
+| `sortBy` | `[TraitValueSortInput!]` | `field` (`RARITY`, `ALPHABETICAL`, `FLOOR`, `TOP_OFFER`, `LAST_SALE`, `TYPE`) and `order` (`ASC`, `DESC`) |
+| `first` | `Int!` | Page size: 40 by default and at most |
+| `after` | `String` | `pageInfo.endCursor` of the previous page |
+
+## Request
+
+```graphql
+query ListTraits($collectionIds: [Int!], $key: [String!], $searchTerm: String, $first: Int! = 40, $after: String) {
+  listCollectionTraitValues(
+    collectionIds: $collectionIds
+    key: $key
+    searchTerm: $searchTerm
+    first: $first
+    after: $after
+  ) {
+    pageInfo {
+      endCursor
+      hasNextPage
+    }
+    edges {
+      node {
+        id
+        key
+        value
+        rarity
+        isFilterOnly
+      }
+    }
+  }
+}
+```
+
+Variables:
+
+```json
+{
+  "collectionIds": [
+    2173
+  ],
+  "key": [
+    "Background"
+  ],
+  "first": 3
+}
+```
+
+With curl:
+
+```bash
+curl https://api.gondi.xyz/graphql \
+  -H 'content-type: application/json' \
+  --data @- <<'EOF'
+{
+  "query": "query ListTraits($collectionIds: [Int!], $key: [String!], $searchTerm: String, $first: Int! = 40, $after: String) { listCollectionTraitValues( collectionIds: $collectionIds key: $key searchTerm: $searchTerm first: $first after: $after ) { pageInfo { endCursor hasNextPage } edges { node { id key value rarity isFilterOnly } } } }",
+  "variables": {
+    "collectionIds": [
+      2173
+    ],
+    "key": [
+      "Background"
+    ],
+    "first": 3
+  }
+}
+EOF
+```
+
+<TryIt query={"query ListTraits($collectionIds: [Int!], $key: [String!], $searchTerm: String, $first: Int! = 40, $after: String) {\n  listCollectionTraitValues(\n    collectionIds: $collectionIds\n    key: $key\n    searchTerm: $searchTerm\n    first: $first\n    after: $after\n  ) {\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n    edges {\n      node {\n        id\n        key\n        value\n        rarity\n        isFilterOnly\n      }\n    }\n  }\n}"} fields={[{"name": "collectionIds", "type": "[Int!]", "description": "The collections whose traits to list, by GONDI id", "value": [2173]}, {"name": "key", "type": "[String!]", "description": "Only traits of these types, spelled as the collection spells them", "value": ["Background"]}, {"name": "searchTerm", "type": "String", "description": "Only traits whose type or value contains this text"}, {"name": "first", "type": "Int", "description": "Page size", "value": 3}, {"name": "after", "type": "String", "description": "pageInfo.endCursor of the previous page"}]} />
+
+## Response
+
+```json
+{
+  "data": {
+    "listCollectionTraitValues": {
+      "pageInfo": {
+        "endCursor": "Mg==",
+        "hasNextPage": true
+      },
+      "edges": [
+        {
+          "node": {
+            "id": "12276798",
+            "key": "Background",
+            "value": "Blue",
+            "rarity": 1587,
+            "isFilterOnly": false
+          }
+        },
+        {
+          "node": {
+            "id": "12507716",
+            "key": "Background",
+            "value": "Mint",
+            "rarity": 1389,
+            "isFilterOnly": false
+          }
+        },
+        {
+          "node": {
+            "id": "12267640",
+            "key": "Background",
+            "value": "Purple",
+            "rarity": 1282,
+            "isFilterOnly": false
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+## Response Fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `pageInfo.endCursor` | `String` | Pass as `after` for the next page |
+| `pageInfo.hasNextPage` | `Boolean` | Whether more results follow |
+| `node.id` | `String` | The trait's GONDI id. `traitIds` takes it as a number |
+| `node.key`, `node.value` | `String` | The trait's type and value, such as `Background` and `Blue` |
+| `node.rarity` | `Int` | How many NFTs carry the trait |
+| `node.isFilterOnly` | `Boolean` | `true` for a trait that takes no trait bids |

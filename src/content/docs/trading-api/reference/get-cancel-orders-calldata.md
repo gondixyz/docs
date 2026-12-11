@@ -9,7 +9,7 @@ description: "The Seaport transaction that cancels the maker's orders onchain, w
 | Endpoint | `POST https://api.gondi.xyz/graphql` |
 | Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/developers/api-reference/sign-in-with-ethereum/) |
 
-The Seaport transaction that cancels the maker's orders onchain, whether or not they could be cancelled without one. Use it when a cancel must be final as soon as it is mined.
+The Seaport transaction that cancels the maker's orders onchain, whether or not they could be cancelled without one. Use it when a cancel must be final as soon as it is mined. It is usually one transaction per marketplace; when the orders do not fit in one, it is split into several, and each has to be sent.
 
 ## Arguments
 

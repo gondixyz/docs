@@ -30,6 +30,7 @@ Pages for the API have a curl example, and pages for loan transactions an SDK on
 | [List Collections](/developers/api-reference/list-collections/) | `listCollections` | The collections GONDI supports, with their floor and best bid, one page at a time. |
 | [Get NFT by Slug and Token](/developers/api-reference/get-nft-by-slug-and-token-id/) | `getNftBySlugAndTokenId` | An NFT by its collection's slug and its token id. |
 | [List NFTs](/developers/api-reference/list-nfts/) | `listNfts` | NFTs, filtered by owner, collection, traits and more. |
+| [List Traits](/developers/api-reference/list-traits/) | `listCollectionTraitValues` | A collection's traits and their ids, for trait bids and trait loan offers. |
 
 ## Trading API
 

@@ -127,6 +127,7 @@ export default defineConfig({
                     'developers/api-reference/list-collections',
                     'developers/api-reference/get-nft-by-slug-and-token-id',
                     'developers/api-reference/list-nfts',
+                    'developers/api-reference/list-traits',
                   ],
                 },
                 {
