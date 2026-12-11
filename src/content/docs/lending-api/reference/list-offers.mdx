@@ -1,0 +1,202 @@
+---
+title: "List Loan Offers"
+description: "The loan offers on GONDI, filtered by NFT, collection, status, terms and more, and sorted."
+---
+
+import TryIt from '../../../../components/TryIt.astro';
+
+| | |
+| --- | --- |
+| Query | `listOffers` |
+| Endpoint | `POST https://api.gondi.xyz/graphql` |
+| Sign-in | Not needed |
+
+The loan offers on GONDI, filtered and sorted: what lenders are ready to lend on a collection or an NFT, and at what terms. A borrower picks the offer to [take](/gondi-v3/loan-offers/#getting-loans-borrowers) here; a lender reads the competition.
+
+To find the offers an NFT can take, pass its id in `nfts`: the answer also holds the collection and trait offers that cover it.
+
+## Arguments
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `slugs` | `[String!]` | Only offers on these collections and their NFTs |
+| `collections` | `[Int!]` | The same, by collection id, from [Get Collection](/trading-api/reference/get-collection-by-slug/) |
+| `nfts` | `[Int!]` | Only offers these NFTs can take: their own, and the collection and trait offers covering them. Ids from [Get NFT by Slug and Token](/trading-api/reference/get-nft-by-slug-and-token-id/) |
+| `statuses` | `[OfferStatus!]` | `ACTIVE`, `INACTIVE`, `EXECUTED`, `CANCELLED`, `EXPIRED`, `OUTPERFORMED`. All of them when missing: pass `[ACTIVE]` for the offers a borrower can take |
+| `onlyCollectionOffers`, `onlySingleNftOffers` | `Boolean` | Only one kind of offer |
+| `currencyAddress` | `Address` | Only offers in this currency |
+| `contractAddresses` | `[Address!]` | Only offers for these [loan contracts](/gondi-v3/protocol-contracts/) |
+| `terms` | `TermsFilter` | `{ min, max }` bounds on `aprBps`, `principal`, `duration`, `netPrincipal` or `fee`, such as `{ "duration": { "min": 2592000 } }` |
+| `worseOffers` | `Boolean` | `false` leaves out offers that another offer beats on principal, APR, duration and fee (default `true`) |
+| `lenders` | `[String!]` | The signed-in wallet's own offers. Needs a session token: without one the answer is empty, and another wallet's address answers `UNAUTHORIZED` |
+| `hidden` | `Boolean` | `true` lists hidden offers. Needs a session token |
+| `sortBy` | `[OffersSortInput!]` | `{ field, order }`: `field` is `APR_BPS`, `EFFECTIVE_APR_BPS`, `PRINCIPAL_AMOUNT`, `NET_PRINCIPAL`, `DURATION`, `EXPIRATION`, `CREATED_DATE` or another `OffersSortField`; `order` is `ASC` or `DESC` |
+| `first` | `Int` | Page size: 10 by default, 50 at most |
+| `after` | `String` | `pageInfo.endCursor` of the previous page |
+
+## Request
+
+```graphql
+query ListOffers($slugs: [String!], $statuses: [OfferStatus!], $sortBy: [OffersSortInput!], $first: Int, $after: String) {
+  listOffers(slugs: $slugs, statuses: $statuses, sortBy: $sortBy, first: $first, after: $after) {
+    totalCount
+    pageInfo {
+      endCursor
+      hasNextPage
+    }
+    edges {
+      node {
+        __typename
+        id
+        offerId
+        status
+        lenderAddress
+        borrowerAddress
+        contractAddress
+        currency {
+          symbol
+          decimals
+          address
+        }
+        principalAmount
+        availablePrincipalAmount
+        netPrincipal
+        repayment
+        aprBps
+        fee
+        duration
+        expirationTime
+        capacity
+        consumedCapacity
+        maxSeniorRepayment
+        lenderRefinanceDisabled
+      }
+    }
+  }
+}
+```
+
+Variables:
+
+```json
+{
+  "slugs": [
+    "pudgypenguins"
+  ],
+  "statuses": [
+    "ACTIVE"
+  ],
+  "sortBy": [
+    {
+      "field": "APR_BPS",
+      "order": "ASC"
+    }
+  ],
+  "first": 1
+}
+```
+
+With curl:
+
+```bash
+curl https://api.gondi.xyz/graphql \
+  -H 'content-type: application/json' \
+  --data @- <<'EOF'
+{
+  "query": "query ListOffers($slugs: [String!], $statuses: [OfferStatus!], $sortBy: [OffersSortInput!], $first: Int, $after: String){listOffers(slugs: $slugs, statuses: $statuses, sortBy: $sortBy, first: $first, after: $after){totalCount pageInfo{endCursor hasNextPage}edges{node{__typename id offerId status lenderAddress borrowerAddress contractAddress currency{symbol decimals address}principalAmount availablePrincipalAmount netPrincipal repayment aprBps fee duration expirationTime capacity consumedCapacity maxSeniorRepayment lenderRefinanceDisabled}}}}",
+  "variables": {
+    "slugs": [
+      "pudgypenguins"
+    ],
+    "statuses": [
+      "ACTIVE"
+    ],
+    "sortBy": [
+      {
+        "field": "APR_BPS",
+        "order": "ASC"
+      }
+    ],
+    "first": 1
+  }
+}
+EOF
+```
+
+<TryIt query={"query ListOffers($slugs: [String!], $statuses: [OfferStatus!], $sortBy: [OffersSortInput!], $first: Int, $after: String) {\n  listOffers(slugs: $slugs, statuses: $statuses, sortBy: $sortBy, first: $first, after: $after) {\n    totalCount\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n    edges {\n      node {\n        __typename\n        id\n        offerId\n        status\n        lenderAddress\n        borrowerAddress\n        contractAddress\n        currency {\n          symbol\n          decimals\n          address\n        }\n        principalAmount\n        availablePrincipalAmount\n        netPrincipal\n        repayment\n        aprBps\n        fee\n        duration\n        expirationTime\n        capacity\n        consumedCapacity\n        maxSeniorRepayment\n        lenderRefinanceDisabled\n      }\n    }\n  }\n}"} fields={[{"name":"slugs","type":"[String!]","description":"Collection slugs","value":"pudgypenguins"},{"name":"statuses","type":"[OfferStatus!]","description":"Only offers in this status","value":"ACTIVE","options":["ACTIVE","EXECUTED","CANCELLED","EXPIRED"]},{"name":"sortBy","type":"[OffersSortInput!]","description":"JSON","value":"[{\"field\":\"APR_BPS\",\"order\":\"ASC\"}]"},{"name":"first","type":"Int","description":"Page size","value":3},{"name":"after","type":"String","description":"pageInfo.endCursor of the previous page"}]} />
+
+## Response
+
+```json
+{
+  "data": {
+    "listOffers": {
+      "totalCount": 53,
+      "pageInfo": {
+        "endCursor": "MA==",
+        "hasNextPage": true
+      },
+      "edges": [
+        {
+          "node": {
+            "__typename": "CollectionOffer",
+            "id": "0xf41b389e0c1950dc0b16c9498eae77131cc08a56.0x37d8b422a122550acc9fa390ff809a21c8ad8441.148077",
+            "offerId": "148077",
+            "status": "OrderStatus.Active",
+            "lenderAddress": "0x37d8b422a122550acc9fa390ff809a21c8ad8441",
+            "borrowerAddress": "0x0000000000000000000000000000000000000000",
+            "contractAddress": "0xf41b389e0c1950dc0b16c9498eae77131cc08a56",
+            "currency": {
+              "symbol": "USDC",
+              "decimals": 6,
+              "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+            },
+            "principalAmount": "2600000000",
+            "availablePrincipalAmount": "2600000000",
+            "netPrincipal": "2580699358",
+            "repayment": "2600213698",
+            "aprBps": "100",
+            "fee": "19300642",
+            "duration": "259200",
+            "expirationTime": "1796936148",
+            "capacity": "0",
+            "consumedCapacity": "0",
+            "maxSeniorRepayment": "0",
+            "lenderRefinanceDisabled": false
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+Amounts are in the currency's smallest unit, so this offer's `decimals` is what turns `principalAmount` into a number of USDC or WETH.
+
+## Response Fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `totalCount` | `Int` | How many results there are in all |
+| `pageInfo.endCursor` | `String` | Pass as `after` for the next page |
+| `pageInfo.hasNextPage` | `Boolean` | Whether more results follow |
+| `node.__typename` | `String` | `CollectionOffer`, `SingleNFTOffer`, `TraitOffer` or `SetOffer` |
+| `node.id` | `String` | The offer's id on GONDI: `contractAddress.lenderAddress.offerId` |
+| `node.offerId` | `BigInt` | The id inside the signed offer, unique per lender and contract. Hiding and cancelling take this one |
+| `node.status` | `String` | Such as `OrderStatus.Active` or `OrderStatus.Expired`. An inactive offer is one whose lender has not approved the loan contract to take the principal |
+| `node.lenderAddress` | `Address` | The lender |
+| `node.borrowerAddress` | `Address` | The only wallet that can take the offer; the zero address when anyone can |
+| `node.contractAddress` | `Address` | The loan contract the offer is signed for |
+| `node.currency` | `Currency` | The principal's currency |
+| `node.principalAmount` | `BigInt` | The most one loan can borrow from the offer |
+| `node.availablePrincipalAmount` | `BigInt` | What can be borrowed now, given the offer's remaining capacity and the lender's funds |
+| `node.netPrincipal` | `BigInt` | `availablePrincipalAmount` less the origination fee: what the borrower receives |
+| `node.repayment` | `BigInt` | Principal plus interest at the end of `duration` |
+| `node.aprBps` | `BigInt` | The APR in basis points: `1000` is 10% |
+| `node.fee` | `BigInt` | Origination fee for the full `principalAmount`, taken out of what the borrower receives |
+| `node.duration` | `BigInt` | The longest the loan can run, in seconds |
+| `node.expirationTime` | `BigInt` | When the offer stops being valid, in Unix seconds |
+| `node.capacity` | `BigInt` | The most the offer lends across all its loans. `0` means it can be taken once |
+| `node.consumedCapacity` | `BigInt` | How much of `capacity` is lent |
+| `node.maxSeniorRepayment` | `BigInt` | The most, principal and interest, that may be repaid ahead of this lender when [offers combine](/gondi-v3/loan-offers/#automatic-offer-combinations). `0` means the first tranche only |
+| `node.lenderRefinanceDisabled` | `Boolean` | Whether loans from it cannot be [refinanced by lenders](/gondi-v3/refinancing/#private-offers-gondi-v32) |

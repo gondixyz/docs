@@ -1,0 +1,158 @@
+---
+title: "Get Market Pulse"
+description: "The state of GONDI's lending market: outstanding principal, interest and the effective APR of new loans."
+---
+
+import TryIt from '../../../../components/TryIt.astro';
+
+| | |
+| --- | --- |
+| Query | `getLendingMarketPulse` |
+| Endpoint | `POST https://api.gondi.xyz/graphql` |
+| Sign-in | Not needed |
+
+The state of GONDI's lending market across chains: what is lent, the interest it earns, and the new loans and their effective APR over rolling 24-hour, 7-day and 30-day windows.
+
+## Arguments
+
+None.
+
+## Request
+
+```graphql
+query LendingMarketPulse {
+  getLendingMarketPulse {
+    asOf
+    outstandingPrincipalUsd
+    accruedTodayUsd
+    accrualPerDayUsd
+    paidInterest30dUsd
+    newLoans24h
+    principalByCurrency {
+      symbol
+      decimals
+      currencyAddress
+      amount
+      usdAmount
+    }
+    periods {
+      period
+      originatedUsd
+      originatedCount
+      accruedUsd
+      medianEaprBps
+      eaprP25Bps
+      eaprP75Bps
+    }
+  }
+}
+```
+
+With curl:
+
+```bash
+curl https://api.gondi.xyz/graphql \
+  -H 'content-type: application/json' \
+  --data @- <<'EOF'
+{
+  "query": "query LendingMarketPulse{getLendingMarketPulse{asOf outstandingPrincipalUsd accruedTodayUsd accrualPerDayUsd paidInterest30dUsd newLoans24h principalByCurrency{symbol decimals currencyAddress amount usdAmount}periods{period originatedUsd originatedCount accruedUsd medianEaprBps eaprP25Bps eaprP75Bps}}}"
+}
+EOF
+```
+
+<TryIt query={"query LendingMarketPulse {\n  getLendingMarketPulse {\n    asOf\n    outstandingPrincipalUsd\n    accruedTodayUsd\n    accrualPerDayUsd\n    paidInterest30dUsd\n    newLoans24h\n    principalByCurrency {\n      symbol\n      decimals\n      currencyAddress\n      amount\n      usdAmount\n    }\n    periods {\n      period\n      originatedUsd\n      originatedCount\n      accruedUsd\n      medianEaprBps\n      eaprP25Bps\n      eaprP75Bps\n    }\n  }\n}"} fields={[]} />
+
+## Response
+
+```json
+{
+  "data": {
+    "getLendingMarketPulse": {
+      "asOf": "2026-12-10T19:53:40.081759+00:00",
+      "outstandingPrincipalUsd": "25482471683953",
+      "accruedTodayUsd": "6622867982",
+      "accrualPerDayUsd": "7916201106",
+      "paidInterest30dUsd": "167774045173",
+      "newLoans24h": 51,
+      "principalByCurrency": [
+        {
+          "symbol": "USDG",
+          "decimals": 6,
+          "currencyAddress": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+          "amount": "26600000000",
+          "usdAmount": "26600000000"
+        },
+        {
+          "symbol": "USDC",
+          "decimals": 6,
+          "currencyAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "amount": "18304107900952",
+          "usdAmount": "18304107900952"
+        },
+        {
+          "symbol": "HUSDC",
+          "decimals": 6,
+          "currencyAddress": "0xb88339cb7199b77e23db6e890353e22632ba630f",
+          "amount": "8000000000",
+          "usdAmount": "8000000000"
+        },
+        {
+          "symbol": "WETH",
+          "decimals": 18,
+          "currencyAddress": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "amount": "4841252494379800622902",
+          "usdAmount": "7143763783001"
+        }
+      ],
+      "periods": [
+        {
+          "period": "HOURS_24",
+          "originatedUsd": "90615364443",
+          "originatedCount": 51,
+          "accruedUsd": "7990683757",
+          "medianEaprBps": 2900,
+          "eaprP25Bps": 1700,
+          "eaprP75Bps": 7650
+        },
+        {
+          "period": "DAYS_7",
+          "originatedUsd": "1324197073298",
+          "originatedCount": 502,
+          "accruedUsd": "56264383930",
+          "medianEaprBps": 3000,
+          "eaprP25Bps": 1846,
+          "eaprP75Bps": 5500
+        },
+        {
+          "period": "DAYS_30",
+          "originatedUsd": "3991816122096",
+          "originatedCount": 1540,
+          "accruedUsd": "242385950200",
+          "medianEaprBps": 2800,
+          "eaprP25Bps": 2000,
+          "eaprP75Bps": 4500
+        }
+      ]
+    }
+  }
+}
+```
+
+Amounts ending in `Usd` are in micro-USD: `outstandingPrincipalUsd` divided by 1,000,000 is the principal in dollars. One is `null` when a currency's price is missing.
+
+## Response Fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `asOf` | `DateTime` | When the figures were taken |
+| `outstandingPrincipalUsd` | `BigInt` | Principal of the open loans |
+| `accruedTodayUsd` | `BigInt` | Lenders' interest, after the protocol's share, since midnight UTC |
+| `accrualPerDayUsd` | `BigInt` | The same projected over the next 24 hours; not interest paid |
+| `paidInterest30dUsd` | `BigInt` | Interest paid to lenders over 30 days |
+| `newLoans24h` | `Int` | Loans started in the last 24 hours |
+| `principalByCurrency` | `[LendingMarketCurrencyAmount!]` | The outstanding principal per currency: `amount` in the currency's smallest unit, `usdAmount` in micro-USD |
+| `periods.period` | `String` | `HOURS_24`, `DAYS_7` or `DAYS_30` |
+| `periods.originatedUsd`, `periods.originatedCount` | `BigInt`, `Int` | Principal and number of the loans started in the period |
+| `periods.accruedUsd` | `BigInt` | Interest lenders accrued in the period |
+| `periods.medianEaprBps` | `Int` | Median effective APR, origination fee included, of the loans started in the period, in basis points |
+| `periods.eaprP25Bps`, `periods.eaprP75Bps` | `Int` | The 25th and 75th percentiles |
