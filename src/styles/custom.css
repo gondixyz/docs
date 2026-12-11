@@ -99,7 +99,7 @@
 :root,
 :root[data-theme='dark'] {
   --sl-color-bg-nav: var(--sl-color-black);
-  --sl-color-bg-sidebar: var(--gondi-paper);
+  --sl-color-bg-sidebar: var(--sl-color-bg);
   --sl-color-hairline: var(--gondi-line);
   --sl-color-hairline-light: var(--gondi-line);
   --sl-color-hairline-shade: var(--gondi-line);
