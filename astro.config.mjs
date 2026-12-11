@@ -131,9 +131,10 @@ export default defineConfig({
                   ],
                 },
                 {
-                  label: 'Trading API',
+                  label: 'Trading',
                   collapsed: true,
                   items: [
+                    { label: 'Overview', slug: 'trading-api' },
                     { label: 'Order Book', items: [trading('list-orders')] },
                     {
                       label: 'Publishing Orders',
@@ -158,7 +159,7 @@ export default defineConfig({
                   ],
                 },
                 {
-                  label: 'Lending API',
+                  label: 'Lending',
                   collapsed: true,
                   items: [
                     { label: 'Overview', slug: 'lending-api' },
@@ -229,6 +230,7 @@ export default defineConfig({
             v3('buy-and-sell-on-gondi'),
             v3('off-market-listings'),
             v3('trades'),
+            { label: 'Trading API', link: '/trading-api/' },
             'trading-api/market-maker',
           ],
         },
@@ -244,6 +246,7 @@ export default defineConfig({
             v3('sell-and-repay'),
             v3('purchase-bundler'),
             v3('liquidations-buyouts-and-auctions'),
+            { label: 'Lending API', link: '/lending-api/' },
             {
               label: 'How-to Guides',
               items: [

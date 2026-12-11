@@ -32,7 +32,9 @@ Pages for the API have a curl example, and pages for loan transactions an SDK on
 | [List NFTs](/developers/api-reference/list-nfts/) | `listNfts` | NFTs, filtered by owner, collection, traits and more. |
 | [List Traits](/developers/api-reference/list-traits/) | `listCollectionTraitValues` | A collection's traits and their ids, for trait bids and trait loan offers. |
 
-## Trading API
+## Trading
+
+The [Trading API overview](/trading-api/) explains how orders work.
 
 ### Order Book
 
@@ -65,7 +67,7 @@ Pages for the API have a curl example, and pages for loan transactions an SDK on
 | [Hide a Bid](/trading-api/reference/hide-order/) | `hideOrder` | Takes one of the signed-in wallet's bids off GONDI's order book without cancelling it: the signed order stays valid. |
 | [Show a Bid](/trading-api/reference/show-order/) | `showOrder` | Puts a bid hidden with [Hide a Bid](/trading-api/reference/hide-order/) back on the order book. |
 
-## Lending API
+## Lending
 
 The [Lending API overview](/lending-api/) explains how offers and loans fit together, and their ids.
 
