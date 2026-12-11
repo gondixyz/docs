@@ -7,7 +7,7 @@ description: "Takes one of the signed-in wallet's bids off GONDI's order book wi
 | --- | --- |
 | Mutation | `hideOrder` |
 | Endpoint | `POST https://api.gondi.xyz/graphql` |
-| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/trading-api/reference/sign-in-with-ethereum/) |
+| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/developers/api-reference/sign-in-with-ethereum/) |
 
 Takes one of the signed-in wallet's bids off GONDI's order book without cancelling it: the signed order stays valid. Use it to pause a bid, and [Cancel Orders](/trading-api/reference/cancel-trade-orders/) to withdraw one. Listings cannot be hidden.
 

@@ -1,5 +1,8 @@
 ---
 title: "Trades"
+next:
+  link: /gondi-v3/loan-basics/
+  label: "Loan Basics"
 ---
 
 GONDI Trades enable peer-to-peer atomic swaps of NFTs and ERC-20 tokens between two wallets. Trades are exclusive to GONDI and settle through Seaport.

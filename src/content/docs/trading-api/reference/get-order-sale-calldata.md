@@ -7,7 +7,7 @@ description: "The transaction that fills an order: buys a listing, or sells an N
 | --- | --- |
 | Query | `getOrderSaleCalldata` |
 | Endpoint | `POST https://api.gondi.xyz/graphql` |
-| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/trading-api/reference/sign-in-with-ethereum/) |
+| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/developers/api-reference/sign-in-with-ethereum/) |
 
 The transaction that fills an order: buys a listing, or sells an NFT into a bid. Send the calldata from the taker's wallet to the order's `marketPlaceAddress`, with the order's `price` as `value` when its currency is native ETH. For a bid in GONDI's signed zone the calldata carries a fill signature valid for a few minutes, so send it right away.
 
@@ -55,7 +55,7 @@ curl https://api.gondi.xyz/graphql \
 EOF
 ```
 
-`nftId` `1643442` is Pudgy Penguin #1, from [Get NFT By Slug And Token Id](/trading-api/reference/get-nft-by-slug-and-token-id/).
+`nftId` `1643442` is Pudgy Penguin #1, from [Get NFT By Slug And Token Id](/developers/api-reference/get-nft-by-slug-and-token-id/).
 
 ## Response
 

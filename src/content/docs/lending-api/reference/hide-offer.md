@@ -7,7 +7,7 @@ description: "Takes the signed-in wallet's loan offers off GONDI, or cancels the
 | --- | --- |
 | Mutations | `hideOffer`, `hideOffers`, `showOffer` |
 | Endpoint | `POST https://api.gondi.xyz/graphql` |
-| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/trading-api/reference/sign-in-with-ethereum/) |
+| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/developers/api-reference/sign-in-with-ethereum/) |
 
 There are two ways to withdraw a loan offer:
 
@@ -106,7 +106,7 @@ mutation HideOffers($contractAddress: Address!, $offerIds: [String!]!) {
 
 ## Cancel Onchain
 
-With the client from [SDK Setup](/lending-api/#sdk-setup), from the wallet that signed the offer:
+With the client from [SDK Setup](/developers/getting-started/#sdk-setup), from the wallet that signed the offer:
 
 ```ts
 const contractAddress = gondi.offerContractAddress(); // Or the offer's own contractAddress.

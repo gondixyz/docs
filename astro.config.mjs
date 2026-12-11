@@ -4,7 +4,7 @@ import starlightLlmsTxt from 'starlight-llms-txt';
 
 const SITE = 'https://docs.gondi.xyz';
 
-/** Legacy GitBook URLs that the app and external sites still link to. */
+/** Former URLs, from GitBook and from pages that moved, that the app and external sites still link to. */
 const redirects = {
   '/gondi-v3': '/',
   '/gondi-v3/introducing-gondi': '/',
@@ -13,6 +13,18 @@ const redirects = {
   '/learn': '/learn/how-to-make-a-loan-offer',
   '/connect': '/connect/official-links',
   '/gondi-v1-and-v2': '/gondi-v1-and-v2/gondi-v2',
+  '/trading-api/getting-started': '/developers/getting-started',
+  '/trading-api/errors-and-limits': '/developers/errors-and-limits',
+  '/trading-api/reference/generate-sign-in-nonce':
+    '/developers/api-reference/generate-sign-in-nonce',
+  '/trading-api/reference/sign-in-with-ethereum': '/developers/api-reference/sign-in-with-ethereum',
+  '/trading-api/reference/get-collection-by-slug':
+    '/developers/api-reference/get-collection-by-slug',
+  '/trading-api/reference/list-collections': '/developers/api-reference/list-collections',
+  '/trading-api/reference/get-nft-by-slug-and-token-id':
+    '/developers/api-reference/get-nft-by-slug-and-token-id',
+  '/trading-api/reference/list-nfts': '/developers/api-reference/list-nfts',
+  '/trading-api/reference': '/developers/api-reference',
 };
 
 /**
@@ -31,11 +43,12 @@ const llmsTxt = starlightLlmsTxt({
     `- Lending from a script or an AI agent: ${SITE}/gondi-v3/lend-with-an-agent/`,
     `- Lending API reference, one page per operation with sample requests and responses: ${SITE}/lending-api/`,
     `- Read-only MCP server for AI assistants (marketplace and lending data, no API key): https://api.gondi.xyz/mcp — setup at ${SITE}/gondi-v3/mcp-server/, public repository at https://github.com/gondixyz/mcp`,
-    `- Trading from a script (bids, stealth bids, cancels, fills): ${SITE}/trading-api/getting-started/`,
+    `- Getting started with the API and the SDK (signing in, ids, amounts): ${SITE}/developers/getting-started/`,
+    `- Trading from a script (bids, stealth bids, cancels, fills): ${SITE}/trading-api/placing-bids/`,
     `- Listing NFTs and buying listings through the API: ${SITE}/trading-api/listing-and-buying/`,
     `- Streaming new GONDI bids, listings and sales over a WebSocket (GraphQL subscriptions at wss://api.gondi.xyz/graphql): ${SITE}/trading-api/live-updates/`,
-    `- Trading API error codes and rate limits: ${SITE}/trading-api/errors-and-limits/`,
-    `- Trading API reference, one page per endpoint with sample requests and responses: ${SITE}/trading-api/reference/`,
+    `- API error codes and rate limits: ${SITE}/developers/errors-and-limits/`,
+    `- API reference for trading and lending, one page per operation with sample requests and responses: ${SITE}/developers/api-reference/`,
     `- Market-making bot for bids and listings on GONDI and OpenSea, a desktop app with no code needed: ${SITE}/trading-api/market-maker/, public repository at https://github.com/gondixyz/market-maker`,
     '- Lending data is public: the GraphQL API at https://api.gondi.xyz/graphql answers reads without authentication and supports introspection.',
   ].join('\n'),
@@ -52,6 +65,8 @@ const llmsTxt = starlightLlmsTxt({
 });
 
 const v3 = (slug) => `gondi-v3/${slug}`;
+const trading = (slug) => `trading-api/reference/${slug}`;
+const lending = (slug) => `lending-api/reference/${slug}`;
 const v2 = (slug) => `gondi-v1-and-v2/gondi-v2/${slug}`;
 const v1 = (slug) => `gondi-v1-and-v2/gondi-v1/${slug}`;
 
@@ -88,7 +103,125 @@ export default defineConfig({
       plugins: [llmsTxt],
       sidebar: [
         { label: 'Introducing GONDI', link: '/' },
-        'developers',
+        {
+          label: 'Developers',
+          items: [
+            { label: 'Overview', slug: 'developers' },
+            'developers/getting-started',
+            {
+              label: 'API Reference',
+              collapsed: true,
+              items: [
+                { label: 'Overview', slug: 'developers/api-reference' },
+                {
+                  label: 'Authentication',
+                  items: [
+                    'developers/api-reference/generate-sign-in-nonce',
+                    'developers/api-reference/sign-in-with-ethereum',
+                  ],
+                },
+                {
+                  label: 'Collections & NFTs',
+                  items: [
+                    'developers/api-reference/get-collection-by-slug',
+                    'developers/api-reference/list-collections',
+                    'developers/api-reference/get-nft-by-slug-and-token-id',
+                    'developers/api-reference/list-nfts',
+                  ],
+                },
+                {
+                  label: 'Trading API',
+                  collapsed: true,
+                  items: [
+                    { label: 'Order Book', items: [trading('list-orders')] },
+                    {
+                      label: 'Publishing Orders',
+                      items: [
+                        trading('publish-order-for-nft'),
+                        trading('publish-order-for-collection'),
+                        trading('publish-order-for-trait'),
+                        trading('publish-order-for-nft-set'),
+                        trading('publish-bulk-orders-for-nfts'),
+                      ],
+                    },
+                    { label: 'Fills', items: [trading('get-order-sale-calldata')] },
+                    {
+                      label: 'Cancelling',
+                      items: [
+                        trading('cancel-trade-orders'),
+                        trading('get-cancel-orders-calldata'),
+                        trading('hide-order'),
+                        trading('show-order'),
+                      ],
+                    },
+                  ],
+                },
+                {
+                  label: 'Lending API',
+                  collapsed: true,
+                  items: [
+                    { label: 'Overview', slug: 'lending-api' },
+                    {
+                      label: 'Making Offers',
+                      items: [
+                        lending('make-collection-offer'),
+                        lending('make-single-nft-offer'),
+                        lending('make-trait-offer'),
+                        lending('hide-offer'),
+                      ],
+                    },
+                    {
+                      label: 'Borrowing and Loans',
+                      items: [
+                        lending('take-a-loan'),
+                        lending('repay-a-loan'),
+                        lending('renegotiate-a-loan'),
+                        lending('refinance-a-loan'),
+                      ],
+                    },
+                    {
+                      label: 'Reading the Market',
+                      items: [
+                        lending('list-offers'),
+                        lending('get-collection-offer-steps'),
+                        lending('list-loans'),
+                        lending('get-loan-by-id'),
+                        lending('get-lending-market-pulse'),
+                        lending('get-top-lenders'),
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+            'developers/errors-and-limits',
+            {
+              label: 'Guides',
+              collapsed: true,
+              items: [
+                'trading-api/placing-bids',
+                'trading-api/stealth-bids',
+                'trading-api/cancelling-orders',
+                'trading-api/order-book-and-fills',
+                'trading-api/listing-and-buying',
+                'trading-api/live-updates',
+                v3('lend-with-an-agent'),
+              ],
+            },
+            {
+              label: 'Tools',
+              items: [
+                {
+                  label: 'SDK',
+                  link: 'https://gondixyz.github.io/gondi-js/',
+                  attrs: { target: '_blank', rel: 'noopener' },
+                },
+                v3('mcp-server'),
+                'trading-api/market-maker',
+              ],
+            },
+          ],
+        },
         {
           label: 'Trading',
           items: [
@@ -96,69 +229,6 @@ export default defineConfig({
             v3('off-market-listings'),
             v3('trades'),
             'trading-api/market-maker',
-            {
-              label: 'Trading API',
-              items: [
-                'trading-api/getting-started',
-                'trading-api/placing-bids',
-                'trading-api/stealth-bids',
-                'trading-api/cancelling-orders',
-                'trading-api/order-book-and-fills',
-                'trading-api/listing-and-buying',
-                'trading-api/live-updates',
-                'trading-api/errors-and-limits',
-                {
-                  label: 'API Reference',
-                  collapsed: true,
-                  items: [
-                    { label: 'Overview', slug: 'trading-api/reference' },
-                    {
-                      label: 'Authentication',
-                      items: [
-                        'trading-api/reference/generate-sign-in-nonce',
-                        'trading-api/reference/sign-in-with-ethereum',
-                      ],
-                    },
-                    {
-                      label: 'Collections and NFTs',
-                      items: [
-                        'trading-api/reference/get-collection-by-slug',
-                        'trading-api/reference/list-collections',
-                        'trading-api/reference/get-nft-by-slug-and-token-id',
-                        'trading-api/reference/list-nfts',
-                      ],
-                    },
-                    {
-                      label: 'Order Book',
-                      items: ['trading-api/reference/list-orders'],
-                    },
-                    {
-                      label: 'Publishing Orders',
-                      items: [
-                        'trading-api/reference/publish-order-for-nft',
-                        'trading-api/reference/publish-order-for-collection',
-                        'trading-api/reference/publish-order-for-trait',
-                        'trading-api/reference/publish-order-for-nft-set',
-                        'trading-api/reference/publish-bulk-orders-for-nfts',
-                      ],
-                    },
-                    {
-                      label: 'Fills',
-                      items: ['trading-api/reference/get-order-sale-calldata'],
-                    },
-                    {
-                      label: 'Cancelling',
-                      items: [
-                        'trading-api/reference/cancel-trade-orders',
-                        'trading-api/reference/get-cancel-orders-calldata',
-                        'trading-api/reference/hide-order',
-                        'trading-api/reference/show-order',
-                      ],
-                    },
-                  ],
-                },
-              ],
-            },
           ],
         },
         {
@@ -173,48 +243,6 @@ export default defineConfig({
             v3('sell-and-repay'),
             v3('purchase-bundler'),
             v3('liquidations-buyouts-and-auctions'),
-            v3('lend-with-an-agent'),
-            {
-              label: 'Lending API',
-              items: [
-                { label: 'Overview', slug: 'lending-api' },
-                {
-                  label: 'API Reference',
-                  collapsed: true,
-                  items: [
-                    {
-                      label: 'Making Offers',
-                      items: [
-                        'lending-api/reference/make-collection-offer',
-                        'lending-api/reference/make-single-nft-offer',
-                        'lending-api/reference/make-trait-offer',
-                        'lending-api/reference/hide-offer',
-                      ],
-                    },
-                    {
-                      label: 'Borrowing and Loans',
-                      items: [
-                        'lending-api/reference/take-a-loan',
-                        'lending-api/reference/repay-a-loan',
-                        'lending-api/reference/renegotiate-a-loan',
-                        'lending-api/reference/refinance-a-loan',
-                      ],
-                    },
-                    {
-                      label: 'Reading the Market',
-                      items: [
-                        'lending-api/reference/list-offers',
-                        'lending-api/reference/get-collection-offer-steps',
-                        'lending-api/reference/list-loans',
-                        'lending-api/reference/get-loan-by-id',
-                        'lending-api/reference/get-lending-market-pulse',
-                        'lending-api/reference/get-top-lenders',
-                      ],
-                    },
-                  ],
-                },
-              ],
-            },
             {
               label: 'How-to Guides',
               items: [
@@ -248,7 +276,6 @@ export default defineConfig({
             v3('protocol-fees'),
             v3('erc-721c-whitelisting'),
             v3('whitelisted-collections'),
-            v3('mcp-server'),
             v3('security-and-audits'),
             v3('protocol-disclosures'),
             v3('glossary'),

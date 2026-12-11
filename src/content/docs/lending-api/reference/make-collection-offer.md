@@ -1,13 +1,15 @@
 ---
 title: "Make a Collection Offer"
 description: "Publishes a loan offer that the holder of any NFT of a collection can take."
+prev:
+  label: "Lending API"
 ---
 
 | | |
 | --- | --- |
 | Mutations | `generateCollectionOfferToBeSigned`, `saveSignedCollectionOffer` |
 | Endpoint | `POST https://api.gondi.xyz/graphql` |
-| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/trading-api/reference/sign-in-with-ethereum/) |
+| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/developers/api-reference/sign-in-with-ethereum/) |
 
 Publishes a loan offer that the holder of any NFT of a collection can take.
 
@@ -27,7 +29,7 @@ Until it expires or is cancelled onchain, a borrower can take the offer and the 
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `collectionId` | `Int!` | From [Get Collection](/trading-api/reference/get-collection-by-slug/) |
+| `collectionId` | `Int!` | From [Get Collection](/developers/api-reference/get-collection-by-slug/) |
 | `contractAddress` | `Address!` | The [loan contract](/gondi-v3/protocol-contracts/): Multi Source Loan V3.1 of the chain, or V3.2 with `lenderRefinanceDisabled` |
 | `lenderAddress`, `signerAddress` | `Address!` | The signed-in wallet, in both |
 | `borrowerAddress` | `Address!` | The zero address |
@@ -332,7 +334,7 @@ The response:
 
 ## With the SDK
 
-[`makeCollectionOffer`](https://gondixyz.github.io/gondi-js/) makes both calls and the signature. With the client from [SDK Setup](/lending-api/#sdk-setup):
+[`makeCollectionOffer`](https://gondixyz.github.io/gondi-js/) makes both calls and the signature. With the client from [SDK Setup](/developers/getting-started/#sdk-setup):
 
 ```ts
 import { parseEther } from 'viem';

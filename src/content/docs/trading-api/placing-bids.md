@@ -14,6 +14,22 @@ GONDI has four kinds of bid. Each has its own mutation, and all of them take the
 
 Collection, trait and set bids fill up to `maxExecutions` times (default 1), one NFT per fill.
 
+## Currency Approval
+
+A bid is a signed [Seaport](https://github.com/ProjectOpenSea/seaport) order: the currency stays in the bidder's wallet until a seller fills the bid, and Seaport pulls it then. Before bidding, approve the bid currency (WETH or USDC on Ethereum) once for the Seaport 1.6 contract, `0x0000000000000068F116a894984e2DB1123eB395`.
+
+The wallet must still hold the funds and the approval when a seller fills the bid, or the fill fails.
+
+With the client from [SDK Setup](/developers/getting-started/#sdk-setup), send the approval once. `approveToken` approves an unlimited amount unless you pass `amount`.
+
+```ts
+const approval = await gondi.approveToken({
+  tokenAddress: WETH,
+  to: '0x0000000000000068F116a894984e2DB1123eB395', // Seaport 1.6
+});
+await approval.waitTxInBlock();
+```
+
 ## The Signing Flow
 
 The API builds the order; the wallet signs it.

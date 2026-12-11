@@ -6,11 +6,11 @@ description: "Build on GONDI: the GraphQL API, the TypeScript SDK, the MCP serve
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import TryIt from '../../components/TryIt.astro';
 
-Build on GONDI's NFT marketplace and lending protocol, on Ethereum, HyperEVM and Robinhood Chain. Reads are public: no API key and no wallet.
+Build on GONDI's NFT marketplace and lending protocol, on Ethereum, HyperEVM and Robinhood Chain. Reads are public: no API key and no wallet. New here? Begin with [Getting Started](/developers/getting-started/).
 
 <CardGrid>
-  <LinkCard title="Trading API" href="/trading-api/getting-started/" description="Bid, list, buy and sell NFTs over GraphQL." />
-  <LinkCard title="API Reference" href="/trading-api/reference/" description="Every endpoint, with sample requests you can run." />
+  <LinkCard title="Trading API" href="/trading-api/placing-bids/" description="Bid, list, buy and sell NFTs over GraphQL." />
+  <LinkCard title="API Reference" href="/developers/api-reference/" description="Every operation, with sample requests you can run." />
   <LinkCard title="Lending API" href="/lending-api/" description="Read loans and offers, and lend from a script or an agent." />
   <LinkCard title="MCP Server" href="/gondi-v3/mcp-server/" description="Give your AI assistant live market and lending data." />
   <LinkCard title="TypeScript SDK" href="https://gondixyz.github.io/gondi-js/" description="Every method of the gondi package." />
@@ -31,34 +31,11 @@ Or from here:
 
 <TryIt query={"query GetCollection($slug: String!) {\n  getCollectionBySlug(slug: $slug) {\n    id\n    name\n    nftsCount\n  }\n}"} fields={[{"name":"slug","type":"String!","description":"The collection's slug, the last part of its gondi.xyz URL","value":"pudgypenguins"}]} />
 
-To place orders, sign in with your wallet: see [Signing In](/trading-api/getting-started/#signing-in).
+Explore the whole schema in [GraphiQL](https://api.gondi.xyz/graphql). To place orders or make offers, sign in with your wallet: see [Signing In](/developers/getting-started/#signing-in).
 
 ## Use the SDK
 
-The [`gondi`](https://www.npmjs.com/package/gondi) package signs in, builds orders and loan offers, and sends transactions with your own wallet.
-
-```bash
-npm install gondi viem
-```
-
-```ts
-import { Gondi } from 'gondi';
-import { createWalletClient, http } from 'viem';
-import { privateKeyToAccount } from 'viem/accounts';
-import { mainnet } from 'viem/chains';
-
-const wallet = createWalletClient({
-  account: privateKeyToAccount(process.env.PRIVATE_KEY as `0x${string}`),
-  chain: mainnet,
-  transport: http(process.env.RPC_URL),
-});
-
-const gondi = new Gondi({ wallet });
-```
-
-:::caution
-The SDK signs with a wallet that can hold real funds. Keep its private key out of code, prompts and logs.
-:::
+The [`gondi`](https://www.npmjs.com/package/gondi) package signs in, builds orders and loan offers, and sends transactions with your own wallet. Install it under [SDK Setup](/developers/getting-started/#sdk-setup).
 
 ## Connect an AI Assistant
 
@@ -73,7 +50,7 @@ claude mcp add --transport http gondi https://api.gondi.xyz/mcp
 ## More
 
 * [Live Updates](/trading-api/live-updates/): stream bids, listings and sales over a WebSocket.
-* [Errors & Limits](/trading-api/errors-and-limits/): error codes and rate limits.
+* [Errors & Limits](/developers/errors-and-limits/): error codes and rate limits.
 * [Protocol Contracts](/gondi-v3/protocol-contracts/): contract addresses on every chain.
 * [llms.txt](/llms.txt): these docs as plain text for AI models.
 * [GitHub](https://github.com/gondixyz): source code and examples.

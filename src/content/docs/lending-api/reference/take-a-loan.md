@@ -10,7 +10,7 @@ description: "Borrows against an NFT by taking one or more loan offers, with the
 
 Borrows against an NFT by taking a loan offer. The NFT moves into the loan contract, and the principal, less the origination fee, reaches the borrower in the same transaction. There is no API call for it: the [SDK](https://www.npmjs.com/package/gondi) builds the transaction from the signed offer.
 
-The snippets use the client from [SDK Setup](/lending-api/#sdk-setup), with the borrower's wallet.
+The snippets use the client from [SDK Setup](/developers/getting-started/#sdk-setup), with the borrower's wallet.
 
 ## Pick an Offer
 

@@ -1,13 +1,15 @@
 ---
 title: "Show a Bid"
 description: "Puts a bid hidden with Hide a Bid back on the order book."
+next:
+  label: "Lending API"
 ---
 
 | | |
 | --- | --- |
 | Mutation | `showOrder` |
 | Endpoint | `POST https://api.gondi.xyz/graphql` |
-| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/trading-api/reference/sign-in-with-ethereum/) |
+| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/developers/api-reference/sign-in-with-ethereum/) |
 
 Puts a bid hidden with [Hide a Bid](/trading-api/reference/hide-order/) back on the order book.
 

@@ -1,6 +1,6 @@
 ---
 title: "Errors & Limits"
-description: "How the GONDI trading API reports errors, the error codes a trading integration meets, rate limits, page sizes and the other limits."
+description: "How the GONDI API reports errors, the error codes an integration meets, rate limits, page sizes and the other limits."
 ---
 
 ## Error Responses
@@ -27,16 +27,18 @@ Check `errors` on every response, not only the HTTP status: a query that names a
 
 | Code | Meaning | What to do |
 | --- | --- | --- |
-| `UNAUTHORIZED` | No session token, or an invalid or expired one | Sign in again ([Signing In](/trading-api/getting-started/#signing-in)) and retry |
-| `SIWE_ERROR` | The Sign-In with Ethereum message or its signature was refused | Check the message against the rules under [Signing In](/trading-api/getting-started/#signing-in): domain, URI, statement, chain id, checksummed address, an `Issued At` within 5 minutes |
-| `NOT_FOUND` | No collection, NFT or order with that id or slug, or, when cancelling, an order that is not the signed-in wallet's. Lookups answer it with `null` in `data`. | Check the id and the order's `maker`; ids come from the lookups under [Finding Collections, NFTs and Traits](/trading-api/getting-started/#finding-collections-nfts-and-traits) |
+| `UNAUTHORIZED` | No session token, or an invalid or expired one | Sign in again ([Signing In](/developers/getting-started/#signing-in)) and retry |
+| `SIWE_ERROR` | The Sign-In with Ethereum message or its signature was refused | Check the message against the rules under [Signing In](/developers/getting-started/#signing-in): domain, URI, statement, chain id, checksummed address, an `Issued At` within 5 minutes |
+| `NOT_FOUND` | No collection, NFT or order with that id or slug, or, when cancelling, an order that is not the signed-in wallet's. Lookups answer it with `null` in `data`. | Check the id and the order's `maker`; ids come from the lookups under [Finding Collections, NFTs and Traits](/developers/getting-started/#finding-collections-nfts-and-traits) |
 | `ORDER_NOT_AVAILABLE` | The order can no longer be filled: it executed, was cancelled or expired | Read the order book again and pick another order |
-| `INVALID_OFFER_STEPS_ERROR` | A bid's price is not a multiple of its price step. The message goes on after a colon with the step and the currency's table. | Round the price to its step ([Price Steps](/trading-api/placing-bids/#price-steps)) |
+| `INVALID_OFFER_STEPS_ERROR` | A bid's price, or a loan offer's terms, are not a multiple of their step. For a bid, the message goes on after a colon with the step and the currency's table. | Round to the step: [Price Steps](/trading-api/placing-bids/#price-steps) for a bid, [Offer Steps](/gondi-v3/lend-with-an-agent/#offer-steps) for a loan offer |
 | `COLLECTION_ACTIONS_DISABLED` | Trading on the collection is turned off | Try another collection |
 | `TRAIT_OFFERS_DISABLED` | Trait bids are turned off for the collection | Bid on the collection or on single NFTs |
 | `GEO_BLOCKED` | The request comes from a region where GONDI does not offer trading | None |
 | `OFAC_BLOCKED_ADDRESS_ERROR` | The wallet is on a sanctions list | None |
 | `TRADING_HALTED` | GONDI has paused trading. Cancelling and hiding orders still work. | Retry later |
+
+Loan offers have a few codes of their own, listed under [Make a Collection Offer](/lending-api/reference/make-collection-offer/#errors). Loan transactions revert with the contract's errors, listed on each page under Borrowing and Loans.
 
 ## Input Errors
 
@@ -81,8 +83,8 @@ A 429 sent to a browser on a site other than gondi.xyz may carry no CORS headers
 | --- | --- |
 | Session token | Valid for 60 days |
 | Sign-in message | `Issued At` within 5 minutes of the API's clock |
-| Page size | `first` is capped silently: 20 orders per page in `listOrdersV2`, 30 collections in `listCollections`, 100 NFTs in `listNfts` |
-| Cancels | 1 to 100 orders per `cancelTradeOrders` call; the SDK sends at most 50 |
+| Page size | `first` is capped silently: 20 orders per page in `listOrdersV2`, 30 collections in `listCollections`, 100 NFTs in `listNfts`, 50 offers in `listOffers`, 100 loans in `listLoans` |
+| Cancels | 1 to 100 orders per `cancelTradeOrders` call, and per SDK `cancelOrders` call |
 | Bulk orders | 1 to 50 orders per `publishBulkOrdersForNfts` call |
 | Set bids | 2 to 1,000 `nftIds` |
 | Fill signatures | A signed-zone bid's fill signature, inside `getOrderSaleCalldata`'s calldata, is valid for a few minutes: send the transaction right away |

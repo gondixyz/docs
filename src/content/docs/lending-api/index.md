@@ -8,7 +8,7 @@ One page per lending operation of GONDI's API. [Lend with an AI Agent or Script]
 | | |
 | --- | --- |
 | Endpoint | `POST https://api.gondi.xyz/graphql`, GraphQL. Introspection is enabled. |
-| Sign-in | None for reads, except your own hidden or private offers. The rest need `Authorization: Bearer <token>`, from [Sign In With Ethereum](/trading-api/reference/sign-in-with-ethereum/). |
+| Sign-in | None for reads, except your own hidden or private offers. The rest need `Authorization: Bearer <token>`, from [Sign In With Ethereum](/developers/api-reference/sign-in-with-ethereum/). |
 | Amounts | Strings in the currency's smallest unit: 1 WETH is `"1000000000000000000"`, 1 USDC is `"1000000"`. |
 | Rates | Basis points: `1000` is 10%. |
 | Durations | Seconds: 30 days is `2592000`. |
@@ -32,7 +32,7 @@ The API holds the offers and answers reads. Loans live onchain: they start, chan
 | Offer `offerId` | `148077` | The id inside the signed offer, which hiding and cancelling take |
 | Loan `id` | `0xf41b…8a56.52622` | Names the loan on GONDI for its whole life |
 | Loan `loanId` | `61699` | The loan's current id on the contract, which transactions take. A refinance or renegotiation gives the loan a new one |
-| `collectionId`, `nftId` | `2173`, `1648073` | GONDI's ids, from [Finding Collections, NFTs and Traits](/trading-api/getting-started/#finding-collections-nfts-and-traits) |
+| `collectionId`, `nftId` | `2173`, `1648073` | GONDI's ids, from [Finding Collections, NFTs and Traits](/developers/getting-started/#finding-collections-nfts-and-traits) |
 
 ## Making Offers
 
@@ -54,33 +54,9 @@ These are transactions, which the SDK builds and the wallet sends.
 | [Renegotiate a Loan](/lending-api/reference/renegotiate-a-loan/) | `makeRefinanceOffer`, `refinanceFullLoan` | Changes a loan's terms, with its borrower's agreement. |
 | [Refinance a Loan](/lending-api/reference/refinance-a-loan/) | `refinanceFromOffers`, `refinanceFullLoan` | Moves a loan to better terms. |
 
-## SDK Setup
-
-The snippets in this section use the [`gondi`](https://www.npmjs.com/package/gondi) SDK with [viem](https://viem.sh), and share this client:
-
-```bash
-npm install gondi viem
-```
-
-```ts
-import { Gondi } from 'gondi';
-import { createWalletClient, http } from 'viem';
-import { privateKeyToAccount } from 'viem/accounts';
-import { mainnet } from 'viem/chains';
-
-const WETH = '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2';
-
-const wallet = createWalletClient({
-  account: privateKeyToAccount(process.env.PRIVATE_KEY as `0x${string}`),
-  transport: http(process.env.RPC_URL),
-  chain: mainnet,
-});
-const gondi = new Gondi({ wallet });
-```
-
-The client signs in to the API by itself, and checks each transaction against the chain before sending it: one that would revert throws instead.
-
 ## Approve the Currency
+
+With the client from [SDK Setup](/developers/getting-started/#sdk-setup).
 
 A lender's principal and a borrower's repayment are pulled from the wallet by the loan contract, so the wallet approves the currency to it first. Once is enough for an unlimited approval; leave `amount` out for one.
 
@@ -110,4 +86,4 @@ await approval.waitTxInBlock();
 
 ## Errors and Limits
 
-Errors, rate limits and how to retry work as in the trading API: see [Errors & Limits](/trading-api/errors-and-limits/).
+Error codes, rate limits and how to retry are under [Errors & Limits](/developers/errors-and-limits/).

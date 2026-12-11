@@ -1,6 +1,8 @@
 ---
 title: "Generate Sign-In Nonce"
 description: "Returns a one-time nonce for a wallet, the first step of Signing In."
+prev:
+  label: "API Reference"
 ---
 
 | | |
@@ -9,7 +11,7 @@ description: "Returns a one-time nonce for a wallet, the first step of Signing I
 | Endpoint | `POST https://api.gondi.xyz/graphql` |
 | Sign-in | Not needed |
 
-Returns a one-time nonce for a wallet, the first step of [Signing In](/trading-api/getting-started/#signing-in). The wallet signs a Sign-In with Ethereum message carrying it, and `signInWithEthereum` exchanges that signature for a session token. Each call replaces the wallet's previous nonce.
+Returns a one-time nonce for a wallet, the first step of [Signing In](/developers/getting-started/#signing-in). The wallet signs a Sign-In with Ethereum message carrying it, and `signInWithEthereum` exchanges that signature for a session token. Each call replaces the wallet's previous nonce.
 
 ## Arguments
 

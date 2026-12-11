@@ -7,9 +7,9 @@ description: "Publishes a listing (isAsk: true) or a bid (isAsk: false) on one N
 | --- | --- |
 | Mutation | `publishOrderForNft` |
 | Endpoint | `POST https://api.gondi.xyz/graphql` |
-| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/trading-api/reference/sign-in-with-ethereum/) |
+| Sign-in | Required: `Authorization: Bearer <token>` from [Sign In With Ethereum](/developers/api-reference/sign-in-with-ethereum/) |
 
-Publishes a listing (`isAsk: true`) or a bid (`isAsk: false`) on one NFT. A listing needs the wallet to hold the NFT and to have approved it to the OpenSea conduit (see [NFT Approval](/trading-api/getting-started/#nft-approval)); a bid needs the currency allowance described under [Currency Approval](/trading-api/getting-started/#currency-approval).
+Publishes a listing (`isAsk: true`) or a bid (`isAsk: false`) on one NFT. A listing needs the wallet to hold the NFT and to have approved it to the OpenSea conduit (see [NFT Approval](/trading-api/listing-and-buying/#nft-approval)); a bid needs the currency allowance described under [Currency Approval](/trading-api/placing-bids/#currency-approval).
 
 This is a two-call mutation, as described in [The Signing Flow](/trading-api/placing-bids/#the-signing-flow):
 

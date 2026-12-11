@@ -10,7 +10,7 @@ description: "Repays a loan and gets the NFT back, with the SDK."
 
 Repays a loan: the principal plus the interest accrued so far move from the borrower's wallet to the lenders, and the NFT comes back. It works at any time before the loan's `endDate`, and reverts after it, when the loan has [defaulted](/gondi-v3/liquidations-buyouts-and-auctions/).
 
-The snippets use the client from [SDK Setup](/lending-api/#sdk-setup), with the borrower's wallet.
+The snippets use the client from [SDK Setup](/developers/getting-started/#sdk-setup), with the borrower's wallet.
 
 ## Load the Loan
 
