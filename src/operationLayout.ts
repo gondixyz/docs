@@ -8,7 +8,8 @@ import { toHtml } from 'hast-util-to-html';
  * A page with Request and Response sections gets one column of code beside the whole page. A page
  * that walks through several calls, like Make a Collection Offer, gets each section's code beside
  * that section. The query, variables and curl of one request become tabs, the table of facts at
- * the top becomes a row of labels, and the tables of arguments and fields become lists.
+ * the top becomes a row of labels, and the tables of arguments and fields become lists. The Try it
+ * box comes before the code, which shows what it sends and gets.
  *
  * IMPLEMENTATION NOTE: Starlight wraps each heading in `div.sl-heading-wrapper.level-hN`
  * (https://starlight.astro.build/reference/configuration/#headinglinks), and Expressive Code
@@ -60,16 +61,22 @@ const sampleColumn = (
   const samples = sections.filter(isSample);
   const samplePanels = samples.map(({ id, nodes }) => {
     const shown = nodes.filter((node) => !isTryIt(node));
-    return element('section', 'gondi-operation-sample', id === 'request' ? withTabs(shown) : shown);
+    const panel = element(
+      'section',
+      'gondi-operation-sample',
+      id === 'request' ? withTabs(shown) : shown,
+    );
+    return id === 'response' ? withSample(panel, 'response') : panel;
   });
-  const before = [...intro.nodes, ...sections.slice(0, first).flatMap(({ nodes }) => nodes)];
-  const after = [
+  const before = [
+    ...intro.nodes,
+    ...sections.slice(0, first).flatMap(({ nodes }) => nodes),
     ...samples.flatMap(({ nodes }) => nodes.filter(isTryIt)),
-    ...sections
-      .slice(first)
-      .filter((section) => !isSample(section))
-      .flatMap(({ nodes }) => nodes),
   ];
+  const after = sections
+    .slice(first)
+    .filter((section) => !isSample(section))
+    .flatMap(({ nodes }) => nodes);
   return [
     element('div', 'gondi-operation', [
       element('div', 'gondi-operation-text', before),
@@ -98,6 +105,12 @@ const sectionRow = ({ nodes }: Section): ElementContent[] => {
 
 const TAB_LABELS: Record<string, string> = { graphql: 'GraphQL', json: 'Variables', bash: 'cURL' };
 
+/** The element, named for the Try it box to find the code it updates. */
+const withSample = (node: Element, name: string): Element => ({
+  ...node,
+  properties: { ...node.properties, dataSample: name },
+});
+
 /** The section with the code blocks of its request as one set of tabs, where the first block was. */
 const withTabs = (nodes: ElementContent[]): ElementContent[] => {
   const blocks = nodes.filter(isCode);
@@ -124,8 +137,8 @@ const withTabs = (nodes: ElementContent[]): ElementContent[] => {
         children: [{ type: 'text', value: label }],
       })),
     ),
-    ...tabs.map(({ content }, index) => {
-      const panel = element('div', 'gondi-tabs-panel', content);
+    ...tabs.map(({ label, content }, index) => {
+      const panel = withSample(element('div', 'gondi-tabs-panel', content), label.toLowerCase());
       return index === 0 ? panel : { ...panel, properties: { ...panel.properties, hidden: true } };
     }),
   ]);
