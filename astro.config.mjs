@@ -27,6 +27,7 @@ const llmsTxt = starlightLlmsTxt({
   details: [
     '- The current protocol is GONDI V3.1; GONDI V3.2 adds Private Offers on Ethereum only. Pages under `gondi-v1-and-v2/` describe previous versions.',
     `- Contract addresses for Ethereum, HyperEVM and Robinhood Chain: ${SITE}/gondi-v3/protocol-contracts/`,
+    `- Starting point for developers (API, SDK, MCP server): ${SITE}/developers/`,
     `- Lending from a script or an AI agent: ${SITE}/gondi-v3/lend-with-an-agent/`,
     `- Read-only MCP server for AI assistants (marketplace and lending data, no API key): https://api.gondi.xyz/mcp — setup at ${SITE}/gondi-v3/mcp-server/, public repository at https://github.com/gondixyz/mcp`,
     `- Trading from a script (bids, stealth bids, cancels, fills): ${SITE}/trading-api/getting-started/`,
@@ -86,6 +87,7 @@ export default defineConfig({
       plugins: [llmsTxt],
       sidebar: [
         { label: 'Introducing GONDI', link: '/' },
+        'developers',
         {
           label: 'Trading',
           items: [
