@@ -72,7 +72,7 @@ Review all the terms carefully before confirming the transaction.
 After reviewing, click 'Refinance' and sign with your wallet to confirm the transaction.
 
 :::note
-Once refinanced, the loan enters a lockout period lasting 5% of the remaining loan duration. During this time, the loan cannot be refinanced by anyone else, providing a brief window of exclusivity to the refinancer.
+Once refinanced, the loan enters a lockout period lasting 15% of the remaining loan duration. During this time, the loan cannot be refinanced by anyone else, providing a brief window of exclusivity to the refinancer. Refinancing does not reset the loan's end lock-up: see [Refinancing Lock-ups](/gondi-v3/refinancing/#refinancing-lock-ups).
 :::
 
 ***
