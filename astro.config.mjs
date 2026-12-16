@@ -309,6 +309,7 @@ export default defineConfig({
           ],
         },
         'faq',
+        'ecosystem',
         {
           label: 'Connect',
           items: ['connect/official-links'],

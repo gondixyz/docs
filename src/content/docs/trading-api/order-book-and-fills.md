@@ -18,6 +18,7 @@ To hear about new orders as they are placed instead of polling, see [Live Update
 | `idsInt64` | Specific orders |
 | `nfts` | `[{ nftId, collectionId }]` |
 | `collectionIds`, `traitIds` | Orders on these collections or traits |
+| `slugs` | Orders on these collections, by slug (`pudgypenguins` in `gondi.xyz/collections/pudgypenguins`), instead of or alongside `collectionIds`. An unknown slug fails the request |
 | `orderTypes` | `SINGLE_NFT`, `COLLECTION`, `TRAIT`, `MULTIPLE_TRAIT`, `SET_BID` |
 | `currencyAddresses` | Only orders in these currencies, such as WETH `0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2` or USDC `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48` |
 | `stealth`, `walletAddresses` | Your own [stealth bids](/trading-api/stealth-bids/#reading-your-own-stealth-bids) |
@@ -28,7 +29,7 @@ To hear about new orders as they are placed instead of polling, see [Live Update
 query CollectionBids {
   listOrdersV2(
     side: BID
-    collectionIds: [2173] # Pudgy Penguins
+    slugs: ["pudgypenguins"]
     marketplaces: [NATIVE]
     statuses: [Active]
     first: 20
