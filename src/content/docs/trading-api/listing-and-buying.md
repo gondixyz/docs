@@ -103,7 +103,7 @@ Read active listings from the order book with `side: ASK`. Select `evmOrder`: it
 query Listings {
   listOrdersV2(
     side: ASK
-    collectionIds: [2173] # Pudgy Penguins
+    slugs: ["pudgypenguins"]
     marketplaces: [NATIVE]
     statuses: [Active]
     sortBy: [{ field: PRICE, order: ASC }]
@@ -128,7 +128,7 @@ query Listings {
 }
 ```
 
-To find the listing of one NFT, pass `nfts: [{ nftId, collectionId }]` instead of `collectionIds`.
+To find the listing of one NFT, pass `nfts: [{ nftId, collectionId }]` instead of `slugs`.
 
 ### Pay for It
 

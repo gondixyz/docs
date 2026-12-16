@@ -29,6 +29,7 @@ The other filters are optional and combine:
 | Argument | |
 | --- | --- |
 | `collections` | Collection ids |
+| `slugs` | Collections by slug, as in `gondi.xyz/collections/<slug>`, instead of or alongside `collections`. An unknown slug fails the subscription before anything streams |
 | `nfts` | NFT ids. Collection and trait bids on those NFTs' collections match too. |
 | `users`, `usersSide` | Only events of these wallets, on the `FROM` or `TO` side or `ANY` (the default) |
 | `priceUsd` | `{ min, max }` in USD |
@@ -44,11 +45,11 @@ const client = createClient({
 });
 
 const query = `
-  subscription NativeOrders($collections: [Int!]) {
+  subscription NativeOrders($slugs: [String!]) {
     activityUpdates(
       eventTypes: [SALE_LISTING, BUY_OFFER, COLLECTION_BUY_OFFER, SALE]
       marketplaces: [NATIVE]
-      collections: $collections
+      slugs: $slugs
     ) {
       changedAt
       event {
@@ -74,7 +75,7 @@ const query = `
 
 for await (const result of client.iterate({
   query,
-  variables: { collections: [2173] }, // Pudgy Penguins
+  variables: { slugs: ["pudgypenguins"] },
 })) {
   if (result.errors) throw new Error(result.errors[0].message);
   const { event } = result.data!.activityUpdates as any;
@@ -107,11 +108,11 @@ An order's `id` is the id the rest of the API takes: `listOrdersV2(idsInt64: [id
 
 ## Watching an NFT's Listings
 
-`saleListingUpdates` sends a message whenever a public listing on an NFT is added, changed or removed. It carries only which NFT changed, so read its listings again with `listOrdersV2` when one arrives. Filter it with `collections`, `nftIds` and `marketplaces`.
+`saleListingUpdates` sends a message whenever a public listing on an NFT is added, changed or removed. It carries only which NFT changed, so read its listings again with `listOrdersV2` when one arrives. Filter it with `collections` or their `slugs`, `nftIds` and `marketplaces`.
 
 ```graphql
 subscription NativeListingChanges {
-  saleListingUpdates(collections: [2173], marketplaces: [NATIVE]) {
+  saleListingUpdates(slugs: ["pudgypenguins"], marketplaces: [NATIVE]) {
     collectionId
     nftId
     changedAt
