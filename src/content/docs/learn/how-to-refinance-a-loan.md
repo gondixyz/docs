@@ -5,7 +5,7 @@ description: "A guide to refinancing outstanding loans on GONDI."
 
 ## What is Refinancing?
 
-In GONDI, refinancing allows a lender to take over an existing loan by reducing its APR by at least 5%. This improvement in loan terms is instant and does not require borrower acceptance, as it always results in a better loan. For a deep dive into Refinancing, [visit this link](/gondi-v3/refinancing/).
+In GONDI, refinancing allows a lender to take over an existing loan by reducing its APR by at least 10%. This improvement in loan terms is instant and does not require borrower acceptance, as it always results in a better loan. For a deep dive into Refinancing, [visit this link](/gondi-v3/refinancing/).
 
 ## Refinance Methods
 

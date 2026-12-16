@@ -52,7 +52,7 @@ These are transactions, which the SDK builds and the wallet sends.
 | [Take a Loan](/lending-api/reference/take-a-loan/) | `emitLoan` | Borrows against an NFT by taking loan offers. |
 | [Repay a Loan](/lending-api/reference/repay-a-loan/) | `repayLoan` | Repays the loan and gets the NFT back. |
 | [Renegotiate a Loan](/lending-api/reference/renegotiate-a-loan/) | `makeRefinanceOffer`, `refinanceFullLoan` | Changes a loan's terms, with its borrower's agreement. |
-| [Refinance a Loan](/lending-api/reference/refinance-a-loan/) | `refinanceFromOffers`, `refinanceFullLoan` | Moves a loan to better terms. |
+| [Refinance a Loan](/lending-api/reference/refinance-a-loan/) | `refinanceFromOffers`, `refinanceFullLoan` | A lender takes over a loan at better terms, or its borrower swaps it for new offers. |
 
 ## Approve the Currency
 

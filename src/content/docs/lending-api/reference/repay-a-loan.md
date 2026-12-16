@@ -76,7 +76,7 @@ async function loadLoan(id: string) {
 }
 ```
 
-Use it rather than the loans `gondi.loans()` returns: those leave out `contractStartTime` and the tranches' `floor`, so a transaction on a renegotiated loan, or on one with several tranches, reverts with `InvalidLoanError`.
+Use it rather than the loans `gondi.loans()` returns: those leave out `contractStartTime` and the tranches' `floor`, so a transaction on a renegotiated or refinanced loan, or on one with several tranches, reverts with `InvalidLoanError`.
 
 A refinance changes a loan's terms and its `loanId`, and a lender can refinance at any moment, so load the loan right before the transaction.
 

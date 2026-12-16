@@ -20,7 +20,7 @@ Use the filters to finesse your search and find the opportunity you want.
 
 ## Step 3: Select a Loan
 
-Click on the 'Refinance' button next to the desired loan to open its refinance panel. For more details, click the white arrow to open the loan's profile page. Here, you'll find past activity and other information, and you can also start the renegotiation process.
+Click on the 'Refinance' button next to the desired loan to open its refinance panel. For more details, click the white arrow to open the loan's profile page. Here, you'll find past activity and other information, and you can also start the refinance process.
 
 ![Full Loan Refinancing](../../../../assets/content/learn/how-to-refinance-a-loan/full-loan-refinancing/image-2.png)
 
@@ -38,7 +38,7 @@ Ensure you are navigating on <https://gondi.xyz> for security.
 
 ## Step 6: Lower the APR (Required)
 
-Move the slider to reduce the APR to your preferred rate. All loan refinancing requires an APR decrease of at least 5%.
+Move the slider to reduce the APR to your preferred rate. All loan refinancing requires an APR decrease of at least 10%.
 
 ## Step 7: Increase Principal (Optional)
 
