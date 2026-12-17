@@ -67,10 +67,6 @@ const { loan: newLoan, loanId: newLoanId } = await waitTxInBlock();
 
 The wallet needs whatever `repayment` exceeds the new principal, less its origination fee, by. The NFT stays in the contract throughout.
 
-## Special Case: Other Chains
-
-On HyperEVM and Robinhood Chain, loan offers are not capital efficient: a lender who already holds part of the loan cannot count that principal toward a new offer, and needs the full new amount in their wallet. For these cases, the loan contract has a special renegotiation offer, signed with `gondi.makeRefinanceOffer`, where the lender only funds the difference. The borrower accepts it with `gondi.refinanceFullLoan`.
-
 ## Errors
 
 | Error | Cause |
@@ -78,3 +74,7 @@ On HyperEVM and Robinhood Chain, loan offers are not capital efficient: a lender
 | `InvalidLoanError` | The loan changed since it was read: load it again |
 | `InvalidAddressesError` | The offer is in another currency than the loan |
 | `TRANSFER_FROM_FAILED` | The lender or the borrower is short of the currency or of its approval |
+
+## Special Case: Other Chains
+
+On HyperEVM and Robinhood Chain, loan offers are not capital efficient: a lender who already holds part of the loan cannot count that principal toward a new offer, and needs the full new amount in their wallet. For these cases, the loan contract has a special renegotiation offer, signed with `gondi.makeRefinanceOffer`, where the lender only funds the difference. The borrower accepts it with `gondi.refinanceFullLoan`.
