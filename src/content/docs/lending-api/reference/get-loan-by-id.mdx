@@ -176,7 +176,7 @@ This loan has two tranches, from two lenders: the first is repaid before the sec
 | `lenderRefinanceDisabled` | `Boolean` | Whether lenders cannot refinance it |
 | `isEndLockedUp` | `Boolean` | Whether it is in the last part of its term, when lenders can no longer [refinance](/gondi-v3/refinancing/#refinancing-lock-ups) it |
 | `nft` | `NFT` | The collateral |
-| `contractStartTime` | `DateTime` | The start time the contract holds: later than `startTime` once a renegotiation restarted the loan |
+| `contractStartTime` | `DateTime` | The start time the contract holds: later than `startTime` once a renegotiation, or on V3.1 a lender's full refinance, restarted the loan |
 | `protocolFee` | `BigInt` | The protocol's share of the lenders' interest, in basis points ([Lender Fees](/gondi-v3/protocol-fees/#lender-fees)) |
 | `sources.loanIndex` | `Int` | The tranche's place: `0` is the most senior, repaid first |
 | `sources.loanId` | `String` | The contract loan id the tranche was created under |

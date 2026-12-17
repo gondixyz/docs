@@ -34,16 +34,16 @@ Refinancing lets any lender take over your existing loan by offering significant
 
 **When you CAN'T refinance**:
 
-* First 15% of remaining loan duration
-* Last 15% of remaining loan duration
+* **Start lock-up**: the first 15% of the time left on the loan, counted from when a tranche was funded or last refinanced
+* **End lock-up**: the last 15% of the loan's duration, counted from its start or its last [renegotiation](/gondi-v3/renegotiations/)
 
-**Lock-up resets**: Each time your loan gets refinanced, the 15% lock-up periods restart based on the remaining duration.
+**What resets them**: Each refinancing restarts the start lock-up of the tranches it refinances, based on the time left on the loan. It does not reset the end lock-up: only a renegotiation, which the borrower accepts, does.
 
 **Example**:
 
 * Original loan: 30 days
 * Lock-up periods: First 4.5 days and last 4.5 days
-* If refinanced on day 10: New lock-up for 15% of remaining 20 days = 3 days
+* If refinanced on day 10: New start lock-up for 15% of remaining 20 days = 3 days. The end lock-up stays the last 4.5 days of the loan
 
 ## Private Offers (GONDI V3.2)
 
