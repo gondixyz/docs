@@ -5,7 +5,7 @@ description: "Moves a running loan to other offers as its borrower, or takes it 
 
 | | |
 | --- | --- |
-| SDK call | `gondi.refinanceFromOffers`, `gondi.refinanceFullLoan` |
+| SDK call | `gondi.refinanceFromOffers`, `gondi.refinanceFullLoan`, `gondi.makeRefinanceOffer` |
 | Runs | A transaction on the [loan contract](/gondi-v3/protocol-contracts/), sent by the wallet |
 
 Two different things go by refinancing:
@@ -17,7 +17,7 @@ Two different things go by refinancing:
 
 The borrower's swap is what the GONDI app calls a [renegotiation](/gondi-v3/renegotiations/): any offer will do, better or worse, and like any renegotiation it resets the loan's [lock-ups](/gondi-v3/refinancing/#refinancing-lock-ups). Only the lender's takeover is a [refinance](/gondi-v3/refinancing/).
 
-A lender who wants to propose new terms for a running loan makes an ordinary [offer on its NFT](/lending-api/reference/make-single-nft-offer/), which the borrower takes as below. The exception is a lender who already holds part of a loan on HyperEVM or Robinhood Chain: they [renegotiate it](/lending-api/reference/renegotiate-a-loan/) instead.
+A lender who wants to propose new terms for a running loan makes an ordinary [offer on its NFT](/lending-api/reference/make-single-nft-offer/), which the borrower takes as below. The exception is a lender who already holds part of a loan on HyperEVM or Robinhood Chain: see [Special Case: Other Chains](#special-case-other-chains).
 
 The snippets use the client from [SDK Setup](/developers/getting-started/#sdk-setup) and `loadLoan` from [Repay a Loan](/lending-api/reference/repay-a-loan/#load-the-loan).
 
@@ -116,11 +116,107 @@ const { waitTxInBlock } = await gondi.refinanceFullLoan({ offer, loan, loanId })
 const { loanId: newLoanId } = await waitTxInBlock();
 ```
 
+## Special Case: Other Chains
+
+On **HyperEVM** and **Robinhood Chain**, a lender who **already holds part of the loan** proposes new terms on the loan itself instead of making an ordinary offer.
+
+That lender should only have to fund the difference between the new principal and what they are owed. On Ethereum, GONDI does that with a flash loan when the borrower takes the offer. That flow is not available on these chains, so the lender signs a proposal, without gas, and the borrower accepts it in a transaction. The terms can be better or worse for the borrower.
+
+Set the client's chain to the loan's (`999` for HyperEVM, `4663` for Robinhood Chain) instead of `mainnet`.
+
+### Propose New Terms
+
+With the lender's wallet, which needs that difference and an [approval](/lending-api/#approve-the-currency) of the currency to the loan's contract:
+
+```ts
+import { parseUnits } from 'viem';
+
+const DAY = 86_400n;
+const { id, loan } = await loadLoan('0x6ad675624ec8320e5806858cd5db101a0b927fd9.90');
+
+const proposal = await gondi.makeRefinanceOffer({
+  contractAddress: loan.contractAddress,
+  renegotiation: {
+    loanId: id, // The loan's id on GONDI, not its onchain loanId.
+    principalAmount: parseUnits('5000', 6), // In the loan's currency: 5,000 USDC.
+    aprBps: 1_000n, // 10%
+    feeAmount: 0n, // Origination fee, in the loan's currency.
+    duration: 30n * DAY, // From the moment the borrower accepts.
+    expirationTime: BigInt(Math.floor(Date.now() / 1_000)) + DAY, // The proposal is open for a day.
+    trancheIndex: loan.tranche.map(() => 0n), // The whole loan: one 0n per tranche.
+    requiresLiquidation: false,
+    strictImprovement: false,
+  },
+});
+```
+
+`duration` takes the same [values](/gondi-v3/lend-with-an-agent/#offer-rules) as an offer's, and a lender can keep 2 active offers and renegotiations on one NFT for the same duration and currency.
+
+Withdraw it with `gondi.hideRenegotiationOffer({ id, contractAddress })`, or onchain with `gondi.cancelRefinanceOffer({ id, contractAddress })`, `id` being the proposal's `renegotiationId`. As with an offer, hiding leaves the signature valid.
+
+### Find the Proposals on a Loan
+
+`listRenegotiations` lists them, by the loan's `id`:
+
+```graphql
+query Renegotiations($loanId: String!) {
+  listRenegotiations(loanId: $loanId, statuses: [ACTIVE], isAddNewTranche: false) {
+    edges {
+      node {
+        renegotiationId
+        loanId
+        lenderAddress
+        signerAddress
+        principalAmount
+        feeAmount
+        aprBps
+        duration
+        expirationTime
+        requiresLiquidation
+        strictImprovement
+        offerHash
+        signature
+      }
+    }
+  }
+}
+```
+
+### Accept
+
+With the borrower's wallet, `node` being one of those:
+
+```ts
+const { loan, loanId } = await loadLoan('0x6ad675624ec8320e5806858cd5db101a0b927fd9.90');
+
+const { waitTxInBlock } = await gondi.refinanceFullLoan({
+  loan,
+  loanId,
+  offer: {
+    ...node,
+    renegotiationId: BigInt(node.renegotiationId),
+    loanId: loanId.toString(),
+    principalAmount: BigInt(node.principalAmount),
+    feeAmount: BigInt(node.feeAmount),
+    aprBps: BigInt(node.aprBps),
+    duration: BigInt(node.duration),
+    expirationTime: BigInt(node.expirationTime),
+    trancheIndex: loan.tranche.map(() => 0n), // As the lender signed it.
+  },
+});
+const { loanId: newLoanId } = await waitTxInBlock();
+```
+
+The borrower pays the interest accrued so far, plus the difference when the new principal is lower, so approve the currency to the loan contract first, as [for a repayment](/lending-api/reference/repay-a-loan/#approve-the-currency). When the new principal is higher, the borrower receives the difference. [What Borrowers Pay](/gondi-v3/renegotiations/#what-borrowers-pay-when-accepting) has the detail.
+
+The loan restarts with a new onchain `loanId` and runs for `duration` from then. It keeps its `id` on GONDI.
+
 ## Errors
 
 | Error | Cause |
 | --- | --- |
 | `InvalidLoanError` | The loan changed since it was read: load it again |
 | `LoanLockedError`, `TrancheCannotBeRefinancedError` | The loan is in a lock-up |
+| `Loan is not active`, `Offer has expired` | Refused when a proposal is saved |
 | `LenderRefinanceDisabledError` | A lender tried to take over a Private Offer's loan |
 | `TRANSFER_FROM_FAILED` | The wallet that pays is short of the currency or of its approval |
