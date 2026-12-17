@@ -17,7 +17,7 @@ Two different things go by refinancing:
 
 The borrower's swap is what the GONDI app calls a [renegotiation](/gondi-v3/renegotiations/): any offer will do, better or worse, and like any renegotiation it resets the loan's [lock-ups](/gondi-v3/refinancing/#refinancing-lock-ups). Only the lender's takeover is a [refinance](/gondi-v3/refinancing/).
 
-A lender who wants to propose new terms for a running loan makes an ordinary [offer on its NFT](/lending-api/reference/make-single-nft-offer/), which the borrower takes as below.
+A lender who wants to propose new terms for a running loan makes an ordinary [offer on its NFT](/lending-api/reference/make-single-nft-offer/), which the borrower takes as below. The exception is a lender who already holds part of a loan on HyperEVM or Robinhood Chain: they [renegotiate it](/lending-api/reference/renegotiate-a-loan/) instead.
 
 The snippets use the client from [SDK Setup](/developers/getting-started/#sdk-setup) and `loadLoan` from [Repay a Loan](/lending-api/reference/repay-a-loan/#load-the-loan).
 
