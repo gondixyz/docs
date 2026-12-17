@@ -26,8 +26,6 @@ const redirects = {
     '/developers/api-reference/get-nft-by-slug-and-token-id',
   '/trading-api/reference/list-nfts': '/developers/api-reference/list-nfts',
   '/trading-api/reference': '/developers/api-reference',
-  '/lending-api/reference/renegotiate-a-loan':
-    '/lending-api/reference/refinance-a-loan/#special-case-other-chains',
 };
 
 /**
@@ -202,6 +200,7 @@ export default defineConfig({
                       items: [
                         lending('take-a-loan'),
                         lending('repay-a-loan'),
+                        lending('renegotiate-a-loan'),
                         lending('refinance-a-loan'),
                       ],
                     },
