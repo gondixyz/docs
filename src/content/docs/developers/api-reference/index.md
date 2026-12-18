@@ -41,6 +41,7 @@ The [Trading API overview](/trading-api/) explains how orders work.
 | Page | Field | What it does |
 | --- | --- | --- |
 | [List Orders](/trading-api/reference/list-orders/) | `listOrdersV2` | The order book: GONDI's bids and listings, filtered and sorted. |
+| [Live Updates](/trading-api/live-updates/) | `activityUpdates` | Subscribe to new bids, listings and sales over a WebSocket. |
 
 ### Publishing Orders
 

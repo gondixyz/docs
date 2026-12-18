@@ -11,7 +11,27 @@ The API streams new orders and sales as GraphQL subscriptions. Instead of pollin
 | Protocol | [`graphql-transport-ws`](https://github.com/enisdenjo/graphql-ws/blob/master/PROTOCOL.md), the protocol of the `graphql-ws` client. The legacy `graphql-ws` subprotocol is accepted too. |
 | Sign-in | Not needed for the streams on this page |
 
-The [gondi SDK](https://www.npmjs.com/package/gondi) does not run subscriptions, so use a GraphQL WebSocket client such as [`graphql-ws`](https://www.npmjs.com/package/graphql-ws).
+## Subscribe with gondi-js
+
+For listings and sales, the [gondi-js SDK](https://github.com/gondixyz/gondi-js#streaming-listings-and-sales) handles the WebSocket connection and reconnects automatically. In a browser or Node.js 22+, install `gondi` and subscribe to GONDI's marketplace:
+
+```ts
+import { GondiStreamClient } from "gondi/stream";
+
+const stream = new GondiStreamClient({ webSocketImpl: WebSocket });
+
+const stopListings = stream.onListing({}, (listing) => {
+  console.log("Listed", listing.nft.url, listing.price, listing.currency.symbol);
+});
+
+stream.onSale({}, (sale) => {
+  console.log("Sold", sale.nft.url, sale.price, sale.currencyAddress);
+});
+```
+
+Prices are in the currency’s smallest unit. Call `stopListings()` to stop just the listings or `stream.disconnect()` to stop both subscriptions. To follow one collection, replace `{}` with `{ collections: [2487] }` using your collection ID.
+
+For bids or a custom selection of fields, use the GraphQL subscription below.
 
 ## Streaming New Orders and Sales
 
