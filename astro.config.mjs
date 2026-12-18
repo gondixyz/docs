@@ -158,7 +158,6 @@ export default defineConfig({
                   collapsed: true,
                   items: [
                     { label: 'Overview', slug: 'trading-api' },
-                    'trading-api/live-updates',
                     { label: 'Order Book', items: [trading('list-orders')] },
                     {
                       label: 'Publishing Orders',
@@ -180,6 +179,7 @@ export default defineConfig({
                         trading('show-order'),
                       ],
                     },
+                    'trading-api/live-updates',
                   ],
                 },
                 {
