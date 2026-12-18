@@ -31,7 +31,7 @@ stream.onSale({}, (sale) => {
 
 Prices are in the currency’s smallest unit. Call `stopListings()` to stop just the listings or `stream.disconnect()` to stop both subscriptions. To follow one collection, replace `{}` with `{ collections: [2487] }` using your collection ID.
 
-For bids or a custom selection of fields, use the GraphQL subscription below.
+The SDK also supports [new native offers and order changes](#watching-native-order-changes). Use GraphQL to select your own fields.
 
 ## Streaming New Orders and Sales
 
@@ -140,9 +140,51 @@ subscription NativeListingChanges {
 }
 ```
 
+## Watching Native Order Changes
+
+`nativeOrderUpdates` streams changes for public listings and bids on GONDI's own marketplace. Subscribe by collection ID or slug. You can also pass a single `change` to receive only that event.
+
+| Change | When it arrives |
+| --- | --- |
+| `CREATED` | A public native listing or bid is created and available. |
+| `INVALIDATED` | A previously available order becomes inactive or hidden. |
+| `REVALIDATED` | An order becomes active and visible again. |
+| `CANCELLED` | A public native order is cancelled. |
+
+```graphql
+subscription WatchNativeOrders($slugs: [String!]) {
+  nativeOrderUpdates(slugs: $slugs) {
+    orderId
+    isAsk
+    change
+    collectionId
+    nftId
+  }
+}
+```
+
+`isAsk` is true for a listing and false for a bid. The `orderId` matches the order's `id` in `activityUpdates` and can be passed to `listOrdersV2(idsInt64: [...])` to refresh the order. `nftId` can be null for a collection or trait bid.
+
+With `gondi@0.72.0` or later:
+
+```ts
+import { GondiStreamClient } from "gondi/stream";
+
+const stream = new GondiStreamClient({ webSocketImpl: WebSocket });
+const filters = { slugs: ["pudgypenguins"] };
+
+stream.onOrderCreated(filters, ({ orderId, isAsk }) => console.log("New order", orderId, isAsk));
+stream.onOffer(filters, (offer) => console.log("New bid details", offer.id, offer.target));
+stream.onOrderInvalidate(filters, ({ orderId }) => console.log("Unavailable", orderId));
+stream.onOrderRevalidate(filters, ({ orderId }) => console.log("Available again", orderId));
+stream.onOrderCancelled(filters, ({ orderId }) => console.log("Cancelled", orderId));
+```
+
+Use `onListing` and `onOffer` for details such as price and expiration. Both creation callbacks can report the same bid if you subscribe to `onOrderCreated` and `onOffer`. Match by order ID. On reconnect, refresh your order book before relying on it again.
+
 ## What Is Not Streamed
 
-* **Cancels, expiries and status changes of orders.** `activityUpdates` sends an order once, when it is placed. A fill arrives as a `SALE` event carrying its `orderId`. For a listing, `saleListingUpdates` tells you when it goes; for a bid, read its `status` with `listOrdersV2(idsInt64: [...])`.
+* **Dedicated expiry and fill messages in `nativeOrderUpdates`.** Use the order's expiration timestamp and the `SALE` event's `orderId`. A partially filled bid can still have executions remaining.
 * **Set bids.** `SetBidOrder` bids are not sent by `activityUpdates`.
 * **Events from before the connection opened.** A stream starts at the moment you subscribe. After a reconnect, read the order book once with `listOrdersV2` to catch up on what you missed.
 
