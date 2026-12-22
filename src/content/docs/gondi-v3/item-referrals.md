@@ -17,7 +17,7 @@ Item Referrals let you share any NFT listed on GONDI with a link of your own. Wh
 * **The sale is a GONDI listing bought on GONDI.** A sale on another marketplace, an accepted bid, or a listing posted elsewhere earns nothing.
 * **The reward is GONDI's sale fee on that sale**, in the sale's currency. A sale GONDI charges no fee on, such as a private listing, earns nothing. See [Protocol Fees](/gondi-v3/protocol-fees/).
 * **7 days, last link wins.** A buy counts when the buyer opened your link within the 7 days before it. If they opened several people's links for the same item, the latest one gets the reward.
-* **Your wallet must be at least 30 days old.** To earn, one of your account's wallets must have made its first Ethereum transaction at least 30 days before the sale. Newly created wallets earn nothing.
+* **You must hold a whitelisted NFT for at least 30 days.** To earn, one of your account's wallets must have held an NFT from a GONDI whitelisted collection for at least 30 days before the sale, and still hold it when the sale happens. An NFT used as collateral in a GONDI loan still counts.
 * **No self-referrals.** Opening your own link, or buying through it with one of your own wallets, earns nothing.
 * **Liquidity Program collections are excluded.** Items in collections of the Liquidity Program, and their wrapped versions, earn no reward.
 
