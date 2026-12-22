@@ -180,6 +180,7 @@ export default defineConfig({
                       ],
                     },
                     'trading-api/live-updates',
+                    'trading-api/order-updates',
                   ],
                 },
                 {
