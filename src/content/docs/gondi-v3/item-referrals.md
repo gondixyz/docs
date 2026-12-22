@@ -25,7 +25,7 @@ A rewarded sale can also earn you a Gondi Ticket, while tickets are on offer and
 
 ## Payouts
 
-Rewards are paid by hand, once a week, to the wallet of your GONDI account, in the currency of each sale.
+Rewards are paid once a week, to the wallet of your GONDI account, in the currency of each sale.
 
 ## Terms
 
