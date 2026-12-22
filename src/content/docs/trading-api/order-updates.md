@@ -133,7 +133,7 @@ Key your orders by `orderId`. If a maker submits the same signed order twice, bo
 
 ## Subscribe with gondi-js
 
-From version 0.72.0, the [gondi-js SDK](https://github.com/gondixyz/gondi-js) has a callback per change, and reconnects on its own. In a browser or Node.js 22+:
+From version 0.75.0, the [gondi-js SDK](https://github.com/gondixyz/gondi-js) has a callback per change, and reconnects on its own. In a browser or Node.js 22+:
 
 ```ts
 import { GondiStreamClient } from "gondi/stream";
@@ -141,13 +141,16 @@ import { GondiStreamClient } from "gondi/stream";
 const stream = new GondiStreamClient({ webSocketImpl: WebSocket });
 const filters = { slugs: ["pudgypenguins"] };
 
-stream.onOrderCreated(filters, ({ orderId, isAsk }) => console.log("Created", orderId, isAsk));
+stream.onOrderCreated(filters, (order) => {
+  console.log(order.isAsk ? "Listing" : "Bid", order.orderId, order.tokenId, order.price);
+});
 stream.onOrderInvalidate(filters, ({ orderId }) => console.log("Unavailable", orderId));
 stream.onOrderRevalidate(filters, ({ orderId }) => console.log("Available again", orderId));
 stream.onOrderCancelled(filters, ({ orderId }) => console.log("Cancelled", orderId));
+stream.onOrderExecuted(filters, ({ orderId }) => console.log("Filled", orderId));
 ```
 
-Each call returns a function that stops it, and `stream.disconnect()` stops them all. For `EXECUTED`, or to choose the fields, use the GraphQL subscription.
+Every callback receives the fields above, except `taker`, with `slug` named `collectionSlug`. Amounts and `tokenId` are `bigint`, and dates are `Date` objects. Each call returns a function that stops it, and `stream.disconnect()` stops them all.
 
 ## What Is Not Streamed
 
