@@ -142,8 +142,9 @@ subscription NativeListingChanges {
 
 ## What Is Not Streamed
 
-* **Cancels, expiries and status changes of orders.** `activityUpdates` sends an order once, when it is placed. A fill arrives as a `SALE` event carrying its `orderId`. For a listing, `saleListingUpdates` tells you when it goes; for a bid, read its `status` with `listOrdersV2(idsInt64: [...])`.
-* **Set bids.** `SetBidOrder` bids are not sent by `activityUpdates`.
+* **Cancels and status changes of orders.** `activityUpdates` sends an order once, when it is placed. [Order Updates](/trading-api/order-updates/) streams what happens to GONDI's orders after that.
+* **Expiries.** Drop an order yourself at its `expiration`.
+* **Set bids.** `SetBidOrder` bids are not sent by `activityUpdates`; [Order Updates](/trading-api/order-updates/) sends them.
 * **Events from before the connection opened.** A stream starts at the moment you subscribe. After a reconnect, read the order book once with `listOrdersV2` to catch up on what you missed.
 
 ## Connection
