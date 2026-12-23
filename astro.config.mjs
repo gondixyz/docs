@@ -255,6 +255,7 @@ export default defineConfig({
             v3('buy-and-sell-on-gondi'),
             v3('off-market-listings'),
             v3('trades'),
+            v3('item-referrals'),
             { label: 'Trading API', link: '/trading-api/' },
             'trading-api/market-maker',
           ],
