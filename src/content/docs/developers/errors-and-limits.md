@@ -56,7 +56,7 @@ An input the API cannot accept comes back as a readable message rather than a co
 
 ## Rate Limits
 
-Each client IP may send **1,500 requests per minute**, counted in fixed one-minute windows. On top of that, Cloudflare limits short bursts: many requests within a few seconds can be refused even while the minute's total is under 1,500.
+Each client IP may send **1,000 requests per minute**, counted in fixed one-minute windows. On top of that, Cloudflare limits short bursts: many requests within a few seconds can be refused even while the minute's total is under 1,000.
 
 Over either limit, the API answers **HTTP 429** with a `Retry-After` header: the seconds to wait before the next request. Wait that long, then retry; do not retry in a loop. The per-minute limit answers with a GraphQL-shaped body:
 
