@@ -5,7 +5,7 @@ description: "Use a Gondi Ticket on a buy or sale to get GONDI's fee back. How t
 
 A Gondi Ticket gets you GONDI's sale fee back on one trade. Use it when you buy a listing or accept an offer on GONDI: the trade goes through at its normal price and fee, and GONDI pays its fee back to you afterwards.
 
-* **Earn** tickets through December 31st, 2026.
+* **Earn** tickets through January 3rd, 2027.
 * **Use** them through January 31st, 2027, whenever you earned them.
 
 Both dates end at midnight UTC.
