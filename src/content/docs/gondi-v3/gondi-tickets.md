@@ -1,6 +1,6 @@
 ---
 title: "Gondi Tickets"
-description: "Earn Gondi Tickets and use one on a buy or sale to get GONDI's fee back. How to earn them, where they work, how the fee is paid back, and the terms."
+description: "Use a Gondi Ticket on a buy or sale to get GONDI's fee back. How to use one, where tickets work, how the fee is paid back, and the terms."
 ---
 
 A Gondi Ticket gets you GONDI's sale fee back on one trade. Use it when you buy a listing or accept an offer on GONDI: the trade goes through at its normal price and fee, and GONDI pays its fee back to you afterwards.
@@ -9,25 +9,6 @@ A Gondi Ticket gets you GONDI's sale fee back on one trade. Use it when you buy 
 * **Use** them through January 31st, 2027, whenever you earned them.
 
 Both dates end at midnight UTC.
-
-## How to Earn Tickets
-
-An account can earn up to 3 tickets in total, counting used and expired ones. Linked wallets share that limit.
-
-| Action | Tickets |
-| --- | --- |
-| Complete your profile | 1 |
-| Share a listing that sells through your link | Up to 2 |
-| Repay or extend a loan you took | 1 |
-| Repay or extend a loan you took with Buy with Loan | 1 |
-
-Referrals and loans together earn at most 2 tickets.
-
-* **Complete your profile.** Add your name and a profile picture, verify your email, follow 3 wallets, artists or collections, and import your OpenSea listings. If you have no OpenSea listings to import, that step is already done.
-* **Share a listing.** You earn a ticket when a sale through your link earns you a referral reward. See [Item Referrals](/gondi-v3/item-referrals/) for what counts.
-* **Repay or extend a loan.** The loan must be in ETH or WETH, for at least 1 ETH, with a duration of at least 7 weeks and an APR of at least 5%. Only the borrower earns a ticket.
-
-Your tickets, and what is left to earn, are on your Dashboard at [gondi.xyz](https://gondi.xyz).
 
 ## How to Use a Ticket
 
