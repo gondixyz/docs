@@ -256,6 +256,7 @@ export default defineConfig({
             v3('off-market-listings'),
             v3('trades'),
             v3('item-referrals'),
+            v3('gondi-tickets'),
             { label: 'Trading API', link: '/trading-api/' },
             'trading-api/market-maker',
           ],

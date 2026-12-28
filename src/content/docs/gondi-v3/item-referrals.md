@@ -21,7 +21,7 @@ Item Referrals let you share any NFT listed on GONDI with a link of your own. Wh
 * **No self-referrals.** Opening your own link, or buying through it with one of your own wallets, earns nothing.
 * **Liquidity Program collections are excluded.** Items in collections of the Liquidity Program, and their wrapped versions, earn no reward.
 
-A rewarded sale can also earn you a Gondi Ticket, while tickets are on offer and within their limits.
+A rewarded sale can also earn you a [Gondi Ticket](/gondi-v3/gondi-tickets/), while tickets are on offer and within their limits.
 
 ## Payouts
 
